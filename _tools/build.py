@@ -1,0 +1,181 @@
+"""Сборка сайта: content/ → _site/ на четырёх языках.
+python3 _tools/build.py            обычная сборка
+python3 _tools/build.py --preview  ещё и один файл preview.html для закрытого показа
+Данные фильма лежат в одном файле. Нет перевода: показываем английский."""
+import base64, html, json, re, shutil, sys, urllib.request
+from collections import OrderedDict
+from pathlib import Path
+import yaml
+from jinja2 import Environment, FileSystemLoader
+
+R = Path(__file__).resolve().parent.parent
+OUT = R / "_site"
+LANGS = ["en", "ru", "pt", "es"]
+
+
+def load(p):
+    return yaml.safe_load(p.read_text("utf-8")) or {}
+
+
+def folder(name):
+    return {p.stem: {**load(p), "slug": p.stem} for p in sorted((R / "content" / name).glob("*.yml"))}
+
+
+site, words = load(R / "content/site.yml"), load(R / "content/words.yml")
+films, people, festivals, themes = (folder(x) for x in ("films", "people", "festivals", "themes"))
+films = {k: f for k, f in films.items() if not f.get("hidden")}
+photos = load(R / "content/photos.yml").get("photos", [])
+for _p in photos:                                      # размеры нужны, чтобы лента не прыгала при загрузке
+    from PIL import Image
+    _p["w"], _p["h"] = Image.open(R / "assets/img" / _p["file"]).size
+order = [s for s in load(R / "content/order.yml").get("films", []) if s in films]
+order = [s for s in films if s not in order] + order          # новый фильм сам встаёт первым
+
+
+def still(f):
+    """Картинка фильма: свой кадр (still), иначе стоп-кадр ролика с YouTube, иначе рисунок (cover).
+    Стоп-кадр скачивается при сборке один раз, посетитель к YouTube до нажатия не обращается."""
+    if f.get("still"):
+        return f["still"]
+    m = re.search(r"(?:youtu\.be/|v=|embed/)([\w-]{11})", f.get("video") or "")
+    if m:
+        p = R / "assets/img" / f"yt-{m[1]}.jpg"
+        for size in ("maxresdefault", "mqdefault"):
+            if p.exists():
+                break
+            try:
+                p.write_bytes(urllib.request.urlopen(f"https://i.ytimg.com/vi/{m[1]}/{size}.jpg", timeout=10).read())
+            except OSError:
+                pass
+        if p.exists():
+            return p.name
+        print(f"{f['slug']}: стоп-кадр не скачался, пока рисунок")
+    return f.get("cover", "")
+
+
+for _f in films.values():
+    _f["pic"] = still(_f)
+
+
+def check():
+    bad = []
+    for s, f in films.items():
+        bad += [f"{s}: нет человека {p}" for _, p in f.get("crew", []) if p not in people]
+        bad += [f"{s}: нет фестиваля {a['festival']}" for a in f.get("awards", []) if a["festival"] not in festivals]
+        bad += [f"{s}: нет темы {t}" for t in f.get("themes", []) if t not in themes]
+    if bad:
+        sys.exit("Ошибки в данных:\n" + "\n".join(bad))
+
+
+def pick(v, lang):
+    return (v or {}).get(lang) or (v or {}).get("en") or ""
+
+
+def base(lang):
+    return "/" if lang == "en" else f"/{lang}/"
+
+
+def embed(u):
+    m = re.search(r"(?:youtu\.be/|v=|embed/)([\w-]{11})", u or "")
+    if m:
+        return f"https://www.youtube-nocookie.com/embed/{m[1]}?autoplay=1"
+    m = re.search(r"vimeo\.com/(\d+)", u or "")
+    return f"https://player.vimeo.com/video/{m[1]}?autoplay=1&dnt=1" if m else ""
+
+
+def group(kind, src):
+    """Каждому человеку, фестивалю и теме: его фильмы в общем порядке."""
+    g = OrderedDict((s, []) for s in src)
+    for s in order:
+        f = films[s]
+        keys = {"people": [p for _, p in f.get("crew", [])], "festivals": [a["festival"] for a in f.get("awards", [])], "themes": f.get("themes", [])}[kind]
+        for k in dict.fromkeys(keys):
+            g[k].append(s)
+    return OrderedDict(sorted(((k, v) for k, v in g.items() if v), key=lambda x: -len(x[1])))
+
+
+def related(s):
+    f, score = films[s], {}
+    for o in order:
+        if o != s:
+            g = films[o]
+            n = 2 * len(set(f.get("themes", [])) & set(g.get("themes", []))) + len({p for _, p in f.get("crew", [])} & {p for _, p in g.get("crew", [])})
+            if n:
+                score[o] = n
+    return sorted(score, key=lambda o: -score[o])
+
+
+def main():
+    check()
+    env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
+    env.filters["extract"] = lambda k, d: d[k]
+    links = {k: group(k, src) for k, src in (("people", people), ("festivals", festivals), ("themes", themes))}
+    src = {"people": people, "festivals": festivals, "themes": themes}
+    pages = [("", "home", {})]
+    pages += [(f"films/{s}/", "film", {"f": films[s], "related": related(s), "next": films[order[(i + 1) % len(order)]]}) for i, s in enumerate(order)]
+    for k, g in links.items():
+        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v}) for s, v in g.items()]
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.copytree(R / "assets", OUT / "assets")
+    frags, urls = {}, []
+    for lang in LANGS:
+        t = lambda v, l=lang: pick(v, l)
+        w = {k: pick(v, lang) for k, v in words.items()}
+        num = lambda n, l=lang: str(n).rstrip("0").rstrip(".").replace(".", "." if l == "en" else ",") if isinstance(n, float) else str(n)
+        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, festivals=festivals, themes=themes, links=links, embed=embed, photos=photos)
+        for path, tpl, data in pages:
+            url = base(lang) + path
+            ctx = {**common, **data, "path": path, "alts": {l: site["url"] + base(l) + path for l in LANGS}, "alt_paths": {l: base(l) + path for l in LANGS}, "url": site["url"] + url}
+            name, role = t(site["name"]), t(site["role"])
+            if tpl == "film":
+                f = data["f"]
+                title, desc = f"{t(f['title'])}, {f['year']} – {name}", t(f.get("logline")) or f"{t(f['title'])}, {f['year']}. {name}: {', '.join(w[r] for r in f['roles']).lower()}."
+                image = f"/assets/img/{f['pic']}" if f["pic"] else ""
+                ld = {"@context": "https://schema.org", "@type": "Movie", "name": t(f["title"]), "dateCreated": str(f["year"]), "url": ctx["url"]}
+                if "director" in f["roles"]:
+                    ld["director"] = {"@type": "Person", "name": name}
+            elif tpl == "list":
+                title, desc, image, ld = f"{t(data['item']['name'])} – {name}", f"{t(data['item']['name'])}: " + ", ".join(t(films[s]["title"]) for s in data["found"]), "", None
+            else:
+                title, desc, image = f"{name}. {role}", t({l: v[0] for l, v in site["about"].items()}), ""
+                ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": role, "url": site["url"], "alumniOf": ["VGIK", "DocNomads"]}
+            ctx.update(title=title, desc=desc, image=image, ld=json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") if ld else "")
+            body = env.get_template(tpl + ".html").render(ctx)
+            full = env.get_template("base.html").render({**ctx, "body": body})
+            out = OUT / url.lstrip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(full, "utf-8")
+            urls.append((site["url"] + url, ctx["alts"]))
+            frags[url] = {"t": title, "l": lang, "h": env.get_template("shell.html").render({**ctx, "body": body})}
+    w = {k: pick(v, "en") for k, v in words.items()}
+    (OUT / "404.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>404</title><link rel="stylesheet" href="/assets/style.css"><main class="list"><header><h1>{w["not_found"]}</h1><p><a href="/">{pick(site["name"], "en")}</a></p></header></main></html>', "utf-8")
+    sm = "".join(f"<url><loc>{u}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{a}"/>' for l, a in alts.items()) + "</url>" for u, alts in urls)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>', "utf-8")
+    (OUT / "robots.txt").write_text("User-agent: *\n" + ("Disallow: /\n" if site.get("draft") else f"Allow: /\nSitemap: {site['url']}/sitemap.xml\n"), "utf-8")
+    (OUT / "CNAME").write_text(site["url"].split("//")[1] + "\n", "utf-8")
+    (OUT / ".nojekyll").write_text("", "utf-8")
+    print(f"Готово: {len(urls)} страниц, {len(films)} фильмов")
+    if "--preview" in sys.argv:
+        preview(frags)
+
+
+def preview(frags):
+    """Весь сайт одним файлом: страницы переключает маленький скрипт."""
+    uri = lambda p, m: f"data:{m};base64," + base64.b64encode(p.read_bytes()).decode()
+    css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(" + uri(R / "assets" / m[1], "font/woff2") + ")", (R / "assets/style.css").read_text("utf-8"))
+    imgs = {f"/assets/img/{p.name}": uri(p, {".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}.get(p.suffix, "image/jpeg")) for p in (R / "assets/img").iterdir()}
+    j = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
+    js = (R / "assets/site.js").read_text("utf-8")
+    router = """
+var P=%s,I=%s,app=document.getElementById('app');
+function go(u,push){var m=u.split('#'),p=P[m[0]]||P['/'];app.innerHTML=p.h.replace(/src="(\\/assets\\/img\\/[^"]+)"/g,function(a,b){return 'src="'+I[b]+'"'});
+document.title=p.t;document.documentElement.lang=p.l;byannaStart(app);if(push){try{history.pushState(u,'')}catch(e){}}
+var a=m[1]&&document.getElementById(m[1]);if(a)a.scrollIntoView();else scrollTo(0,0)}
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href');if(h&&h[0]==='#'){var g=document.getElementById(h.slice(1));if(g){e.preventDefault();g.scrollIntoView()}return}if(h&&h[0]==='/'){e.preventDefault();go(h,true)}});
+addEventListener('popstate',function(e){go(e.state||'/',false)});go('/',false);
+""" % (j(frags), j(imgs))
+    (R.parent / "preview.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>byanna.art, черновик</title><meta name="claude:search" content="Draft of a dark portfolio website for a documentary filmmaker: a full-screen film carousel, looping reels, film pages and an index linking films by people, festivals and themes, in four languages."><style>{css}</style></head><body><div id="app"></div><script>window.byannaPreview=true</script><script>{js}</script><script>{router}</script></body></html>', "utf-8")
+    print("preview.html:", (R.parent / "preview.html").stat().st_size // 1024, "КБ")
+
+
+main()

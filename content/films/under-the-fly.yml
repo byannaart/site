@@ -1,0 +1,52 @@
+title:
+  en: Portrait “Under the Fly”
+  ru: Портрет «под мухой»
+year: 2008
+minutes: 55
+format: feature
+sections:
+- camera
+- animation
+roles:
+- cinematographer
+- animator
+countries:
+- ru
+themes:
+- poetry
+- art
+- portrait
+logline:
+  en: Short stories from the life of Oleg Grigoriev, poet and artist of the Leningrad underground.
+  ru: Короткие истории из жизни Олега Григорьева, поэта и художника ленинградского андеграунда.
+  pt: Pequenas histórias da vida de Oleg Grigoriev, poeta e artista do underground de Leninegrado.
+  es: Pequeñas historias de la vida de Oleg Grigoriev, poeta y artista del underground de Leningrado.
+crew:
+- - director
+  - elena-laskari
+- - music
+  - anton-silaev
+- - producer
+  - ivan-tverdovsky
+- - production
+  - tochka-zreniya
+awards:
+- festival: window-to-russia
+  result: prize
+  prize:
+    en: Grand prize; diploma for visual design
+    ru: Главный приз и диплом за визуальное решение
+    pt: Grande prémio; diploma de conceção visual
+    es: Gran premio; diploma a la concepción visual
+- festival: message-to-man
+  result: prize
+  prize:
+    en: Pavel Kogan Prize
+    ru: Приз Павла Когана
+    pt: Prémio Pavel Kogan
+    es: Premio Pavel Kogan
+- festival: artdocfest
+  result: selection
+  year: 2009
+cover: under-the-fly.svg
+featured: true

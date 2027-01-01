@@ -1,0 +1,42 @@
+title:
+  en: Felt Boots
+  ru: Валенки
+year: 2012
+format: feature
+sections:
+- camera
+roles:
+- cinematographer
+countries:
+- ru
+themes:
+- craft
+crew:
+- - director
+  - elena-laskari
+- - camera
+  - petr-solovyov
+- - music
+  - anton-silaev
+- - producer
+  - evgeny-kokusev
+- - production
+  - kinoartel
+awards:
+- festival: rossiya
+  result: prize
+  prize:
+    en: Best feature-length film
+    ru: Лучший полнометражный фильм
+    pt: Melhor longa-metragem
+    es: Mejor largometraje
+- festival: saratov
+  result: prize
+  prize:
+    en: Best film, KINO.doc panorama
+    ru: Лучший фильм панорамы «КИНО.doc»
+    pt: Melhor filme, panorama KINO.doc
+    es: Mejor película, panorama KINO.doc
+video: https://www.youtube.com/watch?v=cdDdB1zh5Rk
+cover: felt-boots.svg
+featured: true

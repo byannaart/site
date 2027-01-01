@@ -1,0 +1,33 @@
+{% set fav = order|map('extract', films)|selectattr('featured')|list %}
+{% set hero = fav[:5] %}
+<section aria-label="{{ w.films }}">
+<div class="hero">
+{% for f in hero %}
+<article class="shot{% if loop.first %} on{% endif %}">
+{% if f.loop %}<video src="{{ f.loop }}" muted loop autoplay playsinline></video>{% elif f.pic %}<img src="/assets/img/{{ f.pic }}" alt="">{% endif %}
+<div class="shade"></div>
+<div class="say"><h2><a href="{{ base }}films/{{ f.slug }}/">{{ t(f.title) }}</a></h2>
+<div class="side"><p>{{ t(f.logline) }}</p><div class="btns">{% if f.video %}<a class="btn" href="{{ f.video }}" target="_blank" rel="noopener" data-embed="{{ embed(f.video) }}" data-title="{{ t(f.title) }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7z" fill="currentColor"/></svg>{{ w.watch }}</a>{% endif %}<a class="btn ghost" href="{{ base }}films/{{ f.slug }}/">{{ w.open_film }}</a></div></div></div>
+</article>
+{% endfor %}
+</div>
+<div class="ticks">{% for f in hero %}<button type="button" class="t" aria-label="{{ t(f.title) }}"></button>{% endfor %}<button type="button" class="pp" data-pause="{{ w.pause }}" data-play="{{ w.play }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3h3v12H5zM10 3h3v12h-3z" fill="currentColor"/></svg></button></div>
+</section>
+{% set face = site.portrait or site.draft %}
+<section class="who{% if face %} face{% endif %}"><div><h1>{{ t(site.name) }}</h1><p>{{ t(site.role) }}</p><p class="intro">{{ site.about[lang][0] }}</p><a class="btn ghost" href="#about">{{ w.about }}</a></div>
+{% if site.portrait %}<img src="/assets/img/{{ site.portrait }}" alt="{{ t(site.name) }}">{% elif site.draft %}<div class="slot">{{ w.portrait }}</div>{% endif %}</section>
+<div id="films">
+{% for sec in ['directing', 'camera', 'animation'] %}
+<section class="row"><header><h2>{{ w[sec] }}</h2>{% set xs = order|map('extract', films)|list %}{% set n = namespace(k=0) %}{% for x in xs if sec in x.sections %}{% set n.k = n.k + 1 %}{% endfor %}{% if n.k > 3 %}{% include "_arrows.html" %}{% endif %}</header>
+<div class="reel" tabindex="0" role="region" aria-label="{{ w[sec] }}">{% for x in xs if sec in x.sections %}{% include "_card.html" %}{% endfor %}</div></section>
+{% endfor %}
+</div>
+<section class="web"><h2>{{ w.links }}</h2><p class="lead">{{ w.hint }}</p>
+<ul class="titles">{% for s in order %}<li data-id="{{ s }}"><a href="{{ base }}films/{{ s }}/">{{ t(films[s].title) }}</a></li> {% endfor %}</ul>
+<div class="cols">
+{% for k, src in [('themes', themes), ('people', people), ('festivals', festivals)] %}
+<div><h3>{{ w[k] }}</h3><div class="picks">{% for s, fs in links[k].items() %}{% if k != 'people' or fs|length > 1 or src[s].kind == 'studio' %}<a href="{{ base }}{{ k }}/{{ s }}/" data-films="{{ fs|join(' ') }}">{{ t(src[s].name) }}</a>{% endif %}{% endfor %}</div></div>
+{% endfor %}
+</div></section>
+<section class="about" id="about"><h2>{{ w.about }}</h2><div class="txt">{% for p in site.about[lang] %}<p>{{ p }}</p>{% endfor %}</div></section>
+{% if photos %}{% set shots = photos %}{% include "_photos.html" %}{% endif %}

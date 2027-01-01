@@ -1,0 +1,53 @@
+# Слова интерфейса на четырёх языках
+films: { en: Films, ru: Фильмы, pt: Filmes, es: Películas }
+all_films: { en: All films, ru: Все фильмы, pt: Todos os filmes, es: Todas las películas }
+portrait: { en: Portrait of Anna, ru: Портрет Анны, pt: Retrato da Anna, es: Retrato de Anna }
+about: { en: About, ru: Обо мне, pt: Sobre, es: Sobre mí }
+contact: { en: Contact, ru: Контакты, pt: Contacto, es: Contacto }
+links: { en: How the films connect, ru: Как связаны фильмы, pt: Como os filmes se ligam, es: Cómo se conectan las películas }
+people: { en: People, ru: Люди, pt: Pessoas, es: Personas }
+studios: { en: Studios and schools, ru: Студии и школы, pt: Produtoras e escolas, es: Productoras y escuelas }
+festivals: { en: Festivals, ru: Фестивали, pt: Festivais, es: Festivales }
+themes: { en: Themes, ru: Темы, pt: Temas, es: Temas }
+awards: { en: Awards and festivals, ru: Награды и фестивали, pt: Prémios e festivais, es: Premios y festivales }
+watch: { en: Watch the video, ru: Смотреть видео, pt: Ver o vídeo, es: Ver el vídeo }
+open_film: { en: About the film, ru: О фильме, pt: Sobre o filme, es: Sobre la película }
+share: { en: Share, ru: Поделиться, pt: Partilhar, es: Compartir }
+copied: { en: Link copied, ru: Ссылка скопирована, pt: Ligação copiada, es: Enlace copiado }
+crew: { en: Crew, ru: Съёмочная группа, pt: Equipa, es: Equipo }
+related: { en: Connected films, ru: Связанные фильмы, pt: Filmes relacionados, es: Películas relacionadas }
+next: { en: Next film, ru: Следующий фильм, pt: Filme seguinte, es: Siguiente película }
+prev_btn: { en: Back, ru: Назад, pt: Anterior, es: Anterior }
+next_btn: { en: Forward, ru: Вперёд, pt: Seguinte, es: Siguiente }
+pause: { en: Pause, ru: Пауза, pt: Pausa, es: Pausa }
+play: { en: Play, ru: Продолжить, pt: Continuar, es: Continuar }
+annas_role: { en: Anna’s role, ru: Роль Анны, pt: Papel da Anna, es: Papel de Anna }
+countries: { en: Countries, ru: Страны, pt: Países, es: Países }
+min: { en: min, ru: мин, pt: min, es: min }
+everything: { en: Everything, ru: Всё, pt: Tudo, es: Todo }
+write: { en: "Write about co-productions, festivals and residencies.", ru: "Пишите о копродукции, фестивалях и резиденциях.", pt: "Escreva sobre coproduções, festivais e residências.", es: "Escribe sobre coproducciones, festivales y residencias." }
+hint: { en: "Choose a name, a festival or a theme, and the films it touches light up.", ru: "Выберите имя, фестиваль или тему, и загорятся связанные фильмы.", pt: "Escolha um nome, um festival ou um tema e os filmes ligados acendem-se.", es: "Elige un nombre, un festival o un tema y se iluminan las películas relacionadas." }
+directing: { en: Directing, ru: Режиссура, pt: Realização, es: Dirección }
+camera: { en: Camera, ru: Камера, pt: Imagem, es: Fotografía }
+animation: { en: Animation, ru: Анимация, pt: Animação, es: Animación }
+prize: { en: Prize, ru: Приз, pt: Prémio, es: Premio }
+nomination: { en: Nomination, ru: Номинация, pt: Nomeação, es: Nominación }
+selection: { en: Official selection, ru: Участие, pt: Seleção oficial, es: Selección oficial }
+director: { en: Director, ru: Режиссёр, pt: Realização, es: Dirección }
+writer: { en: Writer, ru: Сценарист, pt: Argumento, es: Guion }
+editor: { en: Editor, ru: Монтаж, pt: Montagem, es: Montaje }
+editing: { en: Editing, ru: Монтаж, pt: Montagem, es: Montaje }
+cinematographer: { en: Cinematographer, ru: Оператор, pt: Direção de fotografia, es: Dirección de fotografía }
+animator: { en: Animator, ru: Аниматор, pt: Animação, es: Animación }
+designer: { en: Production designer, ru: Художник-постановщик, pt: Direção artística, es: Dirección de arte }
+sound: { en: Sound, ru: Звук, pt: Som, es: Sonido }
+music: { en: Music, ru: Композитор, pt: Música, es: Música }
+producer: { en: Producer, ru: Продюсер, pt: Produção, es: Producción }
+production: { en: Production, ru: Производство, pt: Produtora, es: Productora }
+ru: { en: Russia, ru: Россия, pt: Rússia, es: Rusia }
+be: { en: Belgium, ru: Бельгия, pt: Bélgica, es: Bélgica }
+hu: { en: Hungary, ru: Венгрия, pt: Hungria, es: Hungría }
+pt: { en: Portugal, ru: Португалия, pt: Portugal, es: Portugal }
+not_found: { en: This page does not exist, ru: Такой страницы нет, pt: Esta página não existe, es: Esta página no existe }
+
+photos: { en: Photographs, ru: Фотографии, pt: Fotografias, es: Fotografías }

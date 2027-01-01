@@ -1,0 +1,46 @@
+title:
+  en: Nobody Knows Where Valerik Lives
+  ru: Никто не знает, где живет Валерик
+year: 2022
+minutes: 25
+format: short
+sections:
+- directing
+roles:
+- director
+- writer
+countries:
+- hu
+- be
+- pt
+themes:
+- siberia
+- nature
+- portrait
+logline:
+  en: A hunter in a remote Siberian village films his winters in the forest, so that his wife can see them too.
+  ru: Охотник из сибирской деревни всю зиму снимает себя в лесу, чтобы потом показать это жене.
+  pt: Um caçador de uma aldeia remota da Sibéria filma os seus invernos na floresta para os mostrar à mulher.
+  es: Un cazador de una aldea remota de Siberia filma sus inviernos en el bosque para enseñárselos a su mujer.
+crew:
+- - camera
+  - valery-navozov
+- - sound
+  - tamas-bohacs
+- - producer
+  - attila-kekesi
+- - production
+  - docnomads
+awards:
+- festival: saratov
+  result: prize
+  prize:
+    en: Grand prize, Saratov Harmony
+    ru: Главный приз «Саратовская гармония»
+    pt: Grande prémio, Saratov Harmony
+    es: Gran premio, Saratov Harmony
+- festival: artdocfest
+  result: selection
+  year: 2023
+cover: valerik.svg
+featured: true

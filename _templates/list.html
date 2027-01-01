@@ -1,0 +1,3 @@
+<div class="list"><header><p class="soft">{% if kind == 'people' %}{{ w[item.role] }}{% else %}{{ w[kind] }}{% endif %}</p><h1>{{ t(item.name) }}</h1></header>
+<div class="grid">{% for s in found %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div></div>
+{% set shots = [] %}{% for p in photos if item.slug in (p[kind] or []) %}{{ shots.append(p) or "" }}{% endfor %}{% if shots %}{% include "_photos.html" %}{% endif %}

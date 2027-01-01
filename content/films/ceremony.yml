@@ -1,0 +1,47 @@
+title:
+  en: Ceremony
+  ru: Церемония
+year: 2015
+minutes: 56
+format: feature
+sections:
+- camera
+roles:
+- cinematographer
+countries:
+- ru
+themes:
+- farewell
+- portrait
+logline:
+  en: What would your own funeral look like, and who would come? In Novosibirsk you can arrange it in advance.
+  ru: Какими будут ваши похороны и кто на них придёт? В Новосибирске об этом можно договориться заранее.
+  pt: Como seria o seu próprio funeral, e quem viria? Em Novosibirsk, pode tratar-se disso com antecedência.
+  es: ¿Cómo sería tu propio funeral y quién vendría? En Novosibirsk se puede organizar con antelación.
+crew:
+- - director
+  - elena-laskari
+- - camera
+  - askar-imanalin
+- - producer
+  - evgeny-kokusev
+- - production
+  - kinoartel
+awards:
+- festival: message-to-man
+  result: prize
+  year: 2015
+  prize:
+    en: Centaur, best feature-length film, national competition
+    ru: «Кентавр», лучший полнометражный фильм национального конкурса
+    pt: Centauro, melhor longa-metragem, competição nacional
+    es: Centauro, mejor largometraje, competición nacional
+- festival: lavr
+  result: nomination
+  year: 2015
+- festival: artdocfest
+  result: selection
+  year: 2015
+video: https://www.youtube.com/watch?v=0hXkOYEK-8E
+cover: ceremony.svg
+featured: true

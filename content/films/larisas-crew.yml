@@ -1,0 +1,42 @@
+title:
+  en: Larisa’s Crew
+  ru: Ларисина артель
+year: 2015
+minutes: 62
+format: feature
+sections:
+- camera
+roles:
+- cinematographer
+countries:
+- ru
+themes:
+- craft
+- art
+- women
+video: https://www.youtube.com/watch?v=-9Se7hVp7WA
+logline:
+  en: A women’s artel paints the pictures that Russia buys at markets and roadside stalls.
+  ru: Женская артель пишет картины, которые покупают на рынках и у дорог.
+  pt: Um coletivo de mulheres pinta os quadros que se vendem nos mercados e à beira da estrada.
+  es: Un taller de mujeres pinta los cuadros que se venden en los mercados y al borde de la carretera.
+crew:
+- - director
+  - elena-laskari
+- - sound
+  - kirill-bodrov
+- - producer
+  - aleksei-khanyutin
+- - producer
+  - ekaterina-meliksetova
+- - production
+  - art-project
+awards:
+- festival: lavr
+  result: nomination
+  year: 2015
+- festival: artdocfest
+  result: selection
+  year: 2015
+cover: larisas-crew.svg
+featured: true

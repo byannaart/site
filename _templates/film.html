@@ -1,0 +1,13 @@
+<article class="film">
+<div class="still">{% if f.pic %}<img src="/assets/img/{{ f.pic }}" alt="">{% endif %}{% if f.video %}<a class="btn" href="{{ f.video }}" target="_blank" rel="noopener" data-embed="{{ embed(f.video) }}" data-title="{{ t(f.title) }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7z" fill="currentColor"/></svg>{{ w.watch }}</a>{% endif %}</div>
+<div class="head"><div><h1>{{ t(f.title) }}</h1>{% if f.logline %}<p class="log">{{ t(f.logline) }}</p>{% endif %}
+<div class="tags">{% for s in f.themes %}<a href="{{ base }}themes/{{ s }}/">{{ t(themes[s].name) }}</a>{% endfor %}</div></div>
+<div><dl class="facts"><dt>{{ w.annas_role }}</dt><dd>{{ f.roles|map("extract", w)|join(", ")|capitalize }}</dd><dt>{{ w.countries }}</dt><dd>{{ f.countries|map('extract', w)|join(', ') }}</dd><dt>{{ f.year }}</dt><dd>{% if f.minutes %}{{ num(f.minutes) }} {{ w.min }}{% endif %}</dd></dl>
+<div class="btns"><button type="button" class="btn ghost" data-share="{{ url }}" data-copied="{{ w.copied }}">{{ w.share }}</button></div></div></div>
+<div class="two">
+{% if f.awards %}<section><h2>{{ w.awards }}</h2><ul class="aw">{% for a in f.awards %}<li><span class="soft">{{ a.year or '' }}</span><span><a href="{{ base }}festivals/{{ a.festival }}/">{{ t(festivals[a.festival].name) }}</a><br><span class="{{ 'won' if a.result == 'prize' else 'soft' }}">{{ t(a.prize) or w[a.result] }}</span></span></li>{% endfor %}</ul></section>{% endif %}
+<section><h2>{{ w.crew }}</h2><dl class="facts">{% for r, p in f.crew %}<dt>{{ w[r] }}</dt><dd><a href="{{ base }}people/{{ p }}/">{{ t(people[p].name) }}</a></dd>{% endfor %}</dl></section>
+</div>
+{% set shots = [] %}{% for p in photos if f.slug in (p.films or []) %}{{ shots.append(p) or "" }}{% endfor %}{% if shots %}{% include "_photos.html" %}{% endif %}
+{% if related %}<section class="row"><header><h2>{{ w.related }}</h2>{% if related|length > 3 %}{% include "_arrows.html" %}{% endif %}</header><div class="reel" tabindex="0" role="region" aria-label="{{ w.related }}">{% for s in related %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div></section>{% endif %}
+</article>

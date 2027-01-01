@@ -1,0 +1,35 @@
+title:
+  en: Niko Pirosmani
+  ru: Нико Пиросмани
+year: 2011
+minutes: 10.5
+format: animation
+sections:
+- directing
+- animation
+roles:
+- director
+- writer
+- designer
+countries:
+- ru
+themes:
+- art
+- portrait
+logline:
+  en: The last day of the Georgian painter Niko Pirosmani, spent among his own creations.
+  ru: Последний день художника Нико Пиросмани среди его собственных картин.
+  pt: O último dia do pintor georgiano Niko Pirosmani, entre as suas próprias criações.
+  es: El último día del pintor georgiano Niko Pirosmani, entre sus propias creaciones.
+crew:
+- - producer
+  - ivan-tverdovsky
+awards:
+- festival: athens-animfest
+  result: selection
+- festival: be-there
+  result: selection
+- festival: kino-likbez
+  result: selection
+cover: niko-pirosmani.svg
+featured: true

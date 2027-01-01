@@ -1,0 +1,88 @@
+title:
+  en: Don’t Hesitate to Come for a Visit, Mom
+  ru: Приезжай к нам в гости, мама
+year: 2020
+minutes: 12
+format: short
+sections:
+- directing
+roles:
+- director
+- writer
+- editor
+countries:
+- be
+- hu
+- pt
+- ru
+themes:
+- family
+- distance
+logline:
+  en: A mother and her small daughter, kept apart by visas, meet every day on a phone screen.
+  ru: Маму и маленькую дочь разделили визы. Каждый день они встречаются на экране телефона.
+  pt: Uma mãe e a filha pequena, separadas pelos vistos, encontram-se todos os dias no ecrã de um telefone.
+  es: Una madre y su hija pequeña, separadas por los visados, se encuentran cada día en la pantalla de un teléfono.
+crew:
+- - camera
+  - artur-sokolov
+- - editing
+  - daria-razumnikova
+- - sound
+  - david-vranken
+- - producer
+  - daphne-pascual
+- - production
+  - docnomads
+awards:
+- festival: visions-du-reel
+  result: prize
+  year: 2021
+  prize:
+    en: IDFA Spotlight Award
+- festival: verzio
+  result: prize
+  year: 2021
+  prize:
+    en: Best student film
+    ru: Лучший студенческий фильм
+    pt: Melhor filme de estudante
+    es: Mejor película de estudiante
+- festival: lago
+  result: prize
+  year: 2021
+  prize:
+    en: Unicef Teens Award, special mention
+    ru: Unicef Teens Award, специальное упоминание
+    pt: Unicef Teens Award, menção especial
+    es: Unicef Teens Award, mención especial
+- festival: hot-docs
+  result: selection
+  year: 2021
+- festival: zagrebdox
+  result: selection
+  year: 2021
+- festival: dokubaku
+  result: selection
+  year: 2021
+- festival: sehsuchte
+  result: selection
+  year: 2021
+- festival: artdocfest
+  result: selection
+  year: 2020
+- festival: flahertiana
+  result: selection
+  year: 2020
+- festival: go-short
+  result: selection
+- festival: vienna-shorts
+  result: selection
+- festival: doclisboa
+  result: selection
+- festival: eastern-neighbours
+  result: selection
+- festival: olympia
+  result: selection
+cover: visit-mom.svg
+featured: true

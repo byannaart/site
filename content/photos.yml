@@ -1,0 +1,20 @@
+photos:
+- file: photo-lago-2021.webp
+  caption:
+    en: Lago Film Fest, 2021
+  films:
+  - visit-mom
+  festivals:
+  - lago
+- file: photo-artdocfest.webp
+  caption:
+    en: Artdocfest
+    ru: Артдокфест
+  festivals:
+  - artdocfest
+- file: photo-stage.webp
+  caption:
+    en: On stage
+    ru: На сцене
+    pt: No palco
+    es: En el escenario
