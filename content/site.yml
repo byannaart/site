@@ -1,16 +1,20 @@
 url: https://byanna.art
-draft: true
+draft: false
 portrait: anna-artemyeva.webp
 email: cinema@byanna.art
 telegram: byannaart
+same_as:
+- https://dafilms.com/director/11265-anna-artemyeva
+- https://otidoc.ru/people
+- https://www.verzio.org/en/node/3662
 name:
   en: Anna Artemyeva
   ru: Анна Артемьева
 role:
-  en: Documentary director, cinematographer, animator
-  ru: Режиссёр документального кино, оператор, аниматор
-  pt: Realizadora de documentários, diretora de fotografia, animadora
-  es: Directora de documentales, directora de fotografía, animadora
+  en: Documentary and animation director, cinematographer
+  ru: Режиссёр документального и анимационного кино, оператор
+  pt: Realizadora de cinema documental e de animação, diretora de fotografia
+  es: Directora de cine documental y de animación, directora de fotografía
 about:
   en:
   - Anna was born in Moscow. She studied cinematography and animation directing at VGIK, then took a master’s degree in documentary directing at DocNomads, in Portugal, Hungary and Belgium.

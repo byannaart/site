@@ -267,6 +267,6 @@ a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 /* ролики на страницах людей: играют на месте */
 .other .grid.clips{padding:0 0 36px}
 .clips .pic{background:radial-gradient(circle at 32% 22%,#2b2725,#171514 75%)}
-.clips .to{position:static}.clips .by{display:inline-block;margin-top:4px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.clips .by:hover{color:var(--warm)}.clips .card:hover .go{background:var(--warm);color:var(--bg)}
+.clips .to{position:static}.clips .src{display:flex;flex-wrap:wrap;gap:0 16px;margin:4px 0 0}.clips .src a{padding:5px 0;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.clips .src a:hover{color:var(--warm)}.clips .card:hover .go{background:var(--warm);color:var(--bg)}
 @media print{.grid.clips{display:none!important}.row1.only-print{display:grid!important;margin:0}}

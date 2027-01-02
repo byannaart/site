@@ -6,6 +6,8 @@ import base64, hashlib, html, io, json, re, shutil, sys, urllib.error, urllib.re
 from collections import OrderedDict
 from pathlib import Path
 import yaml
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo
 from jinja2 import Environment, FileSystemLoader
 
 R = Path(__file__).resolve().parent.parent
@@ -138,7 +140,7 @@ def site_name(u, w):
     h = re.sub(r"^www\.", "", u.split("/")[2])
     if "elenalaskari.ru/?" in u:
         return w["laskari_page"]
-    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "moscowfilmschool.ru": "Moscow Film School", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"]}
+    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "moscowfilmschool.ru": "Moscow Film School", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"], "artdoc.media": "Artdoc", "whilewerehere.be": "While We’re Here", "lafabricanocturna.com": "La Fabrica Nocturna"}
     return known.get(h, h)
 
 
@@ -200,6 +202,7 @@ def honours(p, found):
 
 
 def main():
+    from PIL import Image
     check()
     env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["extract"] = lambda k, d: d[k]
@@ -227,7 +230,7 @@ def main():
         pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "around": around(k, s, v), "honours": honours(people[s], v) if k == "people" and people[s].get("own_awards") else [], "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(R / "assets", OUT / "assets")
-    frags, urls = {}, []
+    frags, urls, total = {}, [], 0
     for lang in LANGS:
         t = lambda v, l=lang: pick(v, l)
         w = {k: pick(v, lang) for k, v in words.items()}
@@ -237,35 +240,44 @@ def main():
             url = base(lang) + path
             ctx = {**common, **data, "path": path, "alts": {l: site["url"] + base(l) + path for l in LANGS}, "alt_paths": {l: base(l) + path for l in LANGS}, "url": site["url"] + url}
             name, role = t(site["name"]), t(site["role"])
+            u, here, image, nodes, trail = site["url"], ctx["url"], "", [], []
             if tpl == "film":
                 f = data["f"]
-                gl = (f.get("gloss") or {}).get(lang)                 # перевод названия под официальным
-                title, desc = f"{t(f['title'])}{f' ({gl})' if gl else ''}, {f['year']} – {name}", t(f.get("logline")) or f"{t(f['title'])}, {f['year']}. {name}: {', '.join(w[r] for r in f['roles']).lower()}."
-                image = f"/assets/img/{f['pic']}" if f["pic"] else ""
-                ld = {"@context": "https://schema.org", "@type": "Movie", "name": t(f["title"]), "dateCreated": str(f["year"]), "url": ctx["url"]}
-                if gl:
-                    ld["alternateName"] = gl
-                if "director" in f["roles"]:
-                    ld["director"] = {"@type": "Person", "name": name}
+                title, desc = seo.film(f, lang, t, name, people)
+                image = f"/assets/img/{f['pic']}" if f["pic"] and not f["pic"].endswith(".svg") else ""
+                nodes, trail = [seo.movie(f, here, lang, t, site, people, studios, festivals, w)], [(w["films"], u + base(lang) + "#films"), (t(f["title"]), here)]
             elif tpl == "list":
-                title, desc, image, ld = f"{t(data['item']['name'])} – {name}", f"{t(data['item']['name'])}: " + ", ".join(t(films[s]["title"]) for s in data["found"]), "", None
-                if data["item"].get("lead"):
-                    desc = t(data["item"]["lead"])
+                it, x = data["item"], t(data["item"]["name"])
+                title = seo.PERSON[lang].format(who=x, job=seo.JOB[it["jobs"][0]][lang]) if it.get("lead") else seo.LISTS[data["kind"]][lang].format(x=x, name=name)
+                desc = t(it["lead"]) if it.get("lead") else f"{title}. " + ", ".join(t(films[k]["title"]) for k in data["found"]) + "."
+                trail = [(w[data["kind"]], u + base(lang) + ("people/" if data["kind"] == "people" else "")), (x, here)]
+                if it.get("photo"):
+                    image = f"/assets/img/{it['photo']}"
+                if it.get("lead"):
+                    nodes = [{"@type": "ProfilePage", "url": here, "mainEntity": {"@type": "Person", "name": x, "alternateName": [v for v in it["name"].values() if v != x], "jobTitle": seo.JOB[it["jobs"][0]][lang], "url": here, "image": u + image, "description": t(it["lead"]), "sameAs": it.get("links", [])}}]
             elif tpl == "about":
-                title, desc, image = f"{w['about']} – {name}. {role}", t(bio["lead"]), f"/assets/img/{site['portrait']}" if site.get("portrait") else ""
-                ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": ctx["url"], "mainEntity": {"@type": "Person", "name": name, "jobTitle": role, "url": site["url"], "alumniOf": ["VGIK", "DocNomads"]}}
+                title, desc, image = seo.ABOUT[lang].format(name=name), t(bio["lead"]), f"/assets/img/{site['portrait']}"
+                nodes, trail = [{"@type": "ProfilePage", "url": here, "mainEntity": seo.anna(site, t, lang)}], [(w["about"], here)]
             elif tpl == "people":
-                title, desc, image, ld = f"{w['people']} – {name}", w["people_lead"], "", None
+                title, desc, trail = seo.PEOPLE[lang].format(name=name), w["people_lead"] + " " + ", ".join(t(people[k]["name"]) for k in list(links["people"])[:6]) + ".", [(w["people"], here)]
             else:
-                title, desc, image = f"{name}. {role}", t({l: v[0] for l, v in site["about"].items()}), ""
-                ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": role, "url": site["url"], "alumniOf": ["VGIK", "DocNomads"]}
+                title, desc = (v.format(name=name) for v in seo.HOME[lang])
+                image = f"/assets/img/{site['portrait']}"
+                nodes = [{"@type": "WebSite", "@id": u + "/#site", "name": "By Anna Art", "alternateName": [name, "byanna.art"], "url": u + "/", "inLanguage": list(LANGS)}, seo.anna(site, t, lang)]
+            if trail:
+                nodes.append(seo.crumbs(name, u + base(lang), trail))
+            show = seo.indexable(tpl, data)
+            ctx.update(noindex=not show, locale=seo.LOCALE, twitter="summary_large_image" if tpl == "film" and image else "summary")
+            ld = {"@context": "https://schema.org", "@graph": nodes}
             ctx.update(title=title, desc=desc, image=image, ld=json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") if ld else "")
             body = env.get_template(tpl + ".html").render(ctx)
             full = env.get_template("base.html").render({**ctx, "body": body})
             out = OUT / url.lstrip("/") / "index.html"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(full, "utf-8")
-            urls.append((site["url"] + url, ctx["alts"]))
+            if show:
+                urls.append((site["url"] + url, ctx["alts"]))
+            total += 1
             frags[url] = {"t": title, "l": lang, "h": env.get_template("shell.html").render({**ctx, "body": body})}
     w = {k: pick(v, "en") for k, v in words.items()}
     (OUT / "404.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>404</title><link rel="stylesheet" href="/assets/style.css"><main class="list"><header><h1>{w["not_found"]}</h1><p><a href="/">{pick(site["name"], "en")}</a></p></header></main></html>', "utf-8")
@@ -274,6 +286,10 @@ def main():
     (OUT / "robots.txt").write_text("User-agent: *\n" + ("Disallow: /\n" if site.get("draft") else f"Allow: /\nSitemap: {site['url']}/sitemap.xml\n"), "utf-8")
     (OUT / "CNAME").write_text(site["url"].split("//")[1] + "\n", "utf-8")
     (OUT / ".nojekyll").write_text("", "utf-8")
+    icon = Image.new("RGB", (120, 120), (17, 16, 16))
+    icon.paste((236, 234, 231), (22, 34, 98, 86))
+    icon.save(OUT / "favicon.png")
+    icon.resize((48, 48)).save(OUT / "favicon.ico")
     # метка версии в адресах: браузер сразу берёт новые стили и фото, а не старые из памяти
     tags = {}
     def stamp(m):
@@ -283,7 +299,7 @@ def main():
         return f'="{m[1]}{tags[m[1]]}"'
     for f in OUT.rglob("*.html"):
         f.write_text(re.sub(r'="(/assets/[^"?]+)"', stamp, f.read_text("utf-8")), "utf-8")
-    print(f"Готово: {len(urls)} страниц, {len(films)} фильмов")
+    print(f"Готово: {total} страниц, {len(films)} фильмов, поисковикам: {len(urls)}")
     if "--preview" in sys.argv:
         preview(frags)
 

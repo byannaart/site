@@ -38,7 +38,7 @@ writer: { en: Writer, ru: Сценарист, pt: Argumento, es: Guion }
 editor: { en: Editor, ru: Монтаж, pt: Montagem, es: Montaje }
 editing: { en: Editing, ru: Монтаж, pt: Montagem, es: Montaje }
 cinematographer: { en: Cinematographer, ru: Оператор, pt: Direção de fotografia, es: Dirección de fotografía }
-animator: { en: Animator, ru: Аниматор, pt: Animação, es: Animación }
+animator: { en: Animation, ru: Анимация, pt: Animação, es: Animación }
 designer: { en: Production designer, ru: Художник-постановщик, pt: Direção artística, es: Dirección de arte }
 sound: { en: Sound, ru: Звук, pt: Som, es: Sonido }
 music: { en: Music, ru: Композитор, pt: Música, es: Música }
@@ -76,3 +76,4 @@ all_more: { en: Show all, ru: Весь список, pt: Ver tudo, es: Ver todo 
 source_site: { en: Source, ru: Источник, pt: Fonte, es: Fuente }
 related_to: { en: Connections, ru: Что с этим связано, pt: Ligações, es: Conexiones }
 trailer: { en: trailer, ru: трейлер, pt: trailer, es: tráiler }
+frame_from: { en: "Still from the film", ru: "Кадр из фильма", pt: "Fotograma do filme", es: "Fotograma de la película" }
