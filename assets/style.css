@@ -248,3 +248,7 @@ a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 .around{padding-top:clamp(40px,5vw,72px)}.around h2{margin-bottom:24px}
 .all{padding-top:clamp(28px,4vw,56px)}
 .list+.shots,.list+.row{padding-top:clamp(40px,5vw,72px)}
+/* люди: квадрат, все портреты одинаковые, вместо фото буквы в том же свете */
+.folk .mug,.person .mug{aspect-ratio:1}
+.folk .mug:not(.cut){background:radial-gradient(circle at 32% 22%,#2b2725,var(--bg) 72%)}
+.folk b .n{display:inline;font:500 13px/1 Golos,system-ui,sans-serif;color:var(--warm)}
