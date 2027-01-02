@@ -17,6 +17,7 @@ more:
     en: Vladimir Jurowski. Longing for Winter
     ru: Владимир Юровский. Тоска по зиме
   url: http://elenalaskari.ru/?page_id=814
+  video: https://www.youtube.com/watch?v=UVAWxNYGQUo
 - year: 2022
   title:
     en: Why Does Music Play for Us
@@ -54,11 +55,16 @@ more:
     en: Where Is Matryona?
     ru: Где Матрена?
   url: http://elenalaskari.ru/?page_id=84
+  video: https://www.youtube.com/watch?v=vhkNg-jjHcU
+  trailer: true
+  people:
+  - artur-sokolov
 - year: 2018
   title:
     en: The Steep Staircase
     ru: Крутая лестница
   url: http://elenalaskari.ru/?p=544
+  video: https://www.youtube.com/watch?v=bsive3ByK10
 - year: 2018
   title:
     en: Faith as Hope and Love
@@ -82,6 +88,7 @@ more:
   title:
     en: Tatiana and Her Children
     ru: Татьяна и ее дети
+  video: https://www.youtube.com/watch?v=oZ7IRhrtCRo
 - year: 2016
   title:
     en: The Chess King and the Beauty
@@ -306,6 +313,33 @@ own_awards:
     en: Artdocfest
     ru: Артдокфест
 - film:
+    en: Tatiana and Her Children
+    ru: Татьяна и ее дети
+  year: 2016
+  fest: *id001
+  prize:
+    en: Grand Prix and audience award
+    ru: Гран-при и приз зрительских симпатий
+    pt: Grande Prémio e prémio do público
+    es: Gran Premio y premio del público
+- film:
+    en: Tatiana and Her Children
+    ru: Татьяна и ее дети
+  year: 2016
+  fest: &id003
+    en: Lavr Award
+    ru: Премия «Лавр»
+  prize:
+    en: Nomination, best non-fiction film
+    ru: Номинация «Лучший неигровой фильм»
+    pt: Nomeação, melhor filme de não ficção
+    es: Nominación, mejor película de no ficción
+- film:
+    en: Tatiana and Her Children
+    ru: Татьяна и ее дети
+  year: 2016
+  fest: *id002
+- film:
     en: The Steep Staircase
     ru: Крутая лестница
   year: 2018
@@ -332,9 +366,7 @@ own_awards:
     en: Shnoll. From 0 to 80
     ru: Шноль. От 0 до 80
   year: 2011
-  fest: &id004
-    en: Lavr Award
-    ru: Премия «Лавр»
+  fest: *id003
   prize:
     en: Finalist, best television series
     ru: Финалист, лучший телевизионный сериал
@@ -343,7 +375,7 @@ own_awards:
 - film:
     en: A Family Comedy
     ru: Семейная комедия
-  fest: &id003
+  fest: &id004
     en: Rossiya, Yekaterinburg
     ru: «Россия», Екатеринбург
   prize:
@@ -366,11 +398,11 @@ own_awards:
 - film:
     en: The Fourth Cow
     ru: Четвертая корова
-  fest: *id003
+  fest: *id004
 - film:
     en: Police Day
     ru: День милиции
-  fest: *id003
+  fest: *id004
   prize:
     en: Prize for a successful debut
     ru: Приз за удачный дебют
@@ -380,7 +412,7 @@ own_awards:
     en: Police Day
     ru: День милиции
   year: 2006
-  fest: *id004
+  fest: *id003
   prize:
     en: Finalist, best debut
     ru: Финалист, лучший дебют

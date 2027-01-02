@@ -75,3 +75,4 @@ more_films: { en: Other films, ru: Другие фильмы, pt: Outros filmes,
 all_more: { en: Show all, ru: Весь список, pt: Ver tudo, es: Ver todo }
 source_site: { en: Source, ru: Источник, pt: Fonte, es: Fuente }
 related_to: { en: Connections, ru: Что с этим связано, pt: Ligações, es: Conexiones }
+trailer: { en: trailer, ru: трейлер, pt: trailer, es: tráiler }

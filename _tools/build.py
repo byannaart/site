@@ -105,6 +105,29 @@ for _f in films.values():
     pictures(_f)
 
 
+def vimeo_still(u, name):
+    """Кадр ролика с Vimeo: адрес картинки спрашиваем у самого Vimeo."""
+    if (IMG / name).exists():
+        return name
+    try:
+        req = urllib.request.Request("https://vimeo.com/api/oembed.json?width=1280&url=" + u, headers={"User-Agent": "byanna.art"})
+        return grab(json.load(urllib.request.urlopen(req, timeout=15))["thumbnail_url"], name)
+    except (OSError, ValueError, KeyError):
+        return ""
+
+
+for _p in people.values():                            # ролики на страницах людей: кадр для карточки
+    for _m in _p.get("more", []):
+        _u = _m.get("video") or ""
+        _y = re.search(r"(?:youtu\.be/|v=|embed/)([\w-]{11})", _u)
+        if _y:
+            _m["pic"] = fetch(_y[1], ["maxresdefault", "sddefault", "hqdefault"], f"yt-{_y[1]}.jpg")
+            if _m["pic"] is None:
+                print(f"{_m['title']['en']}: ролика на YouTube больше нет")
+                _m["video"] = ""
+        elif "vimeo.com/" in _u:
+            _m["pic"] = vimeo_still(_u, f"vimeo-{_u.rsplit('/', 1)[1]}.jpg")
+
 for _k, _p in people.items():                          # фото: поле photo или файл assets/img/person-<имя>.jpg
     _p["photo"] = _p.get("photo") or next((x.name for x in sorted(IMG.glob(f"person-{_k}.*"))), "")
     _p["cut"] = _p["photo"].endswith(".webp") and (IMG / _p["photo"]).read_bytes()[12:16] == b"VP8X" and bool((IMG / _p["photo"]).read_bytes()[20] & 16)   # фото без фона: остаётся цветным

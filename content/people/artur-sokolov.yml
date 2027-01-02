@@ -10,10 +10,10 @@ jobs:
 - cinematographer
 - director
 lead:
-  en: Artur Sokolov is a documentary cinematographer and director. He has shot more than 30 documentaries.
-  ru: Артур Соколов – оператор и режиссёр документального кино. Как оператор снял больше 30 документальных фильмов.
-  pt: Artur Sokolov é diretor de fotografia e realizador de documentários. Filmou mais de 30 documentários.
-  es: Artur Sokolov es director de fotografía y director de documentales. Ha filmado más de 30 documentales.
+  en: Artur Sokolov is a documentary cinematographer and director. He has shot more than 30 documentaries, among them Object 817, selected for Sundance in 2024.
+  ru: Артур Соколов – оператор и режиссёр документального кино. Как оператор снял больше 30 документальных фильмов, среди них «Объект 817», участник Sundance 2024 года.
+  pt: Artur Sokolov é diretor de fotografia e realizador de documentários. Filmou mais de 30 documentários, entre eles Object 817, selecionado para Sundance em 2024.
+  es: Artur Sokolov es director de fotografía y director de documentales. Ha filmado más de 30 documentales, entre ellos Object 817, seleccionado en Sundance en 2024.
 bio:
   en: He was born in a small Siberian village, and studied at the Surikov Art College and the Institute of Architecture and Design in Krasnoyarsk. He took part in the SiberiaDOC residencies. He is a member of the Guild of Non-Fiction Film and teaches on the New DOC programme at the Moscow Film School.
   ru: Родился в маленьком сибирском посёлке. Учился в Художественном училище им. В. И. Сурикова и Институте архитектуры и дизайна в Красноярске, участвовал в резиденциях SiberiaDOC. Член Гильдии неигрового кино, преподаёт на программе «Новый DOC» в Московской школе кино.
@@ -36,10 +36,17 @@ more:
   roles:
   - cinematographer
   url: https://artdoc.media/movie/kotlovan_2025_80
+  video: https://vimeo.com/1087993798
+  trailer: true
 - year: 2024
   title:
     en: Object 817
     ru: Объект 817
+  roles:
+  - cinematographer
+  url: https://www.whilewerehere.be/films/object-817
+  video: https://vimeo.com/1087475978
+  trailer: true
 - year: 2023
   title:
     en: Scene by Scene
@@ -48,13 +55,14 @@ more:
   - director
   - writer
   - cinematographer
-- year: 2023
+- year: 2024
   title:
     en: Constellation
     ru: Созвездие
   roles:
   - director
   - cinematographer
+  url: https://lafabricanocturna.com/film/constellation/
 - year: 2022
   title:
     en: Ivan’s Ladder
@@ -65,6 +73,12 @@ more:
   title:
     en: Where Is Matryona?
     ru: Где Матрена?
+  roles:
+  - cinematographer
+  video: https://www.youtube.com/watch?v=vhkNg-jjHcU
+  trailer: true
+  people:
+  - elena-laskari
 - year: 2019
   title:
     en: Moth
@@ -73,7 +87,8 @@ more:
   - director
   - writer
   - cinematographer
-  url: https://vimeo.com/700326463
+  video: https://vimeo.com/700326463
+  trailer: true
 - year: 2018
   title:
     en: Shards
@@ -119,6 +134,81 @@ own_awards:
     en: Lavr Award
     ru: Премия «Лавр»
 - film:
+    en: Object 817
+    ru: Объект 817
+  year: 2024
+  fest:
+    en: Sundance Film Festival
+- film:
+    en: Object 817
+    ru: Объект 817
+  year: 2025
+  fest:
+    en: Huesca International Film Festival
+    ru: Международный кинофестиваль в Уэске
+    pt: Festival Internacional de Huesca
+    es: Festival Internacional de Cine de Huesca
+  prize:
+    en: First prize of the jury
+    ru: Первый приз жюри
+    pt: Primeiro prémio do júri
+    es: Primer premio del jurado
+- film:
+    en: Object 817
+    ru: Объект 817
+  year: 2025
+  fest:
+    en: Leuven Short Film Festival
+    ru: Фестиваль короткометражного кино в Лёвене
+  prize:
+    en: Best film; best documentary
+    ru: Лучший фильм; лучший документальный фильм
+    pt: Melhor filme; melhor documentário
+    es: Mejor película; mejor documental
+- film:
+    en: Object 817
+    ru: Объект 817
+  year: 2025
+  fest:
+    en: Ghent Viewpoint Documentary Festival
+  prize:
+    en: Best experimental film
+    ru: Лучший экспериментальный фильм
+    pt: Melhor filme experimental
+    es: Mejor película experimental
+- film:
+    en: Object 817
+    ru: Объект 817
+  year: 2024
+  fest:
+    en: ZagrebDox
+- film:
+    en: Object 817
+    ru: Объект 817
+  year: 2024
+  fest:
+    en: Thessaloniki International Film Festival
+    ru: Международный кинофестиваль в Салониках
+- film:
+    en: Object 817
+    ru: Объект 817
+  year: 2024
+  fest:
+    en: Denver Film Festival
+    ru: Кинофестиваль в Денвере
+- film:
+    en: Constellation
+    ru: Созвездие
+  fest: &id001
+    en: Flahertiana
+    ru: Флаэртиана
+- film:
+    en: Constellation
+    ru: Созвездие
+  fest:
+    en: Moscow International Film Festival
+    ru: Московский международный кинофестиваль
+- film:
     en: Scene by Scene
     ru: Сцена за сценой
   fest:
@@ -138,9 +228,7 @@ own_awards:
 - film:
     en: Scene by Scene
     ru: Сцена за сценой
-  fest: &id001
-    en: Flahertiana
-    ru: Флаэртиана
+  fest: *id001
 - film:
     en: Scene by Scene
     ru: Сцена за сценой

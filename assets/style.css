@@ -263,3 +263,10 @@ a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 @media print{.list .btns,.list .grid,.around,.shots,.all,.fold,.other p{display:none!important}.list>header,.other,.list .sub{padding:0 0 5mm}.list.person>header{grid-template-columns:38mm 1fr;gap:8mm}.list.person .mug{background:#111;width:100%}.list h1{font-size:28pt}.other h2{font-size:15pt;margin:0 0 2mm}.other{break-inside:auto}.row1[hidden]{display:grid!important}.row1,.aw.two-col li{padding:2pt 0;font-size:9pt;break-inside:avoid}.row1 em{font-size:8pt}.list.person .log{font-size:13pt}.list.person .intro{font-size:10pt}}
 .only-print{display:none!important}
 @media print{.only-print{display:grid!important;margin-bottom:5mm}.picks.two-col,.aw.two-col{grid-template-columns:1fr 1fr;gap:0 8mm}.aw.two-col li{grid-template-columns:9mm 1fr;gap:3mm;line-height:1.35}.row1{grid-template-columns:9mm 1fr;gap:3mm}.list .sub{font-size:15pt;padding-bottom:2mm}main:has(.list.person)~.foot{display:none}}
+
+/* ролики на страницах людей: играют на месте */
+.other .grid.clips{padding:0 0 36px}
+.clips .pic{background:radial-gradient(circle at 32% 22%,#2b2725,#171514 75%)}
+.clips .to{position:static}.clips .by{display:inline-block;margin-top:4px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.clips .by:hover{color:var(--warm)}.clips .card:hover .go{background:var(--warm);color:var(--bg)}
+@media print{.grid.clips{display:none!important}.row1.only-print{display:grid!important;margin:0}}
