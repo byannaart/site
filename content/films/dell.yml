@@ -1,60 +1,57 @@
-title:
-  en: Dell and His Space to Dwell
-  ru: Дель и его Предел
-gloss:
-  pt: Dell e o seu lugar
-  es: Dell y su lugar
+title: Дель и его Предел
 year: 2013
 minutes: 64
 format: feature
-sections:
-- camera
 roles:
 - cinematographer
+logline: Режиссёр Дель решает создать настоящий театр в городке, где, по словам классика, человеку жить незачем.
+video: https://www.youtube.com/watch?v=X9OrM4Z7i1o
+still: /assets/img/still-dell.webp
+frames:
+- /assets/img/dell-frame-1.jpg
+crew:
+- role: director
+  who: elena-laskari
+- role: camera
+  who: polina-razina
+- role: music
+  who: anton-silaev
+- role: producer
+  who: ivan-tverdovsky
+studios:
+- tochka-zreniya
+awards:
+- festival: saratov
+  year: 2014
+  result: prize
+  prize: Специальный приз
+  en: Special prize
+  pt: Prémio especial
+  es: Premio especial
+- festival: message-to-man
+  year: 2014
+  result: selection
+- festival: flahertiana
+  year: 2014
+  result: selection
 countries:
 - ru
 themes:
 - theatre
 - small-town
-logline:
-  en: A director named Dell decides to build a real theatre in a small town where, a classic once wrote, nobody needs to live.
-  ru: Режиссёр Дель решает создать настоящий театр в городке, где, по словам классика, человеку жить незачем.
-  pt: Um encenador chamado Dell decide criar um teatro a sério numa pequena cidade onde, como escreveu um clássico, ninguém precisa de viver.
-  es: Un director llamado Dell decide crear un teatro de verdad en una pequeña ciudad donde, como escribió un clásico, nadie necesita vivir.
-crew:
-- - director
-  - elena-laskari
-- - camera
-  - polina-razina
-- - music
-  - anton-silaev
-- - producer
-  - ivan-tverdovsky
-- - production
-  - tochka-zreniya
-awards:
-- festival: saratov
-  result: prize
-  year: 2014
-  prize:
-    en: Special prize
-    ru: Специальный приз
-    pt: Prémio especial
-    es: Premio especial
-- festival: message-to-man
-  result: selection
-  year: 2014
-- festival: flahertiana
-  result: selection
-  year: 2014
-video: https://www.youtube.com/watch?v=X9OrM4Z7i1o
-frames:
-- dell-frame-1.jpg
-still: still-dell.webp
-cover: dell.svg
-featured: true
+making:
+- feature-length
 links:
 - https://www.kinopoisk.ru/film/915295/
 - http://elenalaskari.ru/?page_id=312
-making:
-- feature-length
+featured: true
+en:
+  title: Dell and His Space to Dwell
+  logline: A director named Dell decides to build a real theatre in a small town where, a classic once wrote, nobody needs to live.
+pt:
+  title: Dell e o seu lugar
+  logline: Um encenador chamado Dell decide criar um teatro a sério numa pequena cidade onde, como escreveu um clássico, ninguém precisa de viver.
+es:
+  title: Dell y su lugar
+  logline: Un director llamado Dell decide crear un teatro de verdad en una pequeña ciudad donde, como escribió un clásico, nadie necesita vivir.
+cover: /assets/img/dell.svg

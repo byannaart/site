@@ -1,69 +1,60 @@
-title:
-  en: Once Upon a Time There Lived a Mother
-  ru: Жила-была мама
-gloss:
-  pt: Era uma vez uma mãe
-  es: Érase una vez una madre
+title: Жила-была мама
 year: 2010
 minutes: 7.5
 format: animation
-sections:
-- directing
-- animation
 roles:
 - director
 - animator
+logline: Мама спасает свою большую семью из брюха Чудо-рыбы. Перекладка по мотивам Питера Брейгеля Старшего.
+video: https://www.youtube.com/watch?v=4g6cCHTemzU
+studios:
+- vgik
+awards:
+- festival: screen-stockport
+  year: 2011
+  result: prize
+  prize: Silver Animation Award
+- festival: artkino
+  result: prize
+  prize: Специальный приз
+  en: Special prize
+  pt: Prémio especial
+  es: Premio especial
+- festival: kinoproba
+  result: prize
+  prize: Приз зрителей
+  en: Audience prize
+  pt: Prémio do público
+  es: Premio del público
+- festival: baltic-herring
+  result: prize
+  prize: Особое упоминание жюри
+  en: Honourable mention
+  pt: Menção honrosa
+  es: Mención de honor
+- festival: unprecedented-cinema
+  result: prize
+  prize: Специальный приз жюри
+  en: Special jury prize
+  pt: Prémio especial do júri
+  es: Premio especial del jurado
 countries:
 - ru
 themes:
 - family
-logline:
-  en: A mother rescues her big family from the belly of a Wonder-Fish. A cut-out tale after Pieter Bruegel the Elder.
-  ru: Мама спасает свою большую семью из брюха Чудо-рыбы. Перекладка по мотивам Питера Брейгеля Старшего.
-  pt: Uma mãe salva a sua família numerosa da barriga de um peixe maravilhoso. Animação de recortes inspirada em Pieter Bruegel, o Velho.
-  es: Una madre salva a su gran familia del vientre de un pez prodigioso. Animación de recortes inspirada en Pieter Bruegel el Viejo.
-crew:
-- - production
-  - vgik
-awards:
-- festival: screen-stockport
-  result: prize
-  year: 2011
-  prize:
-    en: Silver Animation Award
-- festival: artkino
-  result: prize
-  prize:
-    en: Special prize
-    ru: Специальный приз
-    pt: Prémio especial
-    es: Premio especial
-- festival: kinoproba
-  result: prize
-  prize:
-    en: Audience prize
-    ru: Приз зрителей
-    pt: Prémio do público
-    es: Premio del público
-- festival: baltic-herring
-  result: prize
-  prize:
-    en: Honourable mention
-    ru: Особое упоминание жюри
-    pt: Menção honrosa
-    es: Mención de honor
-- festival: unprecedented-cinema
-  result: prize
-  prize:
-    en: Special jury prize
-    ru: Специальный приз жюри
-    pt: Prémio especial do júri
-    es: Premio especial del jurado
-video: https://www.youtube.com/watch?v=4g6cCHTemzU
-cover: once-upon-a-time.svg
-featured: true
-links:
-- https://kinoglaz.fr/index.php?page=fiche_film&num=7037
 making:
 - cut-out
 - student-film
+links:
+- https://kinoglaz.fr/index.php?page=fiche_film&num=7037
+featured: true
+en:
+  title: Once Upon a Time There Lived a Mother
+  logline: A mother rescues her big family from the belly of a Wonder-Fish. A cut-out tale after Pieter Bruegel the Elder.
+pt:
+  title: Era uma vez uma mãe
+  logline: Uma mãe salva a sua família numerosa da barriga de um peixe maravilhoso. Animação de recortes inspirada em Pieter Bruegel, o Velho.
+es:
+  title: Érase una vez una madre
+  logline: Una madre salva a su gran familia del vientre de un pez prodigioso. Animación de recortes inspirada en Pieter Bruegel el Viejo.
+cover: /assets/img/once-upon-a-time.svg

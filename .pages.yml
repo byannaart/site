@@ -1,3 +1,608 @@
+# Форма админки app.pagescms.org
 media:
+- name: img
+  label: Картинки
   input: assets/img
   output: /assets/img
+  categories:
+  - image
+  rename: safe
+settings:
+  content:
+    merge: true
+content:
+- name: films
+  label: Фильмы
+  type: collection
+  path: content/films
+  format: yaml
+  filename: film-{year}{month}{day}{hour}{minute}{second}.yml
+  create:
+    label: Добавить фильм
+  operations:
+    create: true
+    rename: false
+    delete: true
+  view:
+    primary: title
+    fields:
+    - title
+    - year
+    - featured
+    - hidden
+    default:
+      sort: year
+      order: desc
+  fields:
+  - name: title
+    label: Название по-русски
+    type: string
+    required: true
+  - name: year
+    label: Год
+    type: number
+    required: true
+  - name: minutes
+    label: Длительность, минут
+    type: number
+  - name: format
+    label: Формат
+    type: select
+    required: true
+    default: short
+    options:
+      values:
+      - value: feature
+        label: Полнометражный
+      - value: short
+        label: Короткометражный
+      - value: animation
+        label: Анимация
+  - name: roles
+    label: Моя роль
+    type: select
+    required: true
+    options:
+      values:
+      - value: director
+        label: Режиссёр
+      - value: writer
+        label: Сценарист
+      - value: cinematographer
+        label: Оператор
+      - value: editor
+        label: Монтаж
+      - value: animator
+        label: Анимация
+      - value: designer
+        label: Художник-постановщик
+      - value: sound
+        label: Звук
+      - value: producer
+        label: Продюсер
+      multiple: true
+  - name: logline
+    label: О чём фильм
+    type: text
+    description: Одна или две фразы
+  - name: video
+    label: Ссылка на видео
+    type: string
+    description: YouTube, Vimeo, Rutube или VK Видео. Видео будет играть прямо на сайте
+  - name: still
+    label: Главный кадр
+    type: image
+    description: 'Можно оставить пустым: у роликов с YouTube и Vimeo кадр возьмётся сам'
+    options:
+      media: img
+  - name: frames
+    label: Кадры из фильма
+    type: image
+    description: Можно загрузить сразу несколько. Если пусто, у YouTube возьмутся три кадра
+    options:
+      media: img
+      multiple: true
+  - name: crew
+    label: Съёмочная группа
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.role}: {fields.who}{fields.who_new}'
+    fields:
+    - name: role
+      label: Кем работал
+      type: select
+      required: true
+      options:
+        values:
+        - value: director
+          label: Режиссёр
+        - value: writer
+          label: Сценарист
+        - value: camera
+          label: Камера
+        - value: editing
+          label: Монтаж
+        - value: animator
+          label: Анимация
+        - value: designer
+          label: Художник-постановщик
+        - value: sound
+          label: Звук
+        - value: music
+          label: Композитор
+        - value: producer
+          label: Продюсер
+    - name: who
+      label: Человек
+      type: reference
+      options:
+        collection: people
+        value: '{basename}'
+        label: '{fields.name}'
+        search: fields.name,fields.en
+    - name: who_new
+      label: Нет в списке? Имя и фамилия
+      type: string
+      description: Впишите название. После сохранения страница создастся сама
+  - name: studios
+    label: Студии и школы
+    type: reference
+    options:
+      collection: studios
+      multiple: true
+      value: '{basename}'
+      label: '{fields.name}'
+      search: fields.name,fields.en
+  - name: studios_new
+    label: Студии нет в списке?
+    type: string
+    description: Впишите название. После сохранения страница создастся сама
+  - name: awards
+    label: Фестивали и награды
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.year} {fields.festival}{fields.festival_new} {fields.prize}'
+    fields:
+    - name: festival
+      label: Фестиваль
+      type: reference
+      options:
+        collection: festivals
+        value: '{basename}'
+        label: '{fields.name}'
+        search: fields.name,fields.en
+    - name: festival_new
+      label: Нет в списке? Название фестиваля
+      type: string
+      description: Впишите название. После сохранения страница создастся сама
+    - name: year
+      label: Год
+      type: number
+    - name: result
+      label: Результат
+      type: select
+      required: true
+      default: selection
+      options:
+        values:
+        - value: prize
+          label: Награда
+        - value: nomination
+          label: Номинация
+        - value: selection
+          label: Участие в программе
+    - name: prize
+      label: Название приза или программы
+      type: string
+    - name: en
+      label: То же по-английски
+      type: string
+    - name: pt
+      label: То же по-португальски
+      type: string
+    - name: es
+      label: То же по-испански
+      type: string
+  - name: countries
+    label: Страны
+    type: select
+    options:
+      values:
+      - value: ru
+        label: Россия
+      - value: at
+        label: Австрия
+      - value: az
+        label: Азербайджан
+      - value: am
+        label: Армения
+      - value: by
+        label: Беларусь
+      - value: be
+        label: Бельгия
+      - value: bg
+        label: Болгария
+      - value: br
+        label: Бразилия
+      - value: gb
+        label: Великобритания
+      - value: hu
+        label: Венгрия
+      - value: de
+        label: Германия
+      - value: gr
+        label: Греция
+      - value: ge
+        label: Грузия
+      - value: dk
+        label: Дания
+      - value: il
+        label: Израиль
+      - value: in
+        label: Индия
+      - value: es
+        label: Испания
+      - value: it
+        label: Италия
+      - value: kz
+        label: Казахстан
+      - value: ca
+        label: Канада
+      - value: kg
+        label: Киргизия
+      - value: cn
+        label: Китай
+      - value: lv
+        label: Латвия
+      - value: lt
+        label: Литва
+      - value: mx
+        label: Мексика
+      - value: mn
+        label: Монголия
+      - value: nl
+        label: Нидерланды
+      - value: 'no'
+        label: Норвегия
+      - value: pl
+        label: Польша
+      - value: pt
+        label: Португалия
+      - value: ro
+        label: Румыния
+      - value: us
+        label: США
+      - value: rs
+        label: Сербия
+      - value: tr
+        label: Турция
+      - value: uz
+        label: Узбекистан
+      - value: fi
+        label: Финляндия
+      - value: fr
+        label: Франция
+      - value: hr
+        label: Хорватия
+      - value: cz
+        label: Чехия
+      - value: ch
+        label: Швейцария
+      - value: se
+        label: Швеция
+      - value: ee
+        label: Эстония
+      - value: jp
+        label: Япония
+      multiple: true
+  - name: themes
+    label: Темы
+    type: reference
+    options:
+      collection: themes
+      multiple: true
+      value: '{basename}'
+      label: '{fields.name}'
+      search: fields.name,fields.en
+  - name: themes_new
+    label: Темы нет в списке?
+    type: string
+    description: Впишите название. После сохранения страница создастся сама
+  - name: making
+    label: 'За кадром: как снято'
+    type: reference
+    options:
+      collection: making
+      multiple: true
+      value: '{basename}'
+      label: '{fields.name}'
+      search: fields.name,fields.en
+  - name: making_new
+    label: Нет в списке «За кадром»?
+    type: string
+    description: Впишите название. После сохранения страница создастся сама
+  - name: links
+    label: Где ещё есть фильм
+    type: string
+    description: 'Кинопоиск, IMDb, страница на фестивале: по одной ссылке в строке'
+    list: true
+  - name: en
+    label: 'Английский: перевод'
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Английский: перевод'
+    fields:
+    - name: title
+      label: Английское название
+      type: string
+    - name: logline
+      label: О чём фильм
+      type: text
+  - name: pt
+    label: 'Португальский: перевод'
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Португальский: перевод'
+    fields:
+    - name: title
+      label: Перевод названия
+      type: string
+    - name: logline
+      label: О чём фильм
+      type: text
+  - name: es
+    label: 'Испанский: перевод'
+    type: object
+    collapsible:
+      collapsed: true
+      summary: 'Испанский: перевод'
+    fields:
+    - name: title
+      label: Перевод названия
+      type: string
+    - name: logline
+      label: О чём фильм
+      type: text
+  - name: featured
+    label: ★ На главную
+    type: boolean
+    default: false
+    description: Фильм попадёт в большой баннер и в начало сайта
+  - name: hidden
+    label: Скрыть с сайта
+    type: boolean
+    default: false
+    description: Удобно, пока фильм не заполнен до конца
+- name: lists
+  label: Списки
+  type: group
+  items:
+  - name: people
+    label: Люди
+    type: collection
+    path: content/people
+    format: yaml
+    filename: new-{year}{month}{day}{hour}{minute}{second}.yml
+    create:
+      label: Добавить человека
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: name
+      fields:
+      - name
+      - en
+      - hidden
+      default:
+        sort: name
+        order: asc
+    fields:
+    - name: name
+      label: Имя и фамилия по-русски
+      type: string
+      required: true
+    - &id001
+      name: en
+      label: По-английски
+      type: string
+      description: Если пусто, напишем русское название латиницей
+    - &id002
+      name: pt
+      label: По-португальски
+      type: string
+    - &id003
+      name: es
+      label: По-испански
+      type: string
+    - name: photo
+      label: Портрет
+      type: image
+      description: Квадратный. Лучше без фона, в формате WebP
+      options:
+        media: img
+    - &id004
+      name: links
+      label: Ссылки
+      type: string
+      description: 'Сайт, Кинопоиск, IMDb: по одной в строке'
+      list: true
+    - &id005
+      name: aliases
+      label: Как ещё пишут
+      type: string
+      description: Другие написания через запятую, чтобы не завести второй раз
+    - name: hidden
+      label: Скрыть с сайта
+      type: boolean
+      default: false
+  - name: festivals
+    label: Фестивали
+    type: collection
+    path: content/festivals
+    format: yaml
+    filename: new-{year}{month}{day}{hour}{minute}{second}.yml
+    create:
+      label: Добавить фестиваль
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: name
+      fields:
+      - name
+      - en
+      - hidden
+      default:
+        sort: name
+        order: asc
+    fields:
+    - name: name
+      label: Название
+      type: string
+      required: true
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - name: hidden
+      label: Скрыть с сайта
+      type: boolean
+      default: false
+  - name: studios
+    label: Студии и школы
+    type: collection
+    path: content/studios
+    format: yaml
+    filename: new-{year}{month}{day}{hour}{minute}{second}.yml
+    create:
+      label: Добавить студию
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: name
+      fields:
+      - name
+      - en
+      - hidden
+      default:
+        sort: name
+        order: asc
+    fields:
+    - name: name
+      label: Название
+      type: string
+      required: true
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - name: hidden
+      label: Скрыть с сайта
+      type: boolean
+      default: false
+  - name: themes
+    label: Темы
+    type: collection
+    path: content/themes
+    format: yaml
+    filename: new-{year}{month}{day}{hour}{minute}{second}.yml
+    create:
+      label: Добавить тему
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: name
+      fields:
+      - name
+      - en
+      - hidden
+      default:
+        sort: name
+        order: asc
+    fields:
+    - name: name
+      label: Тема
+      type: string
+      required: true
+    - *id001
+    - *id002
+    - *id003
+    - *id005
+    - name: hidden
+      label: Скрыть с сайта
+      type: boolean
+      default: false
+  - name: making
+    label: 'За кадром: как снято'
+    type: collection
+    path: content/making
+    format: yaml
+    filename: new-{year}{month}{day}{hour}{minute}{second}.yml
+    create:
+      label: Добавить
+    operations:
+      create: true
+      rename: false
+      delete: true
+    view:
+      primary: name
+      fields:
+      - name
+      - en
+      - hidden
+      default:
+        sort: name
+        order: asc
+    fields:
+    - name: name
+      label: Название
+      type: string
+      required: true
+    - *id001
+    - *id002
+    - *id003
+    - *id005
+    - name: hidden
+      label: Скрыть с сайта
+      type: boolean
+      default: false
+- name: order
+  label: Порядок на сайте
+  type: file
+  path: content/order.yml
+  format: yaml
+  fields:
+  - name: films
+    label: 'Фильмы: верхний будет первым'
+    description: Перетащите строки. Новый фильм сам встаёт наверх
+    type: reference
+    list: true
+    options:
+      collection: films
+      value: '{basename}'
+      label: '{fields.title}, {fields.year}'
+      search: fields.title
+  - name: festivals
+    label: 'Фестивали: важные наверх'
+    type: reference
+    list: true
+    options:
+      collection: festivals
+      value: '{basename}'
+      label: '{fields.name}'
+      search: fields.name

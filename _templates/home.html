@@ -7,7 +7,7 @@
 {% if f.loop %}<video src="{{ f.loop }}" muted loop autoplay playsinline></video>{% elif f.pic %}<img src="/assets/img/{{ f.pic }}" alt="">{% endif %}
 <div class="shade"></div>
 <div class="say"><h2><a href="{{ base }}films/{{ f.slug }}/">{{ t(f.title) }}</a></h2>
-<div class="side">{% if f.gloss and f.gloss[lang] %}<p class="gloss">{{ f.gloss[lang] }}</p>{% endif %}<p>{{ t(f.logline) }}</p><div class="btns">{% if f.video %}<a class="btn" href="{{ base }}films/{{ f.slug }}/" data-embed="{{ embed(f.video) }}" data-title="{{ t(f.title) }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7z" fill="currentColor"/></svg>{{ w.watch }}</a>{% endif %}<a class="btn ghost" href="{{ base }}films/{{ f.slug }}/">{{ w.open_film }}</a></div></div></div>
+<div class="side">{% if f.gloss and f.gloss[lang] %}<p class="gloss">{{ f.gloss[lang] }}</p>{% endif %}<p>{{ t(f.logline) }}</p><div class="btns">{% if f.video %}<a class="btn" href="{{ base }}films/{{ f.slug }}/" {% if embed(f.video) %}data-embed="{{ embed(f.video) }}" {% endif %}data-title="{{ t(f.title) }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7z" fill="currentColor"/></svg>{{ w.watch }}</a>{% endif %}<a class="btn ghost" href="{{ base }}films/{{ f.slug }}/">{{ w.open_film }}</a></div></div></div>
 </article>
 {% endfor %}
 </div>
@@ -17,7 +17,7 @@
 <section class="who{% if face %} face{% endif %}"><div><h1>{{ t(site.name) }}</h1><p>{{ t(site.role) }}</p><p class="intro">{{ site.about[lang][0] }}</p><a class="btn ghost" href="{{ base }}about/">{{ w.about }}</a></div>
 {% if site.portrait %}<img src="/assets/img/{{ site.portrait }}" alt="{{ t(site.name) }}">{% elif site.draft %}<div class="slot">{{ w.portrait }}</div>{% endif %}</section>
 <div id="films">
-{% for sec in ['directing', 'camera', 'animation'] %}
+{% for sec in ['directing', 'camera', 'animation', 'other_work'] if sec != 'other_work' or films.values()|map(attribute='sections')|select('equalto', ['other_work'])|list %}
 <section class="row"><header><h2>{{ w[sec] }}</h2>{% set xs = order|map('extract', films)|list %}{% set n = namespace(k=0) %}{% for x in xs if sec in x.sections %}{% set n.k = n.k + 1 %}{% endfor %}{% if n.k > 3 %}{% include "_arrows.html" %}{% endif %}</header>
 <div class="reel" tabindex="0" role="region" aria-label="{{ w[sec] }}">{% for x in xs if sec in x.sections %}{% include "_card.html" %}{% endfor %}</div></section>
 {% endfor %}

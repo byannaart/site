@@ -1,18 +1,85 @@
-title:
-  en: Don’t Hesitate to Come for a Visit, Mom
-  ru: Приезжай к нам в гости, мама
-gloss:
-  pt: Vem visitar-nos, mãe
-  es: Ven a visitarnos, mamá
+title: Приезжай к нам в гости, мама
 year: 2020
 minutes: 12
 format: short
-sections:
-- directing
 roles:
 - director
 - writer
 - editor
+logline: Маму и маленькую дочь разделили визы. Каждый день они встречаются на экране телефона.
+video: https://www.youtube.com/watch?v=0QTIPiXSgLc
+still: /assets/img/still-visit-mom.webp
+frames:
+- /assets/img/poster-visit-mom.webp
+crew:
+- role: camera
+  who: artur-sokolov
+- role: editing
+  who: daria-razumnikova
+- role: sound
+  who: david-vranken
+- role: producer
+  who: daphne-pascual
+studios:
+- docnomads
+awards:
+- festival: visions-du-reel
+  year: 2021
+  result: prize
+  prize: IDFA Spotlight Award
+- festival: verzio
+  year: 2021
+  result: prize
+  prize: Лучший студенческий фильм
+  en: Best student film
+  pt: Melhor filme de estudante
+  es: Mejor película estudiantil
+- festival: lago
+  year: 2021
+  result: prize
+  prize: Unicef Teens Award, специальное упоминание
+  en: Unicef Teens Award, special mention
+  pt: Unicef Teens Award, menção especial
+  es: Unicef Teens Award, mención especial
+- festival: hot-docs
+  year: 2021
+  result: selection
+- festival: zagrebdox
+  year: 2021
+  result: selection
+- festival: dokubaku
+  year: 2021
+  result: selection
+- festival: sehsuchte
+  year: 2021
+  result: selection
+- festival: artdocfest
+  year: 2020
+  result: selection
+- festival: flahertiana
+  year: 2020
+  result: selection
+- festival: go-short
+  result: selection
+- festival: vienna-shorts
+  result: selection
+- festival: doclisboa
+  year: 2021
+  result: selection
+  prize: Португальский конкурс
+  en: Portuguese Competition
+  pt: Competição Portuguesa
+  es: Competición Portuguesa
+- festival: eastern-neighbours
+  result: selection
+- festival: olympia
+  result: selection
+- festival: silver-eye
+  year: 2021
+  result: nomination
+- festival: macau
+  year: 2021
+  result: selection
 countries:
 - be
 - hu
@@ -21,93 +88,20 @@ countries:
 themes:
 - family
 - distance
-logline:
-  en: A mother and her small daughter, kept apart by visas, meet every day on a phone screen.
-  ru: Маму и маленькую дочь разделили визы. Каждый день они встречаются на экране телефона.
-  pt: Uma mãe e a filha pequena, separadas pelos vistos, encontram-se todos os dias no ecrã de um telefone.
-  es: Una madre y su hija pequeña, separadas por los visados, se encuentran cada día en la pantalla de un teléfono.
-crew:
-- - camera
-  - artur-sokolov
-- - editing
-  - daria-razumnikova
-- - sound
-  - david-vranken
-- - producer
-  - daphne-pascual
-- - production
-  - docnomads
-awards:
-- festival: visions-du-reel
-  result: prize
-  year: 2021
-  prize:
-    en: IDFA Spotlight Award
-- festival: verzio
-  result: prize
-  year: 2021
-  prize:
-    en: Best student film
-    ru: Лучший студенческий фильм
-    pt: Melhor filme de estudante
-    es: Mejor película estudiantil
-- festival: lago
-  result: prize
-  year: 2021
-  prize:
-    en: Unicef Teens Award, special mention
-    ru: Unicef Teens Award, специальное упоминание
-    pt: Unicef Teens Award, menção especial
-    es: Unicef Teens Award, mención especial
-- festival: hot-docs
-  result: selection
-  year: 2021
-- festival: zagrebdox
-  result: selection
-  year: 2021
-- festival: dokubaku
-  result: selection
-  year: 2021
-- festival: sehsuchte
-  result: selection
-  year: 2021
-- festival: artdocfest
-  result: selection
-  year: 2020
-- festival: flahertiana
-  result: selection
-  year: 2020
-- festival: go-short
-  result: selection
-- festival: vienna-shorts
-  result: selection
-- festival: doclisboa
-  result: selection
-  year: 2021
-  prize:
-    en: Portuguese Competition
-    ru: Португальский конкурс
-    pt: Competição Portuguesa
-    es: Competición Portuguesa
-- festival: eastern-neighbours
-  result: selection
-- festival: olympia
-  result: selection
-- festival: silver-eye
-  result: nomination
-  year: 2021
-- festival: macau
-  result: selection
-  year: 2021
-video: https://www.youtube.com/watch?v=0QTIPiXSgLc
-still: still-visit-mom.webp
-frames:
-- poster-visit-mom.webp
-cover: visit-mom.svg
-featured: true
+making:
+- student-film
 links:
 - https://www.imdb.com/title/tt14956788/
 - https://dafilms.com/film/12438-don-t-hesitate-to-come-for-a-visit-mom
 - https://www.verzio.org/en/2021/films/dont-hesitate-to-come-for-a-visit-mom
-making:
-- student-film
+featured: true
+en:
+  title: Don’t Hesitate to Come for a Visit, Mom
+  logline: A mother and her small daughter, kept apart by visas, meet every day on a phone screen.
+pt:
+  title: Vem visitar-nos, mãe
+  logline: Uma mãe e a filha pequena, separadas pelos vistos, encontram-se todos os dias no ecrã de um telefone.
+es:
+  title: Ven a visitarnos, mamá
+  logline: Una madre y su hija pequeña, separadas por los visados, se encuentran cada día en la pantalla de un teléfono.
+cover: /assets/img/visit-mom.svg

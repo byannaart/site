@@ -1,29 +1,16 @@
-title:
-  en: Niko Pirosmani
-  ru: Нико Пиросмани
+title: Нико Пиросмани
 year: 2011
 minutes: 10.5
 format: animation
-sections:
-- directing
-- animation
 roles:
 - director
 - writer
 - designer
-countries:
-- ru
-themes:
-- art
-- portrait
-logline:
-  en: The last day of the Georgian painter Niko Pirosmani, spent among his own creations.
-  ru: Последний день художника Нико Пиросмани среди его собственных картин.
-  pt: O último dia do pintor georgiano Niko Pirosmani, entre as suas próprias criações.
-  es: El último día del pintor georgiano Niko Pirosmani, entre sus propias creaciones.
+logline: Последний день художника Нико Пиросмани среди его собственных картин.
+video: https://www.youtube.com/watch?v=aimUx6jIkp4
 crew:
-- - producer
-  - ivan-tverdovsky
+- role: producer
+  who: ivan-tverdovsky
 awards:
 - festival: athens-animfest
   result: selection
@@ -31,10 +18,21 @@ awards:
   result: selection
 - festival: kino-likbez
   result: selection
-video: https://www.youtube.com/watch?v=aimUx6jIkp4
-cover: niko-pirosmani.svg
-featured: true
-links:
-- https://kinoglaz.fr/index.php?page=fiche_film&num=6630
+countries:
+- ru
+themes:
+- art
+- portrait
 making:
 - cut-out
+links:
+- https://kinoglaz.fr/index.php?page=fiche_film&num=6630
+featured: true
+en:
+  title: Niko Pirosmani
+  logline: The last day of the Georgian painter Niko Pirosmani, spent among his own creations.
+pt:
+  logline: O último dia do pintor georgiano Niko Pirosmani, entre as suas próprias criações.
+es:
+  logline: El último día del pintor georgiano Niko Pirosmani, entre sus propias creaciones.
+cover: /assets/img/niko-pirosmani.svg

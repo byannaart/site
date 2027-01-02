@@ -1,6 +1,6 @@
-name:
-  en: Artur Sokolov
-  ru: Артур Соколов
+name: Артур Соколов
+en: Artur Sokolov
+photo: /assets/img/person-artur-sokolov.webp
 role: camera
 kind: person
 links:
@@ -198,7 +198,7 @@ own_awards:
 - film:
     en: Constellation
     ru: Созвездие
-  fest: &id001
+  fest:
     en: Flahertiana
     ru: Флаэртиана
 - film:
@@ -227,7 +227,9 @@ own_awards:
 - film:
     en: Scene by Scene
     ru: Сцена за сценой
-  fest: *id001
+  fest:
+    en: Flahertiana
+    ru: Флаэртиана
 - film:
     en: Scene by Scene
     ru: Сцена за сценой
@@ -249,4 +251,6 @@ own_awards:
 - film:
     en: Moth
     ru: Мотылёк
-  fest: *id001
+  fest:
+    en: Flahertiana
+    ru: Флаэртиана

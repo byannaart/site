@@ -1,6 +1,6 @@
-name:
-  en: Elena Laskari
-  ru: Елена Ласкари
+name: Елена Ласкари
+en: Elena Laskari
+photo: /assets/img/person-elena-laskari.webp
 role: director
 kind: person
 links:
@@ -238,7 +238,7 @@ own_awards:
     en: Do I Really Have to Die?
     ru: Можно я не буду умирать?
   year: 2024
-  fest: &id001
+  fest:
     en: Saratov Sufferings
     ru: Саратовские страдания
   prize:
@@ -274,14 +274,16 @@ own_awards:
     en: Do I Really Have to Die?
     ru: Можно я не буду умирать?
   year: 2024
-  fest: &id002
+  fest:
     en: Flahertiana
     ru: Флаэртиана
 - film:
     en: Vladimir Jurowski. Longing for Winter
     ru: Владимир Юровский. Тоска по зиме
   year: 2023
-  fest: *id001
+  fest:
+    en: Saratov Sufferings
+    ru: Саратовские страдания
   prize:
     en: Grand prize, Saratov Open City programme
     ru: Главный приз программы «Саратов – открытый город»
@@ -291,7 +293,9 @@ own_awards:
     en: Under Anaesthesia
     ru: Под наркозом
   year: 2022
-  fest: *id001
+  fest:
+    en: Saratov Sufferings
+    ru: Саратовские страдания
   prize:
     en: Prize of the regional Ministry of Culture
     ru: Приз министерства культуры Саратовской области
@@ -308,7 +312,9 @@ own_awards:
     en: Under Anaesthesia
     ru: Под наркозом
   year: 2021
-  fest: *id002
+  fest:
+    en: Flahertiana
+    ru: Флаэртиана
 - film:
     en: Where Is Matryona?
     ru: Где Матрена?
@@ -320,7 +326,9 @@ own_awards:
     en: Tatiana and Her Children
     ru: Татьяна и ее дети
   year: 2016
-  fest: *id001
+  fest:
+    en: Saratov Sufferings
+    ru: Саратовские страдания
   prize:
     en: Grand Prix and audience award
     ru: Гран-при и приз зрительских симпатий
@@ -330,7 +338,7 @@ own_awards:
     en: Tatiana and Her Children
     ru: Татьяна и ее дети
   year: 2016
-  fest: &id003
+  fest:
     en: Lavr Award
     ru: Премия «Лавр»
   prize:
@@ -342,7 +350,9 @@ own_awards:
     en: Tatiana and Her Children
     ru: Татьяна и ее дети
   year: 2016
-  fest: *id002
+  fest:
+    en: Flahertiana
+    ru: Флаэртиана
 - film:
     en: The Steep Staircase
     ru: Крутая лестница
@@ -370,7 +380,9 @@ own_awards:
     en: Shnoll. From 0 to 80
     ru: Шноль. От 0 до 80
   year: 2011
-  fest: *id003
+  fest:
+    en: Lavr Award
+    ru: Премия «Лавр»
   prize:
     en: Finalist, best television series
     ru: Финалист, лучший телевизионный сериал
@@ -379,7 +391,7 @@ own_awards:
 - film:
     en: A Family Comedy
     ru: Семейная комедия
-  fest: &id004
+  fest:
     en: Rossiya, Yekaterinburg
     ru: «Россия», Екатеринбург
   prize:
@@ -402,11 +414,15 @@ own_awards:
 - film:
     en: The Fourth Cow
     ru: Четвертая корова
-  fest: *id004
+  fest:
+    en: Rossiya, Yekaterinburg
+    ru: «Россия», Екатеринбург
 - film:
     en: Police Day
     ru: День милиции
-  fest: *id004
+  fest:
+    en: Rossiya, Yekaterinburg
+    ru: «Россия», Екатеринбург
   prize:
     en: Prize for a successful debut
     ru: Приз за удачный дебют
@@ -416,7 +432,9 @@ own_awards:
     en: Police Day
     ru: День милиции
   year: 2006
-  fest: *id003
+  fest:
+    en: Lavr Award
+    ru: Премия «Лавр»
   prize:
     en: Finalist, best debut
     ru: Финалист, лучший дебют

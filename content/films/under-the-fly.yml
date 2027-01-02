@@ -1,84 +1,77 @@
-title:
-  en: Portrait “Under the Fly”
-  ru: Портрет «под мухой»
-gloss:
-  pt: Retrato «com um copo a mais»
-  es: Retrato «con una copa de más»
+title: Портрет «под мухой»
 year: 2008
 minutes: 55
 format: feature
-sections:
-- camera
-- animation
 roles:
 - cinematographer
 - animator
+logline: Короткие истории из жизни Олега Григорьева, поэта и художника ленинградского андеграунда.
+video: https://www.youtube.com/watch?v=B6h3GoR8Mi4
+still: /assets/img/still-under-the-fly.webp
+crew:
+- role: director
+  who: elena-laskari
+- role: music
+  who: anton-silaev
+- role: producer
+  who: ivan-tverdovsky
+studios:
+- tochka-zreniya
+awards:
+- festival: window-to-russia
+  result: prize
+  prize: Главный приз и диплом за визуальное решение
+  en: Grand prize; diploma for visual design
+  pt: Grande prémio; diploma de conceção visual
+  es: Gran premio; diploma a la concepción visual
+- festival: message-to-man
+  result: prize
+  prize: Приз Павла Когана
+  en: Pavel Kogan Prize
+  pt: Prémio Pavel Kogan
+  es: Premio Pavel Kogan
+- festival: gatchina
+  year: 2010
+  result: prize
+  prize: Лучший неигровой фильм
+  en: Best non-fiction film
+  pt: Melhor filme de não ficção
+  es: Mejor película de no ficción
+- festival: saratov
+  year: 2009
+  result: prize
+  prize: Специальное упоминание жюри
+  en: Special mention of the jury
+  pt: Menção especial do júri
+  es: Mención especial del jurado
+- festival: lavr
+  year: 2009
+  result: nomination
+- festival: miff
+  year: 2008
+  result: selection
+- festival: artdocfest
+  year: 2009
+  result: selection
 countries:
 - ru
 themes:
 - poetry
 - art
 - portrait
-logline:
-  en: Short stories from the life of Oleg Grigoriev, poet and artist of the Leningrad underground.
-  ru: Короткие истории из жизни Олега Григорьева, поэта и художника ленинградского андеграунда.
-  pt: Pequenas histórias da vida de Oleg Grigoriev, poeta e artista da cena underground de Leninegrado.
-  es: Pequeñas historias de la vida de Oleg Grigoriev, poeta y artista de la escena underground de Leningrado.
-crew:
-- - director
-  - elena-laskari
-- - music
-  - anton-silaev
-- - producer
-  - ivan-tverdovsky
-- - production
-  - tochka-zreniya
-awards:
-- festival: window-to-russia
-  result: prize
-  prize:
-    en: Grand prize; diploma for visual design
-    ru: Главный приз и диплом за визуальное решение
-    pt: Grande prémio; diploma de conceção visual
-    es: Gran premio; diploma a la concepción visual
-- festival: message-to-man
-  result: prize
-  prize:
-    en: Pavel Kogan Prize
-    ru: Приз Павла Когана
-    pt: Prémio Pavel Kogan
-    es: Premio Pavel Kogan
-- festival: gatchina
-  result: prize
-  year: 2010
-  prize:
-    en: Best non-fiction film
-    ru: Лучший неигровой фильм
-    pt: Melhor filme de não ficção
-    es: Mejor película de no ficción
-- festival: saratov
-  result: prize
-  year: 2009
-  prize:
-    en: Special mention of the jury
-    ru: Специальное упоминание жюри
-    pt: Menção especial do júri
-    es: Mención especial del jurado
-- festival: lavr
-  result: nomination
-  year: 2009
-- festival: miff
-  result: selection
-  year: 2008
-- festival: artdocfest
-  result: selection
-  year: 2009
-video: https://www.youtube.com/watch?v=B6h3GoR8Mi4
-still: still-under-the-fly.webp
-cover: under-the-fly.svg
-featured: true
+making:
+- animation-in-documentary
 links:
 - https://www.kinopoisk.ru/film/841290/
 - http://elenalaskari.ru/?page_id=226
-making:
-- animation-in-documentary
+featured: true
+en:
+  title: Portrait “Under the Fly”
+  logline: Short stories from the life of Oleg Grigoriev, poet and artist of the Leningrad underground.
+pt:
+  title: Retrato «com um copo a mais»
+  logline: Pequenas histórias da vida de Oleg Grigoriev, poeta e artista da cena underground de Leninegrado.
+es:
+  title: Retrato «con una copa de más»
+  logline: Pequeñas historias de la vida de Oleg Grigoriev, poeta y artista de la escena underground de Leningrado.
+cover: /assets/img/under-the-fly.svg

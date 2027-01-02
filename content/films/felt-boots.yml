@@ -1,60 +1,56 @@
-title:
-  en: Felt Boots
-  ru: Валенки
-gloss:
-  pt: Botas de feltro
-  es: Botas de fieltro
+title: Валенки
 year: 2012
 format: feature
-sections:
-- camera
 roles:
 - cinematographer
+logline: На старой фабрике в Ельце валенки до сих пор валяют вручную. Многие семьи работают здесь поколениями.
+video: https://www.youtube.com/watch?v=cdDdB1zh5Rk
+frames:
+- /assets/img/felt-boots-frame-1.jpg
+- /assets/img/felt-boots-frame-2.jpg
+- /assets/img/yt-cdDdB1zh5Rk-1.jpg
+- /assets/img/yt-cdDdB1zh5Rk-3.jpg
+crew:
+- role: director
+  who: elena-laskari
+- role: camera
+  who: petr-solovyov
+- role: music
+  who: anton-silaev
+- role: producer
+  who: evgeny-kokusev
+studios:
+- kinoartel
+awards:
+- festival: rossiya
+  result: prize
+  prize: Лучший полнометражный фильм
+  en: Best feature-length film
+  pt: Melhor longa-metragem
+  es: Mejor largometraje
+- festival: saratov
+  result: prize
+  prize: Лучший фильм панорамы «КИНО.doc»
+  en: Best film, KINO.doc panorama
+  pt: Melhor filme, panorama KINO.doc
+  es: Mejor película, panorama KINO.doc
 countries:
 - ru
 themes:
 - craft
-logline:
-  en: At an old factory in Yelets, felt boots are still made by hand, often by whole families over generations.
-  ru: На старой фабрике в Ельце валенки до сих пор валяют вручную. Многие семьи работают здесь поколениями.
-  pt: Numa velha fábrica em Yelets, as botas de feltro ainda se fazem à mão, muitas vezes por famílias inteiras ao longo de gerações.
-  es: En una vieja fábrica de Yelets las botas de fieltro aún se hacen a mano, a menudo por familias enteras durante generaciones.
-crew:
-- - director
-  - elena-laskari
-- - camera
-  - petr-solovyov
-- - music
-  - anton-silaev
-- - producer
-  - evgeny-kokusev
-- - production
-  - kinoartel
-awards:
-- festival: rossiya
-  result: prize
-  prize:
-    en: Best feature-length film
-    ru: Лучший полнометражный фильм
-    pt: Melhor longa-metragem
-    es: Mejor largometraje
-- festival: saratov
-  result: prize
-  prize:
-    en: Best film, KINO.doc panorama
-    ru: Лучший фильм панорамы «КИНО.doc»
-    pt: Melhor filme, panorama KINO.doc
-    es: Mejor película, panorama KINO.doc
-video: https://www.youtube.com/watch?v=cdDdB1zh5Rk
-frames:
-- felt-boots-frame-1.jpg
-- felt-boots-frame-2.jpg
-- yt-cdDdB1zh5Rk-1.jpg
-- yt-cdDdB1zh5Rk-3.jpg
-cover: felt-boots.svg
-featured: true
+making:
+- feature-length
 links:
 - https://www.kinopoisk.ru/film/4716554/
 - http://elenalaskari.ru/?page_id=293
-making:
-- feature-length
+featured: true
+en:
+  title: Felt Boots
+  logline: At an old factory in Yelets, felt boots are still made by hand, often by whole families over generations.
+pt:
+  title: Botas de feltro
+  logline: Numa velha fábrica em Yelets, as botas de feltro ainda se fazem à mão, muitas vezes por famílias inteiras ao longo de gerações.
+es:
+  title: Botas de fieltro
+  logline: En una vieja fábrica de Yelets las botas de fieltro aún se hacen a mano, a menudo por familias enteras durante generaciones.
+cover: /assets/img/felt-boots.svg

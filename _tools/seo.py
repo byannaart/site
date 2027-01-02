@@ -35,10 +35,18 @@ def indexable(tpl, data):
     return tpl != "list" or bool(data["item"].get("lead")) or len(data["found"]) >= ENOUGH[data["kind"]]
 
 
-def film(f, lang, t, name, people):
+def job(p, w, lang):
+    j = (p.get("jobs") or [""])[0]
+    return JOB[j][lang] if j in JOB else w.get(j, "").lower()
+
+
+def film(f, lang, t, name, people, w):
     """Заголовок и описание фильма: кто что сделал, коротко и правдиво."""
     kind = KIND["animation" if f.get("format") == "animation" else "doc"][lang]
     own, gl, x = "director" in f["roles"], (f.get("gloss") or {}).get(lang), t(f["title"])
+    if not own and "cinematographer" not in f["roles"]:      # Анна здесь и не режиссёр, и не оператор: называем её работу как есть
+        did = w[f["roles"][0]]
+        return f"{x}, {kind}, {f['year']}, {did.lower()}: {name}", " ".join(s for s in (t(f.get("logline")), f"{did}: {name}.") if s)
     if lang == "ru":
         x = x if "«" in x else f"«{x}»"
         title = f"{x} – {kind} {f['year']} года, {'режиссёр' if own else 'оператор'} {name}"
@@ -47,8 +55,8 @@ def film(f, lang, t, name, people):
     else:
         title = f"{x}{f' ({gl})' if gl else ''}, {kind}, {f['year']}{', ' if own else (', fotografia: ' if lang == 'pt' else ', fotografía: ')}{name}"
     boss = next((t(people[p]["name"]) for r, p in f.get("crew", []) if r == "director" and p in people), "")
-    who = {"en": f"Directed by {boss or name}." + ("" if own else f" Cinematography by {name}."), "ru": f"Режиссёр {boss or name}." if own else f"Режиссёр {boss}, оператор {name}.",
-           "pt": f"Realização: {boss or name}." + ("" if own else f" Fotografia: {name}."), "es": f"Dirección: {boss or name}." + ("" if own else f" Fotografía: {name}.")}[lang]
+    who = {"en": (f"Directed by {boss or name}." if own or boss else "") + ("" if own else f" Cinematography by {name}."), "ru": f"Режиссёр {boss or name}." if own else f"Режиссёр {boss}, оператор {name}." if boss else f"Оператор {name}.",
+           "pt": (f"Realização: {boss or name}." if own or boss else "") + ("" if own else f" Fotografia: {name}."), "es": (f"Dirección: {boss or name}." if own or boss else "") + ("" if own else f" Fotografía: {name}.")}[lang]
     desc = " ".join(s for s in (t(f.get("logline")), who, MORE_RU if lang == "ru" and f.get("video") else "") if s)
     return title, desc
 

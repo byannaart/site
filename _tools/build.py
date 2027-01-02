@@ -7,7 +7,7 @@ from collections import OrderedDict
 from pathlib import Path
 import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import seo
+import robot, seo
 from jinja2 import Environment, FileSystemLoader
 
 R = Path(__file__).resolve().parent.parent
@@ -15,24 +15,14 @@ OUT = R / "_site"
 LANGS = ["en", "ru", "pt", "es"]
 
 
-def load(p):
-    return yaml.safe_load(p.read_text("utf-8")) or {}
-
-
-def folder(name):
-    return {p.stem: {**load(p), "slug": p.stem} for p in sorted((R / "content" / name).glob("*.yml"))}
-
-
-site, words = load(R / "content/site.yml"), load(R / "content/words.yml")
-films, people, studios, festivals, themes, making = (folder(x) for x in ("films", "people", "studios", "festivals", "themes", "making"))
-people = {k: p for k, p in people.items() if p.get("kind") != "studio"}   # студии живут в content/studios
-films = {k: f for k, f in films.items() if not f.get("hidden")}
-bio = load(R / "content/about.yml")
-photos = load(R / "content/photos.yml").get("photos", [])
+words = yaml.safe_load((R / "content/words.yml").read_text("utf-8"))
+_all, _rest, photos = robot.collect(words)             # робот прибирает за админкой и отдаёт готовые данные
+films, people, studios, festivals, themes, making = (_all[x] for x in robot.KINDS)
+site, bio, ranks = _rest["site"], _rest["about"], _rest["order"]
 for _p in photos:                                      # размеры нужны, чтобы лента не прыгала при загрузке
     from PIL import Image
     _p["w"], _p["h"] = Image.open(R / "assets/img" / _p["file"]).size
-order = [s for s in load(R / "content/order.yml").get("films", []) if s in films]
+order = [s for s in ranks.get("films", []) if s in films]
 order = [s for s in films if s not in order] + order          # новый фильм сам встаёт первым
 
 
@@ -85,6 +75,17 @@ def grab(url, name):
     return name
 
 
+def vimeo_still(u, name):
+    """Кадр ролика с Vimeo: адрес картинки спрашиваем у самого Vimeo."""
+    if (IMG / name).exists():
+        return name
+    try:
+        req = urllib.request.Request("https://vimeo.com/api/oembed.json?width=1280&url=" + u, headers={"User-Agent": "byanna.art"})
+        return grab(json.load(urllib.request.urlopen(req, timeout=15))["thumbnail_url"], name)
+    except (OSError, ValueError, KeyError):
+        return ""
+
+
 def pictures(f):
     """pic: свой кадр (still), иначе стоп-кадр ролика, иначе рисунок (cover).
     frames: кадры фильма: свои (frames в файле фильма) и три кадра, которые YouTube сам берёт из ролика."""
@@ -99,23 +100,15 @@ def pictures(f):
             f["video"] = ""
         else:
             own += [] if own or f.get("still") else [x for x in (fetch(m[1], [f"maxres{n}", f"sd{n}", f"hq{n}"], f"yt-{m[1]}-{n}.jpg") for n in (1, 2, 3)) if x]
-    f["pic"] = f.get("still") or pic or f.get("cover", "")
+    v = re.search(r"vimeo\.com/(\d+)", f.get("video") or "")
+    if v and not f.get("still"):
+        pic = vimeo_still(f["video"], f"vimeo-{v[1]}.jpg")
+    f["pic"] = f.get("still") or pic or f.get("cover") or (own or [""])[0]
     f["shots"] = [dict(file=x, w=Image.open(IMG / x).width, h=Image.open(IMG / x).height) for x in own]
 
 
 for _f in films.values():
     pictures(_f)
-
-
-def vimeo_still(u, name):
-    """Кадр ролика с Vimeo: адрес картинки спрашиваем у самого Vimeo."""
-    if (IMG / name).exists():
-        return name
-    try:
-        req = urllib.request.Request("https://vimeo.com/api/oembed.json?width=1280&url=" + u, headers={"User-Agent": "byanna.art"})
-        return grab(json.load(urllib.request.urlopen(req, timeout=15))["thumbnail_url"], name)
-    except (OSError, ValueError, KeyError):
-        return ""
 
 
 for _p in people.values():                            # ролики на страницах людей: кадр для карточки
@@ -133,25 +126,15 @@ for _p in people.values():                            # ролики на стр
 for _k, _p in people.items():                          # фото: поле photo или файл assets/img/person-<имя>.jpg
     _p["photo"] = _p.get("photo") or next((x.name for x in sorted(IMG.glob(f"person-{_k}.*"))), "")
     _p["cut"] = _p["photo"].endswith(".webp") and (IMG / _p["photo"]).read_bytes()[12:16] == b"VP8X" and bool((IMG / _p["photo"]).read_bytes()[20] & 16)   # фото без фона: остаётся цветным
-    _p["jobs"] = _p.get("jobs") or list(dict.fromkeys("cinematographer" if r == "camera" else r for f in films.values() for r, p in f.get("crew", []) if p == _k)) or [_p["role"]]
+    _p["jobs"] = _p.get("jobs") or list(dict.fromkeys("cinematographer" if r == "camera" else r for f in films.values() for r, p in f.get("crew", []) if p == _k)) or [x for x in [_p.get("role")] if x in words]
 
 
 def site_name(u, w):
     h = re.sub(r"^www\.", "", u.split("/")[2])
     if "elenalaskari.ru/?" in u:
         return w["laskari_page"]
-    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "moscowfilmschool.ru": "Moscow Film School", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"], "artdoc.media": "Artdoc", "whilewerehere.be": "While We’re Here", "lafabricanocturna.com": "La Fabrica Nocturna"}
+    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "moscowfilmschool.ru": "Moscow Film School", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"], "vk.com": "VK Видео" if w["website"] == "Сайт" else "VK Video", "vkvideo.ru": "VK Видео" if w["website"] == "Сайт" else "VK Video", "rutube.ru": "Rutube", "artdoc.media": "Artdoc", "whilewerehere.be": "While We’re Here", "lafabricanocturna.com": "La Fabrica Nocturna"}
     return known.get(h, h)
-
-
-def check():
-    bad = []
-    for s, f in films.items():
-        bad += [f"{s}: нет человека или студии {p}" for _, p in f.get("crew", []) if p not in people and p not in studios]
-        bad += [f"{s}: нет фестиваля {a['festival']}" for a in f.get("awards", []) if a["festival"] not in festivals]
-        bad += [f"{s}: нет темы {t}" for t in f.get("themes", []) if t not in themes]
-    if bad:
-        sys.exit("Ошибки в данных:\n" + "\n".join(bad))
 
 
 def pick(v, lang):
@@ -167,7 +150,13 @@ def embed(u):
     if m:
         return f"https://www.youtube-nocookie.com/embed/{m[1]}?autoplay=1&playsinline=1&rel=0"
     m = re.search(r"vimeo\.com/(\d+)", u or "")
-    return f"https://player.vimeo.com/video/{m[1]}?autoplay=1&dnt=1" if m else ""
+    if m:
+        return f"https://player.vimeo.com/video/{m[1]}?autoplay=1&dnt=1"
+    m = re.search(r"rutube\.ru/(?:video|play/embed)/(\w+)", u or "")
+    if m:
+        return f"https://rutube.ru/play/embed/{m[1]}"
+    m = re.search(r"(?:vk\.com|vkvideo\.ru)/.*?video(-?\d+)_(\d+)", u or "")
+    return f"https://vk.com/video_ext.php?oid={m[1]}&id={m[2]}&autoplay=1" if m else ""
 
 
 def group(kind, src):
@@ -203,11 +192,10 @@ def honours(p, found):
 
 def main():
     from PIL import Image
-    check()
     env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["extract"] = lambda k, d: d[k]
     links = {k: group(k, src) for k, src in (("people", people), ("studios", studios), ("festivals", festivals), ("themes", themes), ("making", making))}
-    rank = load(R / "content/order.yml").get("festivals", [])       # важные фестивали первыми, новые в конец
+    rank = ranks.get("festivals", [])       # важные фестивали первыми, новые в конец
     links["festivals"] = dict(sorted(links["festivals"].items(), key=lambda x: rank.index(x[0]) if x[0] in rank else len(rank)))
     src = {"people": people, "studios": studios, "festivals": festivals, "themes": themes, "making": making}
 
@@ -243,18 +231,18 @@ def main():
             u, here, image, nodes, trail = site["url"], ctx["url"], "", [], []
             if tpl == "film":
                 f = data["f"]
-                title, desc = seo.film(f, lang, t, name, people)
+                title, desc = seo.film(f, lang, t, name, people, w)
                 image = f"/assets/img/{f['pic']}" if f["pic"] and not f["pic"].endswith(".svg") else ""
                 nodes, trail = [seo.movie(f, here, lang, t, site, people, studios, festivals, w)], [(w["films"], u + base(lang) + "#films"), (t(f["title"]), here)]
             elif tpl == "list":
                 it, x = data["item"], t(data["item"]["name"])
-                title = seo.PERSON[lang].format(who=x, job=seo.JOB[it["jobs"][0]][lang]) if it.get("lead") else seo.LISTS[data["kind"]][lang].format(x=x, name=name)
+                title = seo.PERSON[lang].format(who=x, job=seo.job(it, w, lang)) if it.get("lead") else seo.LISTS[data["kind"]][lang].format(x=x, name=name)
                 desc = t(it["lead"]) if it.get("lead") else f"{title}. " + ", ".join(t(films[k]["title"]) for k in data["found"]) + "."
                 trail = [(w[data["kind"]], u + base(lang) + ("people/" if data["kind"] == "people" else "")), (x, here)]
                 if it.get("photo"):
                     image = f"/assets/img/{it['photo']}"
                 if it.get("lead"):
-                    nodes = [{"@type": "ProfilePage", "url": here, "mainEntity": {"@type": "Person", "name": x, "alternateName": [v for v in it["name"].values() if v != x], "jobTitle": seo.JOB[it["jobs"][0]][lang], "url": here, "image": u + image, "description": t(it["lead"]), "sameAs": it.get("links", [])}}]
+                    nodes = [{"@type": "ProfilePage", "url": here, "mainEntity": {"@type": "Person", "name": x, "alternateName": [v for v in it["name"].values() if v != x], "jobTitle": seo.job(it, w, lang), "url": here, "image": u + image, "description": t(it["lead"]), "sameAs": it.get("links", [])}}]
             elif tpl == "about":
                 title, desc, image = seo.ABOUT[lang].format(name=name), t(bio["lead"]), f"/assets/img/{site['portrait']}"
                 nodes, trail = [{"@type": "ProfilePage", "url": here, "mainEntity": seo.anna(site, t, lang)}], [(w["about"], here)]

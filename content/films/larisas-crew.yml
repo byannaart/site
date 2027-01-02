@@ -1,59 +1,57 @@
-title:
-  en: Larisa’s Crew
-  ru: Ларисина артель
-gloss:
-  pt: O coletivo de Larisa
-  es: El taller de Larisa
+title: Ларисина артель
 year: 2015
 minutes: 62
 format: feature
-sections:
-- camera
 roles:
 - cinematographer
+logline: Женская артель пишет картины, которые покупают на рынках и у дорог.
+video: https://www.youtube.com/watch?v=-9Se7hVp7WA
+still: /assets/img/yt--9Se7hVp7WA-1.jpg
+frames:
+- /assets/img/yt--9Se7hVp7WA-2.jpg
+- /assets/img/yt--9Se7hVp7WA-3.jpg
+crew:
+- role: director
+  who: elena-laskari
+- role: music
+  who: anton-silaev
+- role: sound
+  who: kirill-bodrov
+- role: producer
+  who: aleksei-khanyutin
+- role: producer
+  who: ekaterina-meliksetova
+studios:
+- art-project
+awards:
+- festival: lavr
+  year: 2015
+  result: nomination
+- festival: miff
+  year: 2015
+  result: selection
+- festival: artdocfest
+  year: 2015
+  result: selection
 countries:
 - ru
 themes:
 - craft
 - art
 - women
-video: https://www.youtube.com/watch?v=-9Se7hVp7WA
-logline:
-  en: A women’s artel paints the pictures that Russia buys at markets and roadside stalls.
-  ru: Женская артель пишет картины, которые покупают на рынках и у дорог.
-  pt: Um coletivo de mulheres pinta os quadros que se vendem nos mercados e à beira da estrada.
-  es: Un taller de mujeres pinta los cuadros que se venden en los mercados y al borde de la carretera.
-crew:
-- - director
-  - elena-laskari
-- - music
-  - anton-silaev
-- - sound
-  - kirill-bodrov
-- - producer
-  - aleksei-khanyutin
-- - producer
-  - ekaterina-meliksetova
-- - production
-  - art-project
-awards:
-- festival: lavr
-  result: nomination
-  year: 2015
-- festival: miff
-  result: selection
-  year: 2015
-- festival: artdocfest
-  result: selection
-  year: 2015
-still: yt--9Se7hVp7WA-1.jpg
-frames:
-- yt--9Se7hVp7WA-2.jpg
-- yt--9Se7hVp7WA-3.jpg
-cover: larisas-crew.svg
-featured: true
+making:
+- feature-length
 links:
 - https://www.kinopoisk.ru/film/915297/
 - http://elenalaskari.ru/?page_id=338
-making:
-- feature-length
+featured: true
+en:
+  title: Larisa’s Crew
+  logline: A women’s artel paints the pictures that Russia buys at markets and roadside stalls.
+pt:
+  title: O coletivo de Larisa
+  logline: Um coletivo de mulheres pinta os quadros que se vendem nos mercados e à beira da estrada.
+es:
+  title: El taller de Larisa
+  logline: Un taller de mujeres pinta los cuadros que se venden en los mercados y al borde de la carretera.
+cover: /assets/img/larisas-crew.svg

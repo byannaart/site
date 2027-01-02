@@ -1,65 +1,62 @@
-title:
-  en: Ceremony
-  ru: Церемония
-gloss:
-  pt: Cerimónia
-  es: Ceremonia
+title: Церемония
 year: 2015
 minutes: 56
 format: feature
-sections:
-- camera
 roles:
 - cinematographer
+logline: Какими будут ваши похороны и кто на них придёт? В Новосибирске об этом можно договориться заранее.
+video: https://www.youtube.com/watch?v=0hXkOYEK-8E
+still: /assets/img/still-ceremony.webp
+frames:
+- /assets/img/ceremony-frame-8.jpg
+- /assets/img/ceremony-frame-7.jpg
+- /assets/img/ceremony-frame-3.jpg
+- /assets/img/ceremony-frame-4.jpg
+- /assets/img/ceremony-frame-5.jpg
+- /assets/img/ceremony-frame-6.jpg
+- /assets/img/ceremony-frame-2.jpg
+- /assets/img/yt-0hXkOYEK-8E-3.jpg
+crew:
+- role: director
+  who: elena-laskari
+- role: camera
+  who: askar-imanalin
+- role: producer
+  who: evgeny-kokusev
+studios:
+- kinoartel
+awards:
+- festival: message-to-man
+  year: 2015
+  result: prize
+  prize: «Кентавр», лучший полнометражный фильм национального конкурса
+  en: Centaur, best feature-length film, national competition
+  pt: Centauro, melhor longa-metragem, competição nacional
+  es: Centauro, mejor largometraje, competición nacional
+- festival: lavr
+  year: 2015
+  result: nomination
+- festival: artdocfest
+  year: 2015
+  result: selection
 countries:
 - ru
 themes:
 - farewell
 - portrait
-logline:
-  en: What would your own funeral look like, and who would come? In Novosibirsk you can arrange it in advance.
-  ru: Какими будут ваши похороны и кто на них придёт? В Новосибирске об этом можно договориться заранее.
-  pt: Como seria o seu próprio funeral, e quem viria? Em Novosibirsk, pode tratar-se disso com antecedência.
-  es: ¿Cómo sería tu propio funeral y quién vendría? En Novosibirsk se puede organizar con antelación.
-crew:
-- - director
-  - elena-laskari
-- - camera
-  - askar-imanalin
-- - producer
-  - evgeny-kokusev
-- - production
-  - kinoartel
-awards:
-- festival: message-to-man
-  result: prize
-  year: 2015
-  prize:
-    en: Centaur, best feature-length film, national competition
-    ru: «Кентавр», лучший полнометражный фильм национального конкурса
-    pt: Centauro, melhor longa-metragem, competição nacional
-    es: Centauro, mejor largometraje, competición nacional
-- festival: lavr
-  result: nomination
-  year: 2015
-- festival: artdocfest
-  result: selection
-  year: 2015
-video: https://www.youtube.com/watch?v=0hXkOYEK-8E
-still: still-ceremony.webp
-frames:
-- ceremony-frame-8.jpg
-- ceremony-frame-7.jpg
-- ceremony-frame-3.jpg
-- ceremony-frame-4.jpg
-- ceremony-frame-5.jpg
-- ceremony-frame-6.jpg
-- ceremony-frame-2.jpg
-- yt-0hXkOYEK-8E-3.jpg
-cover: ceremony.svg
-featured: true
+making:
+- feature-length
 links:
 - https://www.kinopoisk.ru/film/933226/
 - http://elenalaskari.ru/?page_id=319
-making:
-- feature-length
+featured: true
+en:
+  title: Ceremony
+  logline: What would your own funeral look like, and who would come? In Novosibirsk you can arrange it in advance.
+pt:
+  title: Cerimónia
+  logline: Como seria o seu próprio funeral, e quem viria? Em Novosibirsk, pode tratar-se disso com antecedência.
+es:
+  title: Ceremonia
+  logline: ¿Cómo sería tu propio funeral y quién vendría? En Novosibirsk se puede organizar con antelación.
+cover: /assets/img/ceremony.svg

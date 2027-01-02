@@ -1,17 +1,30 @@
-title:
-  en: Nobody Knows Where Valerik Lives
-  ru: Никто не знает, где живет Валерик
-gloss:
-  pt: Ninguém sabe onde vive Valerik
-  es: Nadie sabe dónde vive Valerik
+title: Никто не знает, где живет Валерик
 year: 2022
 minutes: 25
 format: short
-sections:
-- directing
 roles:
 - director
 - writer
+logline: Охотник из сибирской деревни всю зиму снимает себя в лесу, чтобы потом показать это жене.
+crew:
+- role: camera
+  who: valery-navozov
+- role: sound
+  who: tamas-bohacs
+- role: producer
+  who: attila-kekesi
+studios:
+- docnomads
+awards:
+- festival: saratov
+  result: prize
+  prize: Главный приз «Саратовская гармония»
+  en: Grand prize, Saratov Harmony
+  pt: Grande prémio «Harmonia de Saratov»
+  es: Gran premio «Armonía de Sarátov»
+- festival: artdocfest
+  year: 2023
+  result: selection
 countries:
 - hu
 - be
@@ -20,34 +33,18 @@ themes:
 - siberia
 - nature
 - portrait
-logline:
-  en: A hunter in a remote Siberian village films his winters in the forest, so that his wife can see them too.
-  ru: Охотник из сибирской деревни всю зиму снимает себя в лесу, чтобы потом показать это жене.
-  pt: Um caçador de uma aldeia remota da Sibéria filma os seus invernos na floresta para os mostrar à mulher.
-  es: Un cazador de una aldea remota de Siberia filma sus inviernos en el bosque para enseñárselos a su mujer.
-crew:
-- - camera
-  - valery-navozov
-- - sound
-  - tamas-bohacs
-- - producer
-  - attila-kekesi
-- - production
-  - docnomads
-awards:
-- festival: saratov
-  result: prize
-  prize:
-    en: Grand prize, Saratov Harmony
-    ru: Главный приз «Саратовская гармония»
-    pt: Grande prémio «Harmonia de Saratov»
-    es: Gran premio «Armonía de Sarátov»
-- festival: artdocfest
-  result: selection
-  year: 2023
-cover: valerik.svg
-featured: true
-links:
-- https://www.kinopoisk.ru/film/5352971/
 making:
 - found-footage
+links:
+- https://www.kinopoisk.ru/film/5352971/
+featured: true
+en:
+  title: Nobody Knows Where Valerik Lives
+  logline: A hunter in a remote Siberian village films his winters in the forest, so that his wife can see them too.
+pt:
+  title: Ninguém sabe onde vive Valerik
+  logline: Um caçador de uma aldeia remota da Sibéria filma os seus invernos na floresta para os mostrar à mulher.
+es:
+  title: Nadie sabe dónde vive Valerik
+  logline: Un cazador de una aldea remota de Siberia filma sus inviernos en el bosque para enseñárselos a su mujer.
+cover: /assets/img/valerik.svg

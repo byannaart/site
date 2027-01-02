@@ -77,3 +77,44 @@ source_site: { en: Source, ru: Источник, pt: Fonte, es: Fuente }
 related_to: { en: Connections, ru: Что с этим связано, pt: Ligações, es: Conexiones }
 trailer: { en: trailer, ru: трейлер, pt: trailer, es: tráiler }
 frame_from: { en: "Still from the film", ru: "Кадр из фильма", pt: "Fotograma do filme", es: "Fotograma de la película" }
+# страны
+am: {en: Armenia, ru: Армения, pt: Arménia, es: Armenia}
+at: {en: Austria, ru: Австрия, pt: Áustria, es: Austria}
+az: {en: Azerbaijan, ru: Азербайджан, pt: Azerbaijão, es: Azerbaiyán}
+by: {en: Belarus, ru: Беларусь, pt: Bielorrússia, es: Bielorrusia}
+br: {en: Brazil, ru: Бразилия, pt: Brasil, es: Brasil}
+bg: {en: Bulgaria, ru: Болгария, pt: Bulgária, es: Bulgaria}
+ca: {en: Canada, ru: Канада, pt: Canadá, es: Canadá}
+cn: {en: China, ru: Китай, pt: China, es: China}
+hr: {en: Croatia, ru: Хорватия, pt: Croácia, es: Croacia}
+cz: {en: Czechia, ru: Чехия, pt: Chéquia, es: Chequia}
+dk: {en: Denmark, ru: Дания, pt: Dinamarca, es: Dinamarca}
+ee: {en: Estonia, ru: Эстония, pt: Estónia, es: Estonia}
+fi: {en: Finland, ru: Финляндия, pt: Finlândia, es: Finlandia}
+fr: {en: France, ru: Франция, pt: França, es: Francia}
+ge: {en: Georgia, ru: Грузия, pt: Geórgia, es: Georgia}
+de: {en: Germany, ru: Германия, pt: Alemanha, es: Alemania}
+gb: {en: United Kingdom, ru: Великобритания, pt: Reino Unido, es: Reino Unido}
+gr: {en: Greece, ru: Греция, pt: Grécia, es: Grecia}
+in: {en: India, ru: Индия, pt: Índia, es: India}
+il: {en: Israel, ru: Израиль, pt: Israel, es: Israel}
+it: {en: Italy, ru: Италия, pt: Itália, es: Italia}
+jp: {en: Japan, ru: Япония, pt: Japão, es: Japón}
+kz: {en: Kazakhstan, ru: Казахстан, pt: Cazaquistão, es: Kazajistán}
+kg: {en: Kyrgyzstan, ru: Киргизия, pt: Quirguistão, es: Kirguistán}
+lv: {en: Latvia, ru: Латвия, pt: Letónia, es: Letonia}
+lt: {en: Lithuania, ru: Литва, pt: Lituânia, es: Lituania}
+mx: {en: Mexico, ru: Мексика, pt: México, es: México}
+mn: {en: Mongolia, ru: Монголия, pt: Mongólia, es: Mongolia}
+nl: {en: Netherlands, ru: Нидерланды, pt: Países Baixos, es: Países Bajos}
+'no': {en: Norway, ru: Норвегия, pt: Noruega, es: Noruega}
+pl: {en: Poland, ru: Польша, pt: Polónia, es: Polonia}
+ro: {en: Romania, ru: Румыния, pt: Roménia, es: Rumanía}
+rs: {en: Serbia, ru: Сербия, pt: Sérvia, es: Serbia}
+es: {en: Spain, ru: Испания, pt: Espanha, es: España}
+se: {en: Sweden, ru: Швеция, pt: Suécia, es: Suecia}
+ch: {en: Switzerland, ru: Швейцария, pt: Suíça, es: Suiza}
+tr: {en: Turkey, ru: Турция, pt: Turquia, es: Turquía}
+us: {en: United States, ru: США, pt: Estados Unidos, es: Estados Unidos}
+uz: {en: Uzbekistan, ru: Узбекистан, pt: Usbequistão, es: Uzbekistán}
+other_work: { en: Other work, ru: Другие работы, pt: Outros trabalhos, es: Otros trabajos }
