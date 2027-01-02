@@ -45,8 +45,34 @@ awards:
     ru: Приз Павла Когана
     pt: Prémio Pavel Kogan
     es: Premio Pavel Kogan
+- festival: gatchina
+  result: prize
+  year: 2010
+  prize:
+    en: Best non-fiction film
+    ru: Лучший неигровой фильм
+    pt: Melhor filme de não ficção
+    es: Mejor película de no ficción
+- festival: saratov
+  result: prize
+  year: 2009
+  prize:
+    en: Special mention of the jury
+    ru: Специальное упоминание жюри
+    pt: Menção especial do júri
+    es: Mención especial del jurado
+- festival: lavr
+  result: nomination
+  year: 2009
+- festival: miff
+  result: selection
+  year: 2008
 - festival: artdocfest
   result: selection
   year: 2009
+video: https://www.youtube.com/watch?v=B6h3GoR8Mi4
 cover: under-the-fly.svg
 featured: true
+links:
+- https://www.kinopoisk.ru/film/841290/
+- http://elenalaskari.ru/?page_id=226

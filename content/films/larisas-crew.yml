@@ -23,6 +23,8 @@ logline:
 crew:
 - - director
   - elena-laskari
+- - music
+  - anton-silaev
 - - sound
   - kirill-bodrov
 - - producer
@@ -35,8 +37,14 @@ awards:
 - festival: lavr
   result: nomination
   year: 2015
+- festival: miff
+  result: selection
+  year: 2015
 - festival: artdocfest
   result: selection
   year: 2015
 cover: larisas-crew.svg
 featured: true
+links:
+- https://www.kinopoisk.ru/film/915297/
+- http://elenalaskari.ru/?page_id=338

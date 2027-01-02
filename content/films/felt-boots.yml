@@ -11,6 +11,11 @@ countries:
 - ru
 themes:
 - craft
+logline:
+  en: At an old factory in Yelets, felt boots are still made by hand, often by whole families over generations.
+  ru: На старой фабрике в Ельце валенки до сих пор валяют вручную. Многие семьи работают здесь поколениями.
+  pt: Numa velha fábrica em Yelets, as botas de feltro ainda se fazem à mão, muitas vezes por famílias inteiras ao longo de gerações.
+  es: En una vieja fábrica de Yelets las botas de fieltro aún se hacen a mano, a menudo por familias enteras durante generaciones.
 crew:
 - - director
   - elena-laskari
@@ -38,5 +43,12 @@ awards:
     pt: Melhor filme, panorama KINO.doc
     es: Mejor película, panorama KINO.doc
 video: https://www.youtube.com/watch?v=cdDdB1zh5Rk
+frames_from:
+- http://elenalaskari.ru/wp-content/uploads/2025/04/VALENKI_1080p_QT_H264.Still004-1024x576.jpg
+- http://elenalaskari.ru/wp-content/uploads/2025/04/VALENKI_1080p_QT_H264.Still002.bmp
+- http://elenalaskari.ru/wp-content/uploads/2025/04/VALENKI_1080p_QT_H264.Still001.bmp
 cover: felt-boots.svg
 featured: true
+links:
+- https://www.kinopoisk.ru/film/4716554/
+- http://elenalaskari.ru/?page_id=293

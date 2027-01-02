@@ -68,6 +68,8 @@ window.byannaStart = function (root) {
     };
   });
 
+  root.querySelectorAll('[data-print]').forEach(function (x) { x.onclick = function () { window.print(); }; });
+
   root.querySelectorAll('[data-share]').forEach(function (x) {
     x.onclick = function () {
       var d = { title: document.title, url: x.dataset.share };

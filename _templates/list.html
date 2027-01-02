@@ -1,3 +1,6 @@
-<div class="list"><header><p class="soft">{% if kind == 'people' %}{{ w[item.role] }}{% else %}{{ w[kind] }}{% endif %}</p><h1>{{ t(item.name) }}</h1></header>
-<div class="grid">{% for s in found %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div></div>
+{% set did = did or {} %}
+<div class="list{% if item.photo %} person{% endif %}"><header>{% if item.photo %}<img class="mug" src="/assets/img/{{ item.photo }}" alt="{{ t(item.name) }}">{% endif %}<div><p class="soft">{% if kind == 'people' %}{{ item.jobs|map('extract', w)|join(', ') }}{% else %}{{ w[kind] }}{% endif %}</p><h1>{{ t(item.name) }}</h1>
+{% if item.links %}<div class="btns">{% set urls = item.links %}{% include "_links.html" %}</div>{% endif %}</div></header>
+<div class="grid">{% for s in found %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div>
+{% if kind == 'people' %}<p class="all"><a class="btn ghost" href="{{ base }}people/">{{ w.all_people }}</a></p>{% endif %}</div>
 {% set shots = [] %}{% for p in photos if item.slug in (p[kind] or []) %}{{ shots.append(p) or "" }}{% endfor %}{% if shots %}{% include "_photos.html" %}{% endif %}

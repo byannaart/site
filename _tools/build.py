@@ -2,7 +2,7 @@
 python3 _tools/build.py            обычная сборка
 python3 _tools/build.py --preview  ещё и один файл preview.html для закрытого показа
 Данные фильма лежат в одном файле. Нет перевода: показываем английский."""
-import base64, html, json, re, shutil, sys, urllib.request
+import base64, html, io, json, re, shutil, sys, urllib.error, urllib.request
 from collections import OrderedDict
 from pathlib import Path
 import yaml
@@ -22,8 +22,10 @@ def folder(name):
 
 
 site, words = load(R / "content/site.yml"), load(R / "content/words.yml")
-films, people, festivals, themes = (folder(x) for x in ("films", "people", "festivals", "themes"))
+films, people, studios, festivals, themes = (folder(x) for x in ("films", "people", "studios", "festivals", "themes"))
+people = {k: p for k, p in people.items() if p.get("kind") != "studio"}   # студии живут в content/studios
 films = {k: f for k, f in films.items() if not f.get("hidden")}
+bio = load(R / "content/about.yml")
 photos = load(R / "content/photos.yml").get("photos", [])
 for _p in photos:                                      # размеры нужны, чтобы лента не прыгала при загрузке
     from PIL import Image
@@ -32,35 +34,94 @@ order = [s for s in load(R / "content/order.yml").get("films", []) if s in films
 order = [s for s in films if s not in order] + order          # новый фильм сам встаёт первым
 
 
-def still(f):
-    """Картинка фильма: свой кадр (still), иначе стоп-кадр ролика с YouTube, иначе рисунок (cover).
-    Стоп-кадр скачивается при сборке один раз, посетитель к YouTube до нажатия не обращается."""
-    if f.get("still"):
-        return f["still"]
+IMG = R / "assets/img"
+
+
+def fetch(vid, sizes, name):
+    """Скачать картинку ролика с YouTube один раз и срезать вшитые чёрные полосы.
+    Вернёт имя файла, "" если не вышло, None если YouTube ответил, что такой картинки нет."""
+    from PIL import Image
+    p, gone = IMG / name, 0
+    if p.exists() and Image.open(p).width > 320:
+        return name
+    for size in sizes:
+        try:
+            raw = urllib.request.urlopen(f"https://i.ytimg.com/vi/{vid}/{size}.jpg", timeout=10).read()
+        except urllib.error.HTTPError as e:
+            gone += e.code == 404
+            continue
+        except OSError:
+            continue
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        if im.width <= 120:
+            continue
+        w, h = im.size
+        if abs(w / h - 4 / 3) < .02:
+            bar = (h - w * 9 // 16) // 2
+            edge = [im.crop((0, 0, w, bar - 4)), im.crop((0, h - bar + 4, w, h))]
+            if all(max(x[1] for x in e.getextrema()) < 40 for e in edge):
+                im = im.crop((0, bar, w, h - bar))
+        im.save(p, quality=90)
+        return name
+    if p.exists():
+        return name
+    return None if gone == len(sizes) else ""
+
+
+def grab(url, name):
+    """Скачать кадр с чужого сайта один раз (поле frames_from в файле фильма). Вернёт имя файла или ""."""
+    from PIL import Image
+    if not (IMG / name).exists():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "byanna.art"})
+            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert("RGB")
+        except OSError:
+            print(f"{name}: кадр не скачался, {url}")
+            return ""
+        im.thumbnail((1600, 1600))
+        im.save(IMG / name, quality=86)
+    return name
+
+
+def pictures(f):
+    """pic: свой кадр (still), иначе стоп-кадр ролика, иначе рисунок (cover).
+    frames: кадры фильма: свои (frames в файле фильма) и три кадра, которые YouTube сам берёт из ролика."""
+    from PIL import Image
+    own = list(f.get("frames") or []) + [x for x in (grab(u, f"{f['slug']}-frame-{i}.jpg") for i, u in enumerate(f.get("frames_from") or [], 1)) if x]
     m = re.search(r"(?:youtu\.be/|v=|embed/)([\w-]{11})", f.get("video") or "")
+    pic = ""
     if m:
-        p = R / "assets/img" / f"yt-{m[1]}.jpg"
-        for size in ("maxresdefault", "mqdefault"):
-            if p.exists():
-                break
-            try:
-                p.write_bytes(urllib.request.urlopen(f"https://i.ytimg.com/vi/{m[1]}/{size}.jpg", timeout=10).read())
-            except OSError:
-                pass
-        if p.exists():
-            return p.name
-        print(f"{f['slug']}: стоп-кадр не скачался, пока рисунок")
-    return f.get("cover", "")
+        pic = fetch(m[1], ["maxresdefault", "sddefault", "hqdefault"], f"yt-{m[1]}.jpg")
+        if pic is None:
+            print(f"{f['slug']}: ролика {m[1]} на YouTube больше нет, кнопку не показываю")
+            f["video"] = ""
+        else:
+            own += [x for x in (fetch(m[1], [f"maxres{n}", f"sd{n}", f"hq{n}"], f"yt-{m[1]}-{n}.jpg") for n in (1, 2, 3)) if x]
+    f["pic"] = f.get("still") or pic or f.get("cover", "")
+    f["shots"] = [dict(file=x, w=Image.open(IMG / x).width, h=Image.open(IMG / x).height) for x in own]
 
 
 for _f in films.values():
-    _f["pic"] = still(_f)
+    pictures(_f)
+
+
+for _k, _p in people.items():                          # фото: поле photo или файл assets/img/person-<имя>.jpg
+    _p["photo"] = _p.get("photo") or next((x.name for x in sorted(IMG.glob(f"person-{_k}.*"))), "")
+    _p["jobs"] = list(dict.fromkeys(r for f in films.values() for r, p in f.get("crew", []) if p == _k)) or [_p["role"]]
+
+
+def site_name(u, w):
+    h = re.sub(r"^www\.", "", u.split("/")[2])
+    if "elenalaskari.ru/?" in u:
+        return w["laskari_page"]
+    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "elenalaskari.ru": w["website"]}
+    return known.get(h, h)
 
 
 def check():
     bad = []
     for s, f in films.items():
-        bad += [f"{s}: нет человека {p}" for _, p in f.get("crew", []) if p not in people]
+        bad += [f"{s}: нет человека или студии {p}" for _, p in f.get("crew", []) if p not in people and p not in studios]
         bad += [f"{s}: нет фестиваля {a['festival']}" for a in f.get("awards", []) if a["festival"] not in festivals]
         bad += [f"{s}: нет темы {t}" for t in f.get("themes", []) if t not in themes]
     if bad:
@@ -88,7 +149,7 @@ def group(kind, src):
     g = OrderedDict((s, []) for s in src)
     for s in order:
         f = films[s]
-        keys = {"people": [p for _, p in f.get("crew", [])], "festivals": [a["festival"] for a in f.get("awards", [])], "themes": f.get("themes", [])}[kind]
+        keys = {"people": [p for _, p in f.get("crew", []) if p in people], "studios": [p for _, p in f.get("crew", []) if p in studios], "festivals": [a["festival"] for a in f.get("awards", [])], "themes": f.get("themes", [])}[kind]
         for k in dict.fromkeys(keys):
             g[k].append(s)
     return OrderedDict(sorted(((k, v) for k, v in g.items() if v), key=lambda x: -len(x[1])))
@@ -109,12 +170,16 @@ def main():
     check()
     env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["extract"] = lambda k, d: d[k]
-    links = {k: group(k, src) for k, src in (("people", people), ("festivals", festivals), ("themes", themes))}
-    src = {"people": people, "festivals": festivals, "themes": themes}
+    links = {k: group(k, src) for k, src in (("people", people), ("studios", studios), ("festivals", festivals), ("themes", themes))}
+    src = {"people": people, "studios": studios, "festivals": festivals, "themes": themes}
     pages = [("", "home", {})]
     pages += [(f"films/{s}/", "film", {"f": films[s], "related": related(s), "next": films[order[(i + 1) % len(order)]]}) for i, s in enumerate(order)]
+    prizes = [{**a, "film": f} for f in films.values() for a in f.get("awards", []) if a["result"] == "prize"]
+    prizes.sort(key=lambda a: (-(a.get("year") or a["film"]["year"]), a["festival"]))
+    pages.append(("about/", "about", {"bio": bio, "prizes": prizes}))
+    pages.append(("people/", "people", {}))
     for k, g in links.items():
-        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v}) for s, v in g.items()]
+        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(R / "assets", OUT / "assets")
     frags, urls = {}, []
@@ -122,7 +187,7 @@ def main():
         t = lambda v, l=lang: pick(v, l)
         w = {k: pick(v, lang) for k, v in words.items()}
         num = lambda n, l=lang: str(n).rstrip("0").rstrip(".").replace(".", "." if l == "en" else ",") if isinstance(n, float) else str(n)
-        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, festivals=festivals, themes=themes, links=links, embed=embed, photos=photos)
+        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, studios=studios, festivals=festivals, themes=themes, links=links, embed=embed, photos=photos, site_name=lambda u, w=w: site_name(u, w))
         for path, tpl, data in pages:
             url = base(lang) + path
             ctx = {**common, **data, "path": path, "alts": {l: site["url"] + base(l) + path for l in LANGS}, "alt_paths": {l: base(l) + path for l in LANGS}, "url": site["url"] + url}
@@ -136,6 +201,11 @@ def main():
                     ld["director"] = {"@type": "Person", "name": name}
             elif tpl == "list":
                 title, desc, image, ld = f"{t(data['item']['name'])} – {name}", f"{t(data['item']['name'])}: " + ", ".join(t(films[s]["title"]) for s in data["found"]), "", None
+            elif tpl == "about":
+                title, desc, image = f"{w['about']} – {name}. {role}", t(bio["lead"]), f"/assets/img/{site['portrait']}" if site.get("portrait") else ""
+                ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": ctx["url"], "mainEntity": {"@type": "Person", "name": name, "jobTitle": role, "url": site["url"], "alumniOf": ["VGIK", "DocNomads"]}}
+            elif tpl == "people":
+                title, desc, image, ld = f"{w['people']} – {name}", w["people_lead"], "", None
             else:
                 title, desc, image = f"{name}. {role}", t({l: v[0] for l, v in site["about"].items()}), ""
                 ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "jobTitle": role, "url": site["url"], "alumniOf": ["VGIK", "DocNomads"]}

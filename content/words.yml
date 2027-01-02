@@ -2,7 +2,7 @@
 films: { en: Films, ru: Фильмы, pt: Filmes, es: Películas }
 all_films: { en: All films, ru: Все фильмы, pt: Todos os filmes, es: Todas las películas }
 portrait: { en: Portrait of Anna, ru: Портрет Анны, pt: Retrato da Anna, es: Retrato de Anna }
-about: { en: About, ru: Обо мне, pt: Sobre, es: Sobre mí }
+about: { en: About, ru: Об Анне, pt: Sobre, es: Sobre Anna }
 contact: { en: Contact, ru: Контакты, pt: Contacto, es: Contacto }
 links: { en: How the films connect, ru: Как связаны фильмы, pt: Como os filmes se ligam, es: Cómo se conectan las películas }
 people: { en: People, ru: Люди, pt: Pessoas, es: Personas }
@@ -51,3 +51,19 @@ pt: { en: Portugal, ru: Португалия, pt: Portugal, es: Portugal }
 not_found: { en: This page does not exist, ru: Такой страницы нет, pt: Esta página não existe, es: Esta página no existe }
 
 photos: { en: Photographs, ru: Фотографии, pt: Fotografias, es: Fotografías }
+frames:
+  en: Frames
+  ru: Кадры
+  pt: Fotogramas
+  es: Fotogramas
+where: { en: Elsewhere, ru: Фильм на других сайтах, pt: Noutros sites, es: En otros sitios }
+all_people: { en: Everyone, ru: Все люди, pt: Todas as pessoas, es: Todas las personas }
+people_lead: { en: "The people Anna makes films with.", ru: "С кем Анна делает кино.", pt: "As pessoas com quem a Anna faz filmes.", es: "Las personas con las que Anna hace cine." }
+kinopoisk: { en: Kinopoisk, ru: Кинопоиск, pt: Kinopoisk, es: Kinopoisk }
+website: { en: Website, ru: Личный сайт, pt: Site, es: Sitio web }
+pdf: { en: Save as PDF, ru: Сохранить в PDF, pt: Guardar em PDF, es: Guardar en PDF }
+filmography: { en: Filmography, ru: Фильмография, pt: Filmografia, es: Filmografía }
+prizes: { en: Awards, ru: Награды, pt: Prémios, es: Premios }
+education: { en: Education, ru: Образование, pt: Formação, es: Formación }
+teaching: { en: "Teaching, juries, guild", ru: "Преподавание, жюри, гильдия", pt: "Ensino, júris, guilda", es: "Enseñanza, jurados, gremio" }
+laskari_page: { en: Elena Laskari’s site, ru: Сайт Елены Ласкари, pt: Site de Elena Laskari, es: Sitio de Elena Laskari }

@@ -1,0 +1,13 @@
+<article class="bio">
+<header><div><h1>{{ t(site.name) }}</h1><p class="soft">{{ t(site.role) }}</p><p class="log">{{ t(bio.lead) }}</p>
+<div class="btns"><a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a><button type="button" class="btn ghost" data-print>{{ w.pdf }}</button></div></div>
+{% if site.portrait %}<img src="/assets/img/{{ site.portrait }}" alt="{{ t(site.name) }}">{% endif %}</header>
+<div class="path">{% for c in bio.chapters %}<section><p class="yr">{{ c.years if c.years is string else t(c.years) }}</p><div><h2>{{ t(c.title) }}</h2><p>{{ t(c.text) }}</p>
+{% if c.films %}<div class="grid">{% for s in c.films if s in films %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div>{% endif %}</div></section>
+{% endfor %}</div>
+<div class="cv">
+<section><h2>{{ w.filmography }}</h2><ul class="aw">{% for f in order|map('extract', films)|sort(attribute='year', reverse=True) %}<li><span class="soft">{{ f.year }}</span><span><a href="{{ base }}films/{{ f.slug }}/">{{ t(f.title) }}</a><br><span class="soft">{{ f.roles|map('extract', w)|join(', ')|capitalize }}{% if f.minutes %}. {{ num(f.minutes) }} {{ w.min }}{% endif %}</span></span></li>{% endfor %}</ul></section>
+<section><h2>{{ w.prizes }}</h2><ul class="aw">{% for a in prizes %}<li><span class="soft">{{ a.year or '' }}</span><span><a href="{{ base }}festivals/{{ a.festival }}/">{{ t(festivals[a.festival].name) }}</a>. {{ t(a.prize) or w.prize }}<br><span class="soft">{{ t(a.film.title) }}</span></span></li>{% endfor %}</ul></section>
+<div class="pair"><section><h2>{{ w.education }}</h2><ul class="aw">{% for e in bio.education %}<li><span class="soft">{{ e.years or '' }}</span><span>{{ t(e.text) }}</span></li>{% endfor %}</ul></section>
+<section><h2>{{ w.teaching }}</h2><ul class="aw">{% for e in bio.work %}<li><span class="soft">{{ e.years or '' }}</span><span>{{ t(e.text) }}</span></li>{% endfor %}</ul></section></div>
+</div></article>

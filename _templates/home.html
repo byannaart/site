@@ -14,7 +14,7 @@
 <div class="ticks">{% for f in hero %}<button type="button" class="t" aria-label="{{ t(f.title) }}"></button>{% endfor %}<button type="button" class="pp" data-pause="{{ w.pause }}" data-play="{{ w.play }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3h3v12H5zM10 3h3v12h-3z" fill="currentColor"/></svg></button></div>
 </section>
 {% set face = site.portrait or site.draft %}
-<section class="who{% if face %} face{% endif %}"><div><h1>{{ t(site.name) }}</h1><p>{{ t(site.role) }}</p><p class="intro">{{ site.about[lang][0] }}</p><a class="btn ghost" href="#about">{{ w.about }}</a></div>
+<section class="who{% if face %} face{% endif %}"><div><h1>{{ t(site.name) }}</h1><p>{{ t(site.role) }}</p><p class="intro">{{ site.about[lang][0] }}</p><a class="btn ghost" href="{{ base }}about/">{{ w.about }}</a></div>
 {% if site.portrait %}<img src="/assets/img/{{ site.portrait }}" alt="{{ t(site.name) }}">{% elif site.draft %}<div class="slot">{{ w.portrait }}</div>{% endif %}</section>
 <div id="films">
 {% for sec in ['directing', 'camera', 'animation'] %}
@@ -25,9 +25,8 @@
 <section class="web"><h2>{{ w.links }}</h2><p class="lead">{{ w.hint }}</p>
 <ul class="titles">{% for s in order %}<li data-id="{{ s }}"><a href="{{ base }}films/{{ s }}/">{{ t(films[s].title) }}</a></li> {% endfor %}</ul>
 <div class="cols">
-{% for k, src in [('themes', themes), ('people', people), ('festivals', festivals)] %}
-<div><h3>{{ w[k] }}</h3><div class="picks">{% for s, fs in links[k].items() %}{% if k != 'people' or fs|length > 1 or src[s].kind == 'studio' %}<a href="{{ base }}{{ k }}/{{ s }}/" data-films="{{ fs|join(' ') }}">{{ t(src[s].name) }}</a>{% endif %}{% endfor %}</div></div>
+{% for k, src in [('themes', themes), ('people', people), ('studios', studios), ('festivals', festivals)] %}
+<div><h3>{{ w[k] }}</h3><div class="picks">{% for s, fs in links[k].items() %}{% if k != 'people' or fs|length > 1 %}<a href="{{ base }}{{ k }}/{{ s }}/" data-films="{{ fs|join(' ') }}">{{ t(src[s].name) }}</a>{% endif %}{% endfor %}{% if k == 'people' %}<a class="more" href="{{ base }}people/" data-films="{{ order|join(' ') }}">{{ w.all_people }}</a>{% endif %}</div></div>
 {% endfor %}
 </div></section>
-<section class="about" id="about"><h2>{{ w.about }}</h2><div class="txt">{% for p in site.about[lang] %}<p>{{ p }}</p>{% endfor %}</div></section>
 {% if photos %}{% set shots = photos %}{% include "_photos.html" %}{% endif %}
