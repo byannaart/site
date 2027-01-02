@@ -58,3 +58,8 @@ es:
   title: Érase una vez una madre
   logline: Una madre salva a su gran familia del vientre de un pez prodigioso. Animación de recortes inspirada en Pieter Bruegel el Viejo.
 cover: /assets/img/once-upon-a-time.svg
+still: /assets/img/once-upon-a-time-frame-1.jpg
+frames:
+- /assets/img/once-upon-a-time-frame-1.jpg
+- /assets/img/once-upon-a-time-frame-2.jpg
+- /assets/img/once-upon-a-time-frame-3.jpg

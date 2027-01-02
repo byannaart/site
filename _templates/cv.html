@@ -1,0 +1,44 @@
+<!doctype html><html lang="{{ lang }}" class="{{ kind }}-page"><head><meta charset="utf-8"><title>{{ t(site.name) }}, {{ w.cv }}</title><link rel="stylesheet" href="/assets/style.css"><style>
+:root{--ink:#eceae7;--soft:#b3afab;--line:#403e3d;--warm:#dc8b52}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#111010;color:var(--ink);font:400 15px/1.45 Golos,sans-serif}
+a,a:hover{color:inherit;text-decoration:none}h1,h2,h3{text-wrap:wrap}
+.hd h1{line-height:1}.hd img{display:block}
+h2{font-size:25px;margin:0 0 12px}ul{list-style:none;margin:0;padding:0}
+.c b,.f b{display:block;font:400 18px/1.18 Spectral,serif}.c i,.f i{display:block;font-style:normal;color:var(--soft);font-size:13px;line-height:1.35;margin-top:3px}
+.c .p{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;margin-bottom:8px;background:#1b1a1a}.c .p img{width:100%;height:100%;object-fit:cover}
+.c svg{position:absolute;right:0;top:0;width:30px;height:30px;padding:8px;background:#111010;color:#fff}
+.f{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);break-inside:avoid}.f>span:first-child{color:var(--soft)}
+.u{text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;text-decoration-thickness:1px}
+/* телефон: одна длинная тёмная страница */
+.phone{width:390px;padding-bottom:28px}.phone .in{padding:0 20px}
+.phone .hd{text-align:left}.phone .hd img{width:270px;margin:18px auto 0 auto}.phone .hd h1{font-size:46px;margin:6px 0 10px}.phone .role{color:var(--soft)}
+.phone .lead{font:400 20px/1.35 Spectral,serif;margin:16px 0}
+.phone .go{display:grid;gap:8px;margin:18px 0 34px}.phone .go a{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--ink);color:#111010;font-weight:500}.phone .go a+a{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--soft)}
+.phone section{margin-bottom:36px}.phone .cs{display:grid;grid-template-columns:1fr 1fr;gap:22px 10px}.phone .tap{color:var(--soft);font-size:13px;margin:-6px 0 14px}.phone .log{display:none}
+/* А4: тёмная шапка, белый лист */
+html.a4-page{background:#fff;color-scheme:light}.a4 .pb{font-size:11.5px;line-height:1.38}.a4 .pb h2{font-size:19px;margin-bottom:7px}.a4 .pb h2[style]{margin-top:16px!important}
+.a4{width:794px;background:#fff;color:#151414;font-size:12.5px;--soft:#5f5b58;--line:#d8d4d0;--ink:#151414}
+.a4 .hd{display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:end;background:#111010;color:#eceae7;--soft:#b3afab;padding:0 52px;height:250px;overflow:hidden}.a4 .hd img{width:200px;height:248px;object-fit:cover;object-position:50% 0;margin:0 0 0 -10px}
+.a4 .hd .in{padding:0 0 34px}.a4 .hd h1{font-size:50px;margin:0 0 12px}.a4 .role{font-size:14px;color:var(--soft)}.a4 .ct{display:flex;gap:22px;margin-top:16px;font-size:14px}
+.a4 .in{padding:0 52px}.a4 .lead{font:400 18px/1.36 Spectral,serif;margin:26px 0 8px}.a4 .ab p{margin:0 0 6px}.a4 h2{font-size:22px;margin:24px 0 10px;break-after:avoid}
+.a4 .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px}.a4 .c{break-inside:avoid}.a4 .c b{font-size:16px}.a4 .c i,.a4 .f i{font-size:11.5px}.a4 .log{font-size:11.5px;line-height:1.4;margin:5px 0 0}.a4 .c svg{width:24px;height:24px;padding:6px}.a4 .tap{display:none}
+.a4 .f{padding:3.5px 0;grid-template-columns:38px 1fr}.a4 .f b{font-size:14px}.a4 .f i{font-size:11px!important;margin-top:1px}.a4 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-items:start}.a4 .pb{break-before:page}.a4 .pb h2:first-child{margin-top:0}
+.a4 .ft{margin:10px 0 0;color:var(--soft);font-size:11.5px}.phone .ft{color:var(--soft);font-size:13px}
+.cols .f.y{grid-template-columns:1fr}.f.y,.phone .f.y{grid-template-columns:1fr}
+</style></head><body class="{{ kind }}">
+{% set u = site.url %}{% macro film_url(f) %}{{ u }}{{ base }}films/{{ f.slug }}/{% endmacro %}
+{% set play %}<svg viewBox="0 0 18 18"><path d="M4 2v14l12-7z" fill="currentColor"/></svg>{% endset %}
+{% macro did(f) %}{{ f.year }}, {{ f.roles|map('extract', w)|join(', ')|lower }}{% for r, p in f.crew if r == 'director' and p in people %}. {{ w.director }}: {{ t(people[p].name) }}{% endfor %}{% endmacro %}
+<div class="hd">{% if kind == 'phone' %}<img src="{{ shrunk(site.portrait) }}" alt="">{% endif %}<div class="in"><h1>{{ t(site.name) }}</h1><div class="role">{{ t(site.role) }}</div>{% if kind == 'a4' %}<div class="ct"><a class="u" href="mailto:{{ site.email }}">{{ site.email }}</a><a class="u" href="{{ u }}{{ base }}">byanna.art</a></div>{% endif %}</div>{% if kind == 'a4' %}<img src="{{ shrunk(site.portrait) }}" alt="">{% endif %}</div>
+<div class="in">
+<p class="lead">{{ t(bio.lead) }}</p>
+<div class="ab">{% for p in site.about[lang] or site.about.en %}<p style="margin:0 0 8px">{{ p }}</p>{% endfor %}</div>
+{% if kind == 'phone' %}<div class="go"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ u }}{{ base }}">byanna.art</a></div>{% endif %}
+<section><h2>{{ w.selected }}</h2><p class="tap">{{ w.tap }}</p><div class="cs">{% for f in best %}<div class="c"><a class="p" href="{{ f.video or film_url(f) }}">{% if f.pic %}<img src="{{ shrunk(f.pic) }}" alt="">{% endif %}{% if f.video %}{{ play }}{% endif %}</a><a href="{{ film_url(f) }}"><b>{{ t(f.title) }}</b></a><i>{{ did(f) }}</i>{% if t(f.logline) %}<p class="log">{{ t(f.logline) }}</p>{% endif %}</div>{% endfor %}</div></section>
+<div class="cols pb"><section><h2>{{ w.filmography }}</h2>{% for f in order|map('extract', films)|sort(attribute='year', reverse=True) %}<div class="f"><span>{{ f.year }}</span><span><a href="{{ film_url(f) }}"><b>{{ t(f.title) }}</b></a>{% if f.gloss and f.gloss[lang] %}<i>{{ f.gloss[lang] }}</i>{% endif %}<i>{{ f.roles|map('extract', w)|join(', ')|capitalize }}{% if f.minutes %}, {{ num(f.minutes) }} {{ w.min }}{% endif %}</i></span></div>{% endfor %}
+<h2 style="margin-top:28px">{{ w.education }}</h2>{% for e in bio.education %}<div class="f y"><span style="color:inherit">{{ t(e.text) }}{% if e.years %}<i>{{ e.years }}</i>{% endif %}</span></div>{% endfor %}
+<h2 style="margin-top:28px">{{ w.teaching }}</h2>{% for e in bio.work %}<div class="f y"><span style="color:inherit">{{ t(e.text) }}{% if e.years %}<i>{{ e.years }}</i>{% endif %}</span></div>{% endfor %}</section>
+<section><h2>{{ w.prizes }}</h2>{% for a in prizes %}<div class="f"><span>{{ a.year or '' }}</span><span><a href="{{ u }}{{ base }}festivals/{{ a.festival }}/">{{ t(festivals[a.festival].name) }}</a>. {{ t(a.prize) or w.prize }}<i>{{ t(a.film.title) }}</i></span></div>{% endfor %}</section></div>
+<p class="ft">byanna.art, {{ site.email }}. {{ w.updated }} {{ today }}</p>
+</div></body></html>

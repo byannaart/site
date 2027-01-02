@@ -118,3 +118,11 @@ tr: {en: Turkey, ru: Турция, pt: Turquia, es: Turquía}
 us: {en: United States, ru: США, pt: Estados Unidos, es: Estados Unidos}
 uz: {en: Uzbekistan, ru: Узбекистан, pt: Usbequistão, es: Uzbekistán}
 other_work: { en: Other work, ru: Другие работы, pt: Outros trabalhos, es: Otros trabajos }
+biography: { en: Biography, ru: Биография, pt: Biografia, es: Biografía }
+cv: { en: CV, ru: Резюме, pt: Currículo, es: Currículum }
+cv_hint: { en: "PDF with links to the films", ru: "PDF со ссылками на фильмы", pt: "PDF com ligações para os filmes", es: "PDF con enlaces a las películas" }
+cv_phone: { en: Mobile version, ru: Мобильная версия, pt: Versão para telemóvel, es: Versión para móvil }
+cv_a4: { en: A4 version, ru: Версия А4, pt: Versão A4, es: Versión A4 }
+selected: { en: Selected films, ru: Избранные фильмы, pt: Filmes escolhidos, es: Películas destacadas }
+tap: { en: "Tap a picture to watch, a title to open the film page", ru: "Нажмите на кадр, чтобы посмотреть видео, на название – чтобы открыть страницу фильма", pt: "Toque na imagem para ver o vídeo, no título para abrir a página do filme", es: "Toca la imagen para ver el vídeo, el título para abrir la página de la película" }
+updated: { en: Updated, ru: Обновлено, pt: Atualizado, es: Actualizado }

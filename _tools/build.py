@@ -2,13 +2,14 @@
 python3 _tools/build.py            обычная сборка
 python3 _tools/build.py --preview  ещё и один файл preview.html для закрытого показа
 Данные фильма лежат в одном файле. Нет перевода: показываем английский."""
-import base64, hashlib, html, io, json, re, shutil, sys, urllib.error, urllib.request
+import base64, datetime, hashlib, html, io, json, re, shutil, sys, urllib.error, urllib.request
 from collections import OrderedDict
 from pathlib import Path
 import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import robot, seo
+import cv, robot, seo
 from jinja2 import Environment, FileSystemLoader
+from markupsafe import Markup
 
 R = Path(__file__).resolve().parent.parent
 OUT = R / "_site"
@@ -141,6 +142,14 @@ def pick(v, lang):
     return (v or {}).get(lang) or (v or {}).get("en") or ""
 
 
+def weaver(lang, t):
+    """Названия фильмов и имена в биографии сами становятся ссылками."""
+    names = {t(f["title"]): f"films/{s}/" for s, f in films.items()} | {t(p["name"]): f"people/{s}/" for s, p in people.items()}
+    rx = re.compile("|".join(re.escape(html.escape(n)) for n in sorted(names, key=len, reverse=True)))
+    to = {html.escape(n): u for n, u in names.items()}
+    return lambda text: Markup(rx.sub(lambda m: f'<a href="{base(lang)}{to[m[0]]}">{m[0]}</a>', html.escape(text or "")))
+
+
 def base(lang):
     return "/" if lang == "en" else f"/{lang}/"
 
@@ -218,12 +227,16 @@ def main():
         pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "around": around(k, s, v), "honours": honours(people[s], v) if k == "people" and people[s].get("own_awards") else [], "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(R / "assets", OUT / "assets")
-    frags, urls, total = {}, [], 0
+    frags, urls, total, papers = {}, [], 0, {}
+    best = [f for f in (films[s] for s in order) if f.get("featured")]
+    best = sorted(best, key=lambda f: "director" not in f["roles"])[:6]       # в резюме сначала её режиссёрские работы
     for lang in LANGS:
         t = lambda v, l=lang: pick(v, l)
         w = {k: pick(v, lang) for k, v in words.items()}
         num = lambda n, l=lang: str(n).rstrip("0").rstrip(".").replace(".", "." if l == "en" else ",") if isinstance(n, float) else str(n)
-        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, studios=studios, festivals=festivals, themes=themes, making=making, src=src, links=links, embed=embed, photos=photos, site_name=lambda u, w=w: site_name(u, w))
+        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, studios=studios, festivals=festivals, themes=themes, making=making, src=src, links=links, embed=embed, photos=photos, site_name=lambda u, w=w: site_name(u, w), weave=weaver(lang, t))
+        for kind in ("phone", "a4"):
+            papers[lang, kind] = env.get_template("cv.html").render({**common, "kind": kind, "bio": bio, "prizes": prizes, "best": best, "shrunk": cv.shrunk, "today": datetime.date.today().strftime("%d.%m.%Y")})
         for path, tpl, data in pages:
             url = base(lang) + path
             ctx = {**common, **data, "path": path, "alts": {l: site["url"] + base(l) + path for l in LANGS}, "alt_paths": {l: base(l) + path for l in LANGS}, "url": site["url"] + url}
@@ -278,6 +291,7 @@ def main():
     icon.paste((236, 234, 231), (22, 34, 98, 86))
     icon.save(OUT / "favicon.png")
     icon.resize((48, 48)).save(OUT / "favicon.ico")
+    cv.make(OUT, papers, site["url"], site["portrait"])
     # метка версии в адресах: браузер сразу берёт новые стили и фото, а не старые из памяти
     tags = {}
     def stamp(m):
@@ -297,6 +311,7 @@ def preview(frags):
     uri = lambda p, m: f"data:{m};base64," + base64.b64encode(p.read_bytes()).decode()
     css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: "url(" + uri(R / "assets" / m[1], "font/woff2") + ")", (R / "assets/style.css").read_text("utf-8"))
     imgs = {f"/assets/img/{p.name}": uri(p, {".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp"}.get(p.suffix, "image/jpeg")) for p in (R / "assets/img").iterdir()}
+    frags = {k: {**v, "h": v["h"].replace('href="/assets/cv/', f'target="_blank" href="{site["url"]}/assets/cv/')} for k, v in frags.items()}
     j = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c")
     js = (R / "assets/site.js").read_text("utf-8")
     router = """
