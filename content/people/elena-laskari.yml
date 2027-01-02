@@ -16,6 +16,7 @@ more:
   title:
     en: Vladimir Jurowski. Longing for Winter
     ru: Владимир Юровский. Тоска по зиме
+  url: http://elenalaskari.ru/?page_id=814
 - year: 2022
   title:
     en: Why Does Music Play for Us
@@ -52,10 +53,12 @@ more:
   title:
     en: Where Is Matryona?
     ru: Где Матрена?
+  url: http://elenalaskari.ru/?page_id=84
 - year: 2018
   title:
     en: The Steep Staircase
     ru: Крутая лестница
+  url: http://elenalaskari.ru/?p=544
 - year: 2018
   title:
     en: Faith as Hope and Love
@@ -147,6 +150,7 @@ more:
   title:
     en: Shnoll. From 0 to 80
     ru: Шноль. От 0 до 80
+  url: http://elenalaskari.ru/?page_id=251
 - year: 2011
   title:
     en: Vissarion Belinsky, an Intellectual
@@ -163,6 +167,7 @@ more:
   title:
     en: The Department
     ru: Отдел
+  url: http://elenalaskari.ru/?page_id=239
 - year: 2010
   title:
     en: The Prokofiev Case
@@ -195,3 +200,195 @@ more:
   title:
     en: Food for Thought
     ru: Пища для размышления
+lead:
+  en: Elena Laskari is a documentary director. She has made more than 40 documentary films and series for cinema and television.
+  ru: Елена Ласкари – режиссёр документального кино. Сняла больше 40 документальных фильмов и сериалов для кино и телевидения.
+  pt: Elena Laskari é realizadora de documentários. Fez mais de 40 documentários e séries para cinema e televisão.
+  es: Elena Laskari es directora de documentales. Ha hecho más de 40 documentales y series para cine y televisión.
+bio:
+  en: She was born in Ryazan and graduated from the directing department of VGIK, in the workshop of Aleksei Khanyutin. She lives and works in Moscow with the studios KinoArtel, Parallax Pictures, Art-Project and others.
+  ru: Родилась в Рязани. Окончила режиссёрский факультет ВГИКа, мастерскую Алексея Ханютина. Живёт и работает в Москве, сотрудничает со студиями «КиноАртель», «Параллакс пикчерз», «Арт-проект» и другими.
+  pt: Nasceu em Riazan e formou-se em realização no VGIK, na oficina de Aleksei Khanyutin. Vive e trabalha em Moscovo com as produtoras KinoArtel, Parallax Pictures, Art-Project e outras.
+  es: Nació en Riazán y se graduó en dirección en el VGIK, en el taller de Aleksei Khanyutin. Vive y trabaja en Moscú con las productoras KinoArtel, Parallax Pictures, Art-Project y otras.
+own_awards:
+- film:
+    en: Do I Really Have to Die?
+    ru: Можно я не буду умирать?
+  year: 2024
+  fest:
+    en: DOCKER
+    ru: Докер
+  prize:
+    en: Audience award
+    ru: Приз зрительских симпатий
+    pt: Prémio do público
+    es: Premio del público
+- film:
+    en: Do I Really Have to Die?
+    ru: Можно я не буду умирать?
+  year: 2024
+  fest: &id001
+    en: Saratov Sufferings
+    ru: Саратовские страдания
+  prize:
+    en: Special prize
+    ru: Специальный приз «За точное попадание в жанр»
+    pt: Prémio especial
+    es: Premio especial
+- film:
+    en: Do I Really Have to Die?
+    ru: Можно я не буду умирать?
+  year: 2024
+  fest:
+    en: Cinema Without Barriers
+    ru: Кино без барьеров
+  prize:
+    en: Best heroines of a documentary
+    ru: Лучшие героини документального фильма
+    pt: Melhores protagonistas de documentário
+    es: Mejores protagonistas de documental
+- film:
+    en: Do I Really Have to Die?
+    ru: Можно я не буду умирать?
+  year: 2024
+  fest:
+    en: Dziga Vertov National Award
+    ru: Национальная премия им. Д. Вертова
+  prize:
+    en: Nomination, best documentary
+    ru: Номинация «Лучший документальный фильм»
+    pt: Nomeação, melhor documentário
+    es: Nominación, mejor documental
+- film:
+    en: Do I Really Have to Die?
+    ru: Можно я не буду умирать?
+  year: 2024
+  fest: &id002
+    en: Flahertiana
+    ru: Флаэртиана
+- film:
+    en: Vladimir Jurowski. Longing for Winter
+    ru: Владимир Юровский. Тоска по зиме
+  year: 2023
+  fest: *id001
+  prize:
+    en: Grand prize, Saratov Open City programme
+    ru: Главный приз программы «Саратов – открытый город»
+    pt: Grande prémio, programa Saratov Open City
+    es: Gran premio, programa Saratov Open City
+- film:
+    en: Under Anaesthesia
+    ru: Под наркозом
+  year: 2022
+  fest: *id001
+  prize:
+    en: Prize of the regional Ministry of Culture
+    ru: Приз министерства культуры Саратовской области
+    pt: Prémio do Ministério da Cultura regional
+    es: Premio del Ministerio de Cultura regional
+- film:
+    en: Under Anaesthesia
+    ru: Под наркозом
+  year: 2022
+  fest:
+    en: Artdocfest
+    ru: Артдокфест
+- film:
+    en: Under Anaesthesia
+    ru: Под наркозом
+  year: 2021
+  fest: *id002
+- film:
+    en: Where Is Matryona?
+    ru: Где Матрена?
+  year: 2019
+  fest:
+    en: Artdocfest
+    ru: Артдокфест
+- film:
+    en: The Steep Staircase
+    ru: Крутая лестница
+  year: 2018
+  fest:
+    en: Forum of Modern Journalism, Sochi
+    ru: Форум современной журналистики «Вся Россия», Сочи
+  prize:
+    en: Grand Prix
+    ru: Гран-при
+    pt: Grande Prémio
+    es: Gran Premio
+- film:
+    en: The Worlds of Andrei Linde
+    ru: Миры Андрея Линде
+  fest:
+    en: World of Knowledge, Saint Petersburg
+    ru: Мир знаний, Санкт-Петербург
+  prize:
+    en: Special jury prize
+    ru: Специальный приз жюри
+    pt: Prémio especial do júri
+    es: Premio especial del jurado
+- film:
+    en: Shnoll. From 0 to 80
+    ru: Шноль. От 0 до 80
+  year: 2011
+  fest: &id004
+    en: Lavr Award
+    ru: Премия «Лавр»
+  prize:
+    en: Finalist, best television series
+    ru: Финалист, лучший телевизионный сериал
+    pt: Finalista, melhor série televisiva
+    es: Finalista, mejor serie de televisión
+- film:
+    en: A Family Comedy
+    ru: Семейная комедия
+  fest: &id003
+    en: Rossiya, Yekaterinburg
+    ru: «Россия», Екатеринбург
+  prize:
+    en: Prize for cinematography
+    ru: Приз за операторское мастерство
+    pt: Prémio de fotografia
+    es: Premio de fotografía
+- film:
+    en: The Department
+    ru: Отдел
+  year: 2010
+  fest:
+    en: TEFI Award
+    ru: Премия ТЭФИ
+  prize:
+    en: Finalist, best documentary series
+    ru: Финалист, лучший документальный сериал
+    pt: Finalista, melhor série documental
+    es: Finalista, mejor serie documental
+- film:
+    en: The Fourth Cow
+    ru: Четвертая корова
+  fest: *id003
+- film:
+    en: Police Day
+    ru: День милиции
+  fest: *id003
+  prize:
+    en: Prize for a successful debut
+    ru: Приз за удачный дебют
+    pt: Prémio para uma estreia conseguida
+    es: Premio a un debut logrado
+- film:
+    en: Police Day
+    ru: День милиции
+  year: 2006
+  fest: *id004
+  prize:
+    en: Finalist, best debut
+    ru: Финалист, лучший дебют
+    pt: Finalista, melhor estreia
+    es: Finalista, mejor debut
+- film:
+    en: Police Day
+    ru: День милиции
+  fest:
+    en: Moscow International Film Festival, Russian programme
+    ru: Московский международный кинофестиваль, российская программа

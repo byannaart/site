@@ -3,3 +3,163 @@ name:
   ru: Артур Соколов
 role: camera
 kind: person
+links:
+- https://www.kinopoisk.ru/name/4514733/
+- https://moscowfilmschool.ru/about/tutors/artur-sokolov/
+jobs:
+- cinematographer
+- director
+lead:
+  en: Artur Sokolov is a documentary cinematographer and director. He has shot more than 30 documentaries.
+  ru: Артур Соколов – оператор и режиссёр документального кино. Как оператор снял больше 30 документальных фильмов.
+  pt: Artur Sokolov é diretor de fotografia e realizador de documentários. Filmou mais de 30 documentários.
+  es: Artur Sokolov es director de fotografía y director de documentales. Ha filmado más de 30 documentales.
+bio:
+  en: He was born in a small Siberian village, and studied at the Surikov Art College and the Institute of Architecture and Design in Krasnoyarsk. He took part in the SiberiaDOC residencies. He is a member of the Guild of Non-Fiction Film and teaches on the New DOC programme at the Moscow Film School.
+  ru: Родился в маленьком сибирском посёлке. Учился в Художественном училище им. В. И. Сурикова и Институте архитектуры и дизайна в Красноярске, участвовал в резиденциях SiberiaDOC. Член Гильдии неигрового кино, преподаёт на программе «Новый DOC» в Московской школе кино.
+  pt: Nasceu numa pequena aldeia siberiana e estudou na Escola de Arte Surikov e no Instituto de Arquitetura e Design, em Krasnoiarsk. Participou nas residências SiberiaDOC. É membro da Guilda do Cinema de Não Ficção e ensina no programa New DOC da Moscow Film School.
+  es: Nació en un pequeño pueblo siberiano y estudió en la Escuela de Arte Súrikov y en el Instituto de Arquitectura y Diseño de Krasnoyarsk. Participó en las residencias SiberiaDOC. Es miembro del Gremio del Cine de No Ficción y enseña en el programa New DOC de la Moscow Film School.
+more_from: https://www.kinopoisk.ru/name/4514733/
+more:
+- year: 2026
+  title:
+    en: The Night Nanny
+    ru: Ночная няня
+  roles:
+  - director
+  - writer
+  - cinematographer
+- year: 2025
+  title:
+    en: Kotlovan
+    ru: Котлован
+  roles:
+  - cinematographer
+  url: https://artdoc.media/movie/kotlovan_2025_80
+- year: 2024
+  title:
+    en: Object 817
+    ru: Объект 817
+- year: 2023
+  title:
+    en: Scene by Scene
+    ru: Сцена за сценой
+  roles:
+  - director
+  - writer
+  - cinematographer
+- year: 2023
+  title:
+    en: Constellation
+    ru: Созвездие
+  roles:
+  - director
+  - cinematographer
+- year: 2022
+  title:
+    en: Ivan’s Ladder
+    ru: Иванова лествица
+  roles:
+  - cinematographer
+- year: 2019
+  title:
+    en: Where Is Matryona?
+    ru: Где Матрена?
+- year: 2019
+  title:
+    en: Moth
+    ru: Мотылёк
+  roles:
+  - director
+  - writer
+  - cinematographer
+  url: https://vimeo.com/700326463
+- year: 2018
+  title:
+    en: Shards
+    ru: Осколки
+  roles:
+  - director
+- year: 2017
+  title:
+    en: Constitution Day
+    ru: День Конституции
+  roles:
+  - director
+- year: 2015
+  title:
+    en: Filme-moi!
+    ru: Снимай меня
+  roles:
+  - cinematographer
+- year: 2014
+  title:
+    en: Halves
+    ru: Половинки
+own_awards:
+- film:
+    en: The Night Nanny
+    ru: Ночная няня
+  year: 2026
+  fest:
+    en: Gorky Fest, Nizhny Novgorod
+    ru: Горький fest, Нижний Новгород
+- film:
+    en: The Night Nanny
+    ru: Ночная няня
+  year: 2026
+  fest:
+    en: SiberiaDOC
+    ru: СибирьДОК
+- film:
+    en: Kotlovan
+    ru: Котлован
+  year: 2025
+  fest:
+    en: Lavr Award
+    ru: Премия «Лавр»
+- film:
+    en: Scene by Scene
+    ru: Сцена за сценой
+  fest:
+    en: Meetings in Siberia
+    ru: Встречи в Сибири
+  prize:
+    en: Grand prize
+    ru: Главный приз
+    pt: Grande prémio
+    es: Gran premio
+- film:
+    en: Scene by Scene
+    ru: Сцена за сценой
+  fest:
+    en: DOCKER
+    ru: Докер
+- film:
+    en: Scene by Scene
+    ru: Сцена за сценой
+  fest: &id001
+    en: Flahertiana
+    ru: Флаэртиана
+- film:
+    en: Scene by Scene
+    ru: Сцена за сценой
+  fest:
+    en: Saratov Sufferings
+    ru: Саратовские страдания
+- film:
+    en: Scene by Scene
+    ru: Сцена за сценой
+  fest:
+    en: SiberiaDOC
+    ru: СибирьДОК
+- film:
+    en: Moth
+    ru: Мотылёк
+  year: 2019
+  fest:
+    en: États généraux du film documentaire, Lussas
+- film:
+    en: Moth
+    ru: Мотылёк
+  fest: *id001

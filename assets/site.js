@@ -55,7 +55,7 @@ window.byannaStart = function (root) {
 
   // длинный список: сначала главное, остальное по кнопке
   root.querySelectorAll('.fold').forEach(function (b) {
-    var rest = [].slice.call(b.parentNode.querySelectorAll('a[data-films],.picks a:not(.more),.row1'), +b.dataset.show), more = b.textContent;
+    var rest = [].slice.call(b.parentNode.querySelectorAll(b.closest('.other') ? '.row1' : 'a'), +b.dataset.show), more = b.textContent;
     var set = function (open) {
       rest.forEach(function (a) { a.hidden = !open; });
       b.setAttribute('aria-expanded', open); b.textContent = open ? b.dataset.less : more;

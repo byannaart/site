@@ -108,14 +108,14 @@ for _f in films.values():
 for _k, _p in people.items():                          # фото: поле photo или файл assets/img/person-<имя>.jpg
     _p["photo"] = _p.get("photo") or next((x.name for x in sorted(IMG.glob(f"person-{_k}.*"))), "")
     _p["cut"] = _p["photo"].endswith(".webp") and (IMG / _p["photo"]).read_bytes()[12:16] == b"VP8X" and bool((IMG / _p["photo"]).read_bytes()[20] & 16)   # фото без фона: остаётся цветным
-    _p["jobs"] = list(dict.fromkeys(r for f in films.values() for r, p in f.get("crew", []) if p == _k)) or [_p["role"]]
+    _p["jobs"] = _p.get("jobs") or list(dict.fromkeys("cinematographer" if r == "camera" else r for f in films.values() for r, p in f.get("crew", []) if p == _k)) or [_p["role"]]
 
 
 def site_name(u, w):
     h = re.sub(r"^www\.", "", u.split("/")[2])
     if "elenalaskari.ru/?" in u:
         return w["laskari_page"]
-    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"]}
+    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "moscowfilmschool.ru": "Moscow Film School", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"]}
     return known.get(h, h)
 
 
@@ -167,6 +167,15 @@ def related(s):
     return sorted(score, key=lambda o: -score[o])
 
 
+def honours(p, found):
+    """Награды человека одним списком, свежие сверху: общие с Анной (со ссылками) и его собственные."""
+    yr = {m["title"].get("ru"): m.get("year") for m in p.get("more", [])}
+    out = [dict(year=a.get("year"), by=a.get("year") or films[s]["year"], fest=festivals[a["festival"]]["name"], to=f"festivals/{a['festival']}/", prize=a.get("prize"), result=a["result"], film=films[s]["title"], film_to=f"films/{s}/")
+           for s in found for a in films[s].get("awards", []) if a["result"] != "selection"]
+    out += [dict(year=a.get("year"), by=a.get("year") or yr.get(a["film"].get("ru")) or 0, fest=a["fest"], prize=a.get("prize"), result="prize" if a.get("prize") else "selection", film=a["film"]) for a in p.get("own_awards", [])]
+    return sorted(out, key=lambda a: (-a["by"], a["result"] == "selection"))
+
+
 def main():
     check()
     env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
@@ -192,7 +201,7 @@ def main():
     pages.append(("about/", "about", {"bio": bio, "prizes": prizes}))
     pages.append(("people/", "people", {}))
     for k, g in links.items():
-        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "around": around(k, s, v), "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
+        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "around": around(k, s, v), "honours": honours(people[s], v) if k == "people" and people[s].get("own_awards") else [], "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(R / "assets", OUT / "assets")
     frags, urls = {}, []
@@ -217,6 +226,8 @@ def main():
                     ld["director"] = {"@type": "Person", "name": name}
             elif tpl == "list":
                 title, desc, image, ld = f"{t(data['item']['name'])} – {name}", f"{t(data['item']['name'])}: " + ", ".join(t(films[s]["title"]) for s in data["found"]), "", None
+                if data["item"].get("lead"):
+                    desc = t(data["item"]["lead"])
             elif tpl == "about":
                 title, desc, image = f"{w['about']} – {name}. {role}", t(bio["lead"]), f"/assets/img/{site['portrait']}" if site.get("portrait") else ""
                 ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": ctx["url"], "mainEntity": {"@type": "Person", "name": name, "jobTitle": role, "url": site["url"], "alumniOf": ["VGIK", "DocNomads"]}}
