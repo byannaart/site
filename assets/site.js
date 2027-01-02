@@ -46,7 +46,7 @@ window.byannaStart = function (root) {
       web.classList.toggle('picking', !!ids);
       web.querySelectorAll('.titles li').forEach(function (li) { li.classList.toggle('lit', !!ids && ids.indexOf(li.dataset.id) > -1); });
     };
-    web.querySelectorAll('.picks a').forEach(function (x) {
+    web.querySelectorAll('.picks a[data-films]').forEach(function (x) {
       var ids = x.dataset.films.split(' ');
       x.onmouseenter = x.onfocus = function () { lit(ids); };
       x.onmouseleave = x.onblur = function () { lit(null); };
@@ -55,7 +55,7 @@ window.byannaStart = function (root) {
 
   // длинный список: сначала главное, остальное по кнопке
   root.querySelectorAll('.fold').forEach(function (b) {
-    var rest = [].slice.call(b.parentNode.querySelectorAll('a'), +b.dataset.show), more = b.textContent;
+    var rest = [].slice.call(b.parentNode.querySelectorAll('a[data-films],.picks a:not(.more),.row1'), +b.dataset.show), more = b.textContent;
     var set = function (open) {
       rest.forEach(function (a) { a.hidden = !open; });
       b.setAttribute('aria-expanded', open); b.textContent = open ? b.dataset.less : more;

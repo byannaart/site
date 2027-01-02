@@ -69,3 +69,9 @@ teaching: { en: "Teaching, juries, guild", ru: "Преподавание, жюр
 laskari_page: { en: Elena Laskari’s site, ru: Сайт Елены Ласкари, pt: Site de Elena Laskari, es: Sitio de Elena Laskari }
 all_festivals: { en: All festivals, ru: Все фестивали, pt: Todos os festivais, es: Todos los festivales }
 fold: { en: Show fewer, ru: Свернуть, pt: Mostrar menos, es: Mostrar menos }
+making: { en: Behind the scenes, ru: За кадром, pt: Por trás das câmaras, es: Detrás de las cámaras }
+with_anna: { en: Films with Anna, ru: Фильмы с Анной, pt: Filmes com Anna, es: Películas con Anna }
+more_films: { en: Other films, ru: Другие фильмы, pt: Outros filmes, es: Otras películas }
+all_more: { en: Show all, ru: Весь список, pt: Ver tudo, es: Ver todo }
+source_site: { en: Source, ru: Источник, pt: Fonte, es: Fuente }
+related_to: { en: Connections, ru: Что с этим связано, pt: Ligações, es: Conexiones }

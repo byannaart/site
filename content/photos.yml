@@ -11,6 +11,8 @@ photos:
     ru: Будапешт, киношкола, DocNomads
     pt: Budapeste, escola de cinema, DocNomads
     es: Budapest, escuela de cine, DocNomads
+  studios:
+  - docnomads
 - file: photo-visions-du-reel.webp
   caption:
     en: Nyon, Visions du Réel, 2021
@@ -27,12 +29,16 @@ photos:
     ru: На съёмках
     pt: Na rodagem
     es: En el rodaje
+  making:
+  - on-set
 - file: photo-lisbon.webp
   caption:
     en: Lisbon, DocNomads
     ru: Лиссабон, DocNomads
     pt: Lisboa, DocNomads
     es: Lisboa, DocNomads
+  studios:
+  - docnomads
 - file: photo-cinema.webp
   caption:
     en: At a screening
@@ -73,6 +79,8 @@ photos:
     ru: Съёмка на улице
     pt: Filmagens na rua
     es: Rodaje en la calle
+  making:
+  - on-set
 - file: photo-industry.webp
   caption:
     en: At a festival
@@ -91,6 +99,8 @@ photos:
     ru: С однокурсниками по DocNomads
     pt: Com os colegas do DocNomads
     es: Con los compañeros de DocNomads
+  studios:
+  - docnomads
 - file: photo-window.webp
   caption:
     en: Behind the glass
@@ -103,6 +113,8 @@ photos:
     ru: На съёмочной площадке
     pt: Durante a rodagem
     es: Durante el rodaje
+  making:
+  - on-set
 - file: photo-artdocfest.webp
   caption:
     en: Artdocfest

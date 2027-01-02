@@ -105,7 +105,7 @@ a:hover>.pic img{transform:scale(1.035)}
 .where{margin-top:26px}
 .where+.btns{margin-top:10px}
 .list .btns{margin-top:22px}
-.list .all{padding:0 var(--pad) clamp(56px,7vw,100px);margin:0}
+.all{padding:0 var(--pad) clamp(56px,7vw,100px);margin:0}
 .list.person>header{grid-template-columns:clamp(150px,20vw,290px) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
 .person .mug{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--tone)}
 .folk{padding:0 var(--pad) clamp(56px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,230px),1fr));gap:40px 14px}
@@ -125,7 +125,7 @@ a:hover>.pic img{transform:scale(1.035)}
 .web .titles li:not(:last-child)::after{content:"\a0\2022";color:var(--lit);font-family:Golos,sans-serif;font-size:.8em;vertical-align:.04em;margin-right:.06em}
 .web.picking .titles li{color:#5d5a58}
 .web.picking .titles li.lit{color:var(--lit)}
-.web .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 48px}
+.web .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:34px 40px}
 .web h3{font-size:24px;margin-bottom:8px}
 .picks{display:flex;flex-wrap:wrap;gap:0 18px}
 .picks a{padding:8px 0;color:var(--soft)}
@@ -228,3 +228,23 @@ a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 .film .head .gloss{font-size:clamp(20px,2vw,28px);margin-top:10px}
 .cap .gloss{display:block;font-size:17px;margin:2px 0 4px}
 .hero .side .gloss{color:var(--ink);margin-bottom:6px}
+
+/* Telegram в контактах */
+.tg{display:inline-flex;align-items:center;gap:10px;padding:8px 0;font-size:20px}
+.tg svg{width:24px;height:24px}
+@media print{.tg{display:none}}
+
+/* счётчики и связи */
+.n{font:500 .62em/1 Golos,system-ui,sans-serif;color:var(--warm);vertical-align:.65em;margin-left:.3em;letter-spacing:0}
+.picks .n{font-size:12px}
+.list .sub{padding:0 var(--pad) 22px}
+.other{padding:clamp(40px,5vw,72px) var(--pad)}
+.other h2{margin-bottom:20px}.other .fold{margin:24px 0 0;padding:0 20px;text-decoration:none}.other p{margin:20px 0 0}
+.other p a{text-decoration:underline;text-underline-offset:4px}
+.picks.two-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:0 48px}
+.row1{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row1[hidden]{display:none}
+.row1 i{font-style:normal;color:var(--soft)}.row1 em{display:block;font-style:normal;color:var(--soft);font-size:15px}
+.around{padding-top:clamp(40px,5vw,72px)}.around h2{margin-bottom:24px}
+.all{padding-top:clamp(28px,4vw,56px)}
+.list+.shots,.list+.row{padding-top:clamp(40px,5vw,72px)}

@@ -1,6 +1,13 @@
 {% set did = did or {} %}
 <div class="list{% if item.photo %} person{% endif %}"><header>{% if item.photo %}<img class="mug{% if item.cut %} cut{% endif %}" src="/assets/img/{{ item.photo }}" alt="{{ t(item.name) }}">{% endif %}<div><p class="soft">{% if kind == 'people' %}{{ item.jobs|map('extract', w)|join(', ') }}{% else %}{{ w[kind] }}{% endif %}</p><h1>{{ t(item.name) }}</h1>
 {% if item.links %}<div class="btns">{% set urls = item.links %}{% include "_links.html" %}</div>{% endif %}</div></header>
-<div class="grid">{% for s in found %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div>
-{% if kind == 'people' %}<p class="all"><a class="btn ghost" href="{{ base }}people/">{{ w.all_people }}</a></p>{% endif %}</div>
+{% if found %}{% if kind == 'people' %}<h2 class="sub">{{ w.with_anna }}<b class="n">{{ found|length }}</b></h2>{% set did = {} %}{% endif %}
+<div class="grid">{% for s in found %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div>{% endif %}
+{% if item.more %}<section class="other"><h2>{{ w.more_films }}<b class="n">{{ item.more|length }}</b></h2>
+<div class="picks two-col">{% for m in item.more %}<span class="row1"><i>{{ m.year or '' }}</i><span>{{ t(m.title) }}{% if lang != 'ru' and m.title.ru %}<em lang="ru">{{ m.title.ru }}</em>{% endif %}</span></span>{% endfor %}</div>
+<button class="fold btn ghost" hidden data-show="10" data-less="{{ w.fold }}" aria-expanded="false">{{ w.all_more }} ({{ item.more|length }})</button>
+{% if item.more_from %}<p class="soft">{{ w.source_site }}: <a href="{{ item.more_from }}" target="_blank" rel="noopener">{{ item.more_from.split('/')[2] }}</a></p>{% endif %}</section>{% endif %}
+{% if around %}<section class="web around"><h2>{{ w.related_to }}</h2><div class="cols">{% for k, g in around.items() %}<div><h3>{{ w[k] }}</h3><div class="picks">{% for s, n in g.items() %}<a href="{{ base }}{{ k }}/{{ s }}/">{{ t(src[k][s].name) }}{% if n > 1 %}<b class="n">{{ n }}</b>{% endif %}</a>{% endfor %}{% if g|length > 12 %}<button class="fold" hidden data-show="10" data-less="{{ w.fold }}" aria-expanded="false">{{ w.all_more }} ({{ g|length }})</button>{% endif %}</div></div>{% endfor %}</div></section>{% endif %}
+</div>
 {% set shots = [] %}{% for p in photos if item.slug in (p[kind] or []) %}{{ shots.append(p) or "" }}{% endfor %}{% if shots %}{% include "_photos.html" %}{% endif %}
+{% if kind == 'people' %}<p class="all"><a class="btn ghost" href="{{ base }}people/">{{ w.all_people }}</a></p>{% endif %}

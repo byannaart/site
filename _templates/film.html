@@ -1,7 +1,7 @@
 <article class="film">
 <div class="still">{% if f.pic %}<img src="/assets/img/{{ f.pic }}" alt="">{% endif %}{% if f.video %}<a class="btn" href="{{ f.video }}" target="_blank" rel="noopener" data-embed="{{ embed(f.video) }}" data-title="{{ t(f.title) }}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2v14l12-7z" fill="currentColor"/></svg>{{ w.watch }}</a>{% endif %}</div>
 <div class="head"><div><h1>{{ t(f.title) }}</h1>{% if f.gloss and f.gloss[lang] %}<p class="gloss">{{ f.gloss[lang] }}</p>{% endif %}{% if f.logline %}<p class="log">{{ t(f.logline) }}</p>{% endif %}
-<div class="tags">{% for s in f.themes %}<a href="{{ base }}themes/{{ s }}/">{{ t(themes[s].name) }}</a>{% endfor %}</div></div>
+<div class="tags">{% for s in f.themes %}<a href="{{ base }}themes/{{ s }}/">{{ t(themes[s].name) }}</a>{% endfor %}{% for s in f.making or [] %}<a href="{{ base }}making/{{ s }}/">{{ t(making[s].name) }}</a>{% endfor %}</div></div>
 <div><dl class="facts"><dt>{{ w.annas_role }}</dt><dd>{{ f.roles|map("extract", w)|join(", ")|capitalize }}</dd><dt>{{ w.countries }}</dt><dd>{{ f.countries|map('extract', w)|join(', ') }}</dd><dt>{{ f.year }}</dt><dd>{% if f.minutes %}{{ num(f.minutes) }} {{ w.min }}{% endif %}</dd></dl>
 <div class="btns"><button type="button" class="btn ghost" data-share="{{ url }}" data-copied="{{ w.copied }}">{{ w.share }}</button></div>
 {% set urls = (f.links or []) + ([f.video] if f.video else []) %}{% if urls %}<p class="soft where">{{ w.where }}</p><div class="btns">{% include "_links.html" %}</div>{% endif %}</div></div>

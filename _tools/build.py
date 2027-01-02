@@ -22,7 +22,7 @@ def folder(name):
 
 
 site, words = load(R / "content/site.yml"), load(R / "content/words.yml")
-films, people, studios, festivals, themes = (folder(x) for x in ("films", "people", "studios", "festivals", "themes"))
+films, people, studios, festivals, themes, making = (folder(x) for x in ("films", "people", "studios", "festivals", "themes", "making"))
 people = {k: p for k, p in people.items() if p.get("kind") != "studio"}   # студии живут в content/studios
 films = {k: f for k, f in films.items() if not f.get("hidden")}
 bio = load(R / "content/about.yml")
@@ -150,10 +150,10 @@ def group(kind, src):
     g = OrderedDict((s, []) for s in src)
     for s in order:
         f = films[s]
-        keys = {"people": [p for _, p in f.get("crew", []) if p in people], "studios": [p for _, p in f.get("crew", []) if p in studios], "festivals": [a["festival"] for a in f.get("awards", [])], "themes": f.get("themes", [])}[kind]
+        keys = {"people": [p for _, p in f.get("crew", []) if p in people], "studios": [p for _, p in f.get("crew", []) if p in studios], "festivals": [a["festival"] for a in f.get("awards", [])], "themes": f.get("themes", []), "making": f.get("making", [])}[kind]
         for k in dict.fromkeys(keys):
             g[k].append(s)
-    return OrderedDict(sorted(((k, v) for k, v in g.items() if v), key=lambda x: -len(x[1])))
+    return OrderedDict(sorted(((k, v) for k, v in g.items() if v or any(k in (p.get(kind) or []) for p in photos)), key=lambda x: -len(x[1])))
 
 
 def related(s):
@@ -171,10 +171,20 @@ def main():
     check()
     env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["extract"] = lambda k, d: d[k]
-    links = {k: group(k, src) for k, src in (("people", people), ("studios", studios), ("festivals", festivals), ("themes", themes))}
+    links = {k: group(k, src) for k, src in (("people", people), ("studios", studios), ("festivals", festivals), ("themes", themes), ("making", making))}
     rank = load(R / "content/order.yml").get("festivals", [])       # важные фестивали первыми, новые в конец
     links["festivals"] = dict(sorted(links["festivals"].items(), key=lambda x: rank.index(x[0]) if x[0] in rank else len(rank)))
-    src = {"people": people, "studios": studios, "festivals": festivals, "themes": themes}
+    src = {"people": people, "studios": studios, "festivals": festivals, "themes": themes, "making": making}
+
+    def around(kind, slug, found):
+        """С чем ещё связана страница: люди, студии, фестивали и темы её фильмов, со счётчиками."""
+        out = {}
+        for k, g in links.items():
+            n = {s: len(set(v) & set(found)) for s, v in g.items() if (k, s) != (kind, slug)}
+            n = {s: c for s, c in sorted(n.items(), key=lambda x: -x[1]) if c}
+            if n:
+                out[k] = n
+        return out
     pages = [("", "home", {})]
     pages += [(f"films/{s}/", "film", {"f": films[s], "related": related(s), "next": films[order[(i + 1) % len(order)]]}) for i, s in enumerate(order)]
     prizes = [{**a, "film": f} for f in films.values() for a in f.get("awards", []) if a["result"] == "prize"]
@@ -182,7 +192,7 @@ def main():
     pages.append(("about/", "about", {"bio": bio, "prizes": prizes}))
     pages.append(("people/", "people", {}))
     for k, g in links.items():
-        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
+        pages += [(f"{k}/{s}/", "list", {"item": src[k][s], "kind": k, "found": v, "around": around(k, s, v), "did": {f: [r for r, p in films[f].get("crew", []) if p == s] for f in v} if k == "people" else {}}) for s, v in g.items()]
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(R / "assets", OUT / "assets")
     frags, urls = {}, []
@@ -190,7 +200,7 @@ def main():
         t = lambda v, l=lang: pick(v, l)
         w = {k: pick(v, lang) for k, v in words.items()}
         num = lambda n, l=lang: str(n).rstrip("0").rstrip(".").replace(".", "." if l == "en" else ",") if isinstance(n, float) else str(n)
-        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, studios=studios, festivals=festivals, themes=themes, links=links, embed=embed, photos=photos, site_name=lambda u, w=w: site_name(u, w))
+        common = dict(t=t, w=w, num=num, lang=lang, base=base(lang), langs=LANGS, names={"en": "English", "ru": "Русский", "pt": "Português", "es": "Español"}, site=site, films=films, order=order, people=people, studios=studios, festivals=festivals, themes=themes, making=making, src=src, links=links, embed=embed, photos=photos, site_name=lambda u, w=w: site_name(u, w))
         for path, tpl, data in pages:
             url = base(lang) + path
             ctx = {**common, **data, "path": path, "alts": {l: site["url"] + base(l) + path for l in LANGS}, "alt_paths": {l: base(l) + path for l in LANGS}, "url": site["url"] + url}
