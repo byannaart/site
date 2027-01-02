@@ -43,8 +43,8 @@ photos:
   caption:
     en: Poznań, International Animated Film Festival
     ru: Познань, международный фестиваль анимации
-    pt: Poznań, Festival Internacional de Animação
-    es: Poznań, Festival Internacional de Animación
+    pt: Poznań, Festival Internacional de Cinema de Animação
+    es: Poznań, Festival Internacional de Cine de Animación
 - file: photo-amsterdam.webp
   caption:
     en: Amsterdam, IDFA
@@ -55,8 +55,8 @@ photos:
   caption:
     en: Watching together
     ru: Смотрят вместе
-    pt: A ver em conjunto
-    es: Mirando juntas
+    pt: A ver em grupo
+    es: Mirando en grupo
 - file: photo-lago-2021.webp
   caption:
     en: Italy, Lago Film Fest, 2021
@@ -71,7 +71,7 @@ photos:
   caption:
     en: Filming in the street
     ru: Съёмка на улице
-    pt: Filmagem na rua
+    pt: Filmagens na rua
     es: Rodaje en la calle
 - file: photo-industry.webp
   caption:
@@ -101,8 +101,8 @@ photos:
   caption:
     en: On set
     ru: На съёмочной площадке
-    pt: No set
-    es: En el set
+    pt: Durante a rodagem
+    es: Durante el rodaje
 - file: photo-artdocfest.webp
   caption:
     en: Artdocfest

@@ -1,6 +1,9 @@
 title:
   en: Portrait “Under the Fly”
   ru: Портрет «под мухой»
+gloss:
+  pt: Retrato «com um copo a mais»
+  es: Retrato «con una copa de más»
 year: 2008
 minutes: 55
 format: feature
@@ -19,8 +22,8 @@ themes:
 logline:
   en: Short stories from the life of Oleg Grigoriev, poet and artist of the Leningrad underground.
   ru: Короткие истории из жизни Олега Григорьева, поэта и художника ленинградского андеграунда.
-  pt: Pequenas histórias da vida de Oleg Grigoriev, poeta e artista do underground de Leninegrado.
-  es: Pequeñas historias de la vida de Oleg Grigoriev, poeta y artista del underground de Leningrado.
+  pt: Pequenas histórias da vida de Oleg Grigoriev, poeta e artista da cena underground de Leninegrado.
+  es: Pequeñas historias de la vida de Oleg Grigoriev, poeta y artista de la escena underground de Leningrado.
 crew:
 - - director
   - elena-laskari

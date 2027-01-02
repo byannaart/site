@@ -1,8 +1,8 @@
 # Слова интерфейса на четырёх языках
 films: { en: Films, ru: Фильмы, pt: Filmes, es: Películas }
 all_films: { en: All films, ru: Все фильмы, pt: Todos os filmes, es: Todas las películas }
-portrait: { en: Portrait of Anna, ru: Портрет Анны, pt: Retrato da Anna, es: Retrato de Anna }
-about: { en: About, ru: Об Анне, pt: Sobre, es: Sobre Anna }
+portrait: { en: Portrait of Anna, ru: Портрет Анны, pt: Retrato de Anna, es: Retrato de Anna }
+about: { en: About, ru: Об Анне, pt: Sobre Anna, es: Sobre Anna }
 contact: { en: Contact, ru: Контакты, pt: Contacto, es: Contacto }
 links: { en: How the films connect, ru: Как связаны фильмы, pt: Como os filmes se ligam, es: Cómo se conectan las películas }
 people: { en: People, ru: Люди, pt: Pessoas, es: Personas }
@@ -21,7 +21,7 @@ prev_btn: { en: Back, ru: Назад, pt: Anterior, es: Anterior }
 next_btn: { en: Forward, ru: Вперёд, pt: Seguinte, es: Siguiente }
 pause: { en: Pause, ru: Пауза, pt: Pausa, es: Pausa }
 play: { en: Play, ru: Продолжить, pt: Continuar, es: Continuar }
-annas_role: { en: Anna’s role, ru: Роль Анны, pt: Papel da Anna, es: Papel de Anna }
+annas_role: { en: Anna’s role, ru: Роль Анны, pt: Papel de Anna, es: Papel de Anna }
 countries: { en: Countries, ru: Страны, pt: Países, es: Países }
 min: { en: min, ru: мин, pt: min, es: min }
 everything: { en: Everything, ru: Всё, pt: Tudo, es: Todo }
@@ -58,14 +58,14 @@ frames:
   es: Fotogramas
 where: { en: Elsewhere, ru: Фильм на других сайтах, pt: Noutros sites, es: En otros sitios }
 all_people: { en: Everyone, ru: Все люди, pt: Todas as pessoas, es: Todas las personas }
-people_lead: { en: "The people Anna makes films with.", ru: "С кем Анна делает кино.", pt: "As pessoas com quem a Anna faz filmes.", es: "Las personas con las que Anna hace cine." }
+people_lead: { en: "The people Anna makes films with.", ru: "С кем Анна делает кино.", pt: "As pessoas com quem Anna faz filmes.", es: "Las personas con las que Anna hace cine." }
 kinopoisk: { en: Kinopoisk, ru: Кинопоиск, pt: Kinopoisk, es: Kinopoisk }
 website: { en: Website, ru: Личный сайт, pt: Site, es: Sitio web }
 pdf: { en: Save as PDF, ru: Сохранить в PDF, pt: Guardar em PDF, es: Guardar en PDF }
 filmography: { en: Filmography, ru: Фильмография, pt: Filmografia, es: Filmografía }
 prizes: { en: Awards, ru: Награды, pt: Prémios, es: Premios }
 education: { en: Education, ru: Образование, pt: Formação, es: Formación }
-teaching: { en: "Teaching, juries, guild", ru: "Преподавание, жюри, гильдия", pt: "Ensino, júris, guilda", es: "Enseñanza, jurados, gremio" }
+teaching: { en: "Teaching, juries, guild", ru: "Преподавание, жюри, гильдия", pt: "Ensino, júris e associações", es: "Enseñanza, jurados y asociaciones" }
 laskari_page: { en: Elena Laskari’s site, ru: Сайт Елены Ласкари, pt: Site de Elena Laskari, es: Sitio de Elena Laskari }
 all_festivals: { en: All festivals, ru: Все фестивали, pt: Todos os festivais, es: Todos los festivales }
 fold: { en: Show fewer, ru: Свернуть, pt: Mostrar menos, es: Mostrar menos }

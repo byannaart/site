@@ -1,6 +1,9 @@
 title:
   en: Don’t Hesitate to Come for a Visit, Mom
   ru: Приезжай к нам в гости, мама
+gloss:
+  pt: Vem visitar-nos, mãe
+  es: Ven a visitarnos, mamá
 year: 2020
 minutes: 12
 format: short
@@ -47,7 +50,7 @@ awards:
     en: Best student film
     ru: Лучший студенческий фильм
     pt: Melhor filme de estudante
-    es: Mejor película de estudiante
+    es: Mejor película estudiantil
 - festival: lago
   result: prize
   year: 2021
@@ -80,6 +83,12 @@ awards:
   result: selection
 - festival: doclisboa
   result: selection
+  year: 2021
+  prize:
+    en: Portuguese Competition
+    ru: Португальский конкурс
+    pt: Competição Portuguesa
+    es: Competición Portuguesa
 - festival: eastern-neighbours
   result: selection
 - festival: olympia

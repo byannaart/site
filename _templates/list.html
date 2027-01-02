@@ -1,5 +1,5 @@
 {% set did = did or {} %}
-<div class="list{% if item.photo %} person{% endif %}"><header>{% if item.photo %}<img class="mug" src="/assets/img/{{ item.photo }}" alt="{{ t(item.name) }}">{% endif %}<div><p class="soft">{% if kind == 'people' %}{{ item.jobs|map('extract', w)|join(', ') }}{% else %}{{ w[kind] }}{% endif %}</p><h1>{{ t(item.name) }}</h1>
+<div class="list{% if item.photo %} person{% endif %}"><header>{% if item.photo %}<img class="mug{% if item.cut %} cut{% endif %}" src="/assets/img/{{ item.photo }}" alt="{{ t(item.name) }}">{% endif %}<div><p class="soft">{% if kind == 'people' %}{{ item.jobs|map('extract', w)|join(', ') }}{% else %}{{ w[kind] }}{% endif %}</p><h1>{{ t(item.name) }}</h1>
 {% if item.links %}<div class="btns">{% set urls = item.links %}{% include "_links.html" %}</div>{% endif %}</div></header>
 <div class="grid">{% for s in found %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div>
 {% if kind == 'people' %}<p class="all"><a class="btn ghost" href="{{ base }}people/">{{ w.all_people }}</a></p>{% endif %}</div>

@@ -1,6 +1,9 @@
 title:
   en: Nobody Knows Where Valerik Lives
   ru: Никто не знает, где живет Валерик
+gloss:
+  pt: Ninguém sabe onde vive Valerik
+  es: Nadie sabe dónde vive Valerik
 year: 2022
 minutes: 25
 format: short
@@ -37,8 +40,8 @@ awards:
   prize:
     en: Grand prize, Saratov Harmony
     ru: Главный приз «Саратовская гармония»
-    pt: Grande prémio, Saratov Harmony
-    es: Gran premio, Saratov Harmony
+    pt: Grande prémio «Harmonia de Saratov»
+    es: Gran premio «Armonía de Sarátov»
 - festival: artdocfest
   result: selection
   year: 2023

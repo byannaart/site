@@ -70,7 +70,7 @@ window.byannaStart = function (root) {
       if (window.byannaPreview || e.metaKey || e.ctrlKey) return;
       e.preventDefault();
       var f = document.createElement('iframe');
-      f.src = x.dataset.embed; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = x.dataset.title;
+      f.src = x.dataset.embed; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = x.dataset.title;
       var box = x.closest('.card,.shot,.still');
       if (box.classList.contains('shot')) { clearInterval(window.byannaTimer); root.querySelectorAll('.shot iframe').forEach(function (o) { o.remove(); }); }
       if (box.classList.contains('card')) { root.querySelectorAll('.card iframe').forEach(function (o) { o.remove(); }); }

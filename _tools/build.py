@@ -2,7 +2,7 @@
 python3 _tools/build.py            обычная сборка
 python3 _tools/build.py --preview  ещё и один файл preview.html для закрытого показа
 Данные фильма лежат в одном файле. Нет перевода: показываем английский."""
-import base64, html, io, json, re, shutil, sys, urllib.error, urllib.request
+import base64, hashlib, html, io, json, re, shutil, sys, urllib.error, urllib.request
 from collections import OrderedDict
 from pathlib import Path
 import yaml
@@ -107,6 +107,7 @@ for _f in films.values():
 
 for _k, _p in people.items():                          # фото: поле photo или файл assets/img/person-<имя>.jpg
     _p["photo"] = _p.get("photo") or next((x.name for x in sorted(IMG.glob(f"person-{_k}.*"))), "")
+    _p["cut"] = _p["photo"].endswith(".webp") and (IMG / _p["photo"]).read_bytes()[12:16] == b"VP8X" and bool((IMG / _p["photo"]).read_bytes()[20] & 16)   # фото без фона: остаётся цветным
     _p["jobs"] = list(dict.fromkeys(r for f in films.values() for r, p in f.get("crew", []) if p == _k)) or [_p["role"]]
 
 
@@ -114,7 +115,7 @@ def site_name(u, w):
     h = re.sub(r"^www\.", "", u.split("/")[2])
     if "elenalaskari.ru/?" in u:
         return w["laskari_page"]
-    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "elenalaskari.ru": w["website"]}
+    known = {"verzio.org": "Verzió", "kinopoisk.ru": w["kinopoisk"], "imdb.com": "IMDb", "dafilms.com": "DAFilms", "kinoglaz.fr": "Kinoglaz", "docnomads.eu": "DocNomads", "vimeo.com": "Vimeo", "youtube.com": "YouTube", "youtu.be": "YouTube", "elenalaskari.ru": w["website"]}
     return known.get(h, h)
 
 
@@ -139,7 +140,7 @@ def base(lang):
 def embed(u):
     m = re.search(r"(?:youtu\.be/|v=|embed/)([\w-]{11})", u or "")
     if m:
-        return f"https://www.youtube-nocookie.com/embed/{m[1]}?autoplay=1"
+        return f"https://www.youtube-nocookie.com/embed/{m[1]}?autoplay=1&playsinline=1&rel=0"
     m = re.search(r"vimeo\.com/(\d+)", u or "")
     return f"https://player.vimeo.com/video/{m[1]}?autoplay=1&dnt=1" if m else ""
 
@@ -196,9 +197,12 @@ def main():
             name, role = t(site["name"]), t(site["role"])
             if tpl == "film":
                 f = data["f"]
-                title, desc = f"{t(f['title'])}, {f['year']} – {name}", t(f.get("logline")) or f"{t(f['title'])}, {f['year']}. {name}: {', '.join(w[r] for r in f['roles']).lower()}."
+                gl = (f.get("gloss") or {}).get(lang)                 # перевод названия под официальным
+                title, desc = f"{t(f['title'])}{f' ({gl})' if gl else ''}, {f['year']} – {name}", t(f.get("logline")) or f"{t(f['title'])}, {f['year']}. {name}: {', '.join(w[r] for r in f['roles']).lower()}."
                 image = f"/assets/img/{f['pic']}" if f["pic"] else ""
                 ld = {"@context": "https://schema.org", "@type": "Movie", "name": t(f["title"]), "dateCreated": str(f["year"]), "url": ctx["url"]}
+                if gl:
+                    ld["alternateName"] = gl
                 if "director" in f["roles"]:
                     ld["director"] = {"@type": "Person", "name": name}
             elif tpl == "list":
@@ -226,6 +230,15 @@ def main():
     (OUT / "robots.txt").write_text("User-agent: *\n" + ("Disallow: /\n" if site.get("draft") else f"Allow: /\nSitemap: {site['url']}/sitemap.xml\n"), "utf-8")
     (OUT / "CNAME").write_text(site["url"].split("//")[1] + "\n", "utf-8")
     (OUT / ".nojekyll").write_text("", "utf-8")
+    # метка версии в адресах: браузер сразу берёт новые стили и фото, а не старые из памяти
+    tags = {}
+    def stamp(m):
+        f = OUT / m[1].lstrip("/")
+        if m[1] not in tags:
+            tags[m[1]] = "?v=" + hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else ""
+        return f'="{m[1]}{tags[m[1]]}"'
+    for f in OUT.rglob("*.html"):
+        f.write_text(re.sub(r'="(/assets/[^"?]+)"', stamp, f.read_text("utf-8")), "utf-8")
     print(f"Готово: {len(urls)} страниц, {len(films)} фильмов")
     if "--preview" in sys.argv:
         preview(frags)

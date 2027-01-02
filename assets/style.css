@@ -154,7 +154,7 @@ a:hover>.pic img{transform:scale(1.035)}
 .grid{padding:0 var(--pad) clamp(56px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:36px 8px}
 .note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px}
 @media(max-width:760px){
- .top nav{order:3;flex-basis:100%;gap:22px}
+ .top nav{order:3;flex-basis:100%;gap:clamp(10px,3.4vw,22px)}.top nav a{white-space:nowrap}
  .hero{height:78svh;min-height:500px}.hero .say{bottom:22px}.hero .side{flex-basis:100%}
  .who.face{grid-template-columns:minmax(0,1fr)}.who.face>:last-child{order:-1;width:64%;margin:0 0 -14px -14px}
  .film .head{grid-template-columns:minmax(0,1fr)}
@@ -195,8 +195,8 @@ a:hover>.pic img{transform:scale(1.035)}
 .btn:not(.ghost):hover,.card .go:hover{background:var(--warm);color:var(--bg)}
 .arrows button:hover{color:var(--warm);box-shadow:inset 0 0 0 1px var(--warm)}
 /* под курсором фото становится цветным */
-.pic img,.ph img,.path figure img,.folk .mug img,.person .mug{transition:filter .35s,transform .5s}
-@media(hover:hover){.card:hover .pic img,.ph:hover img,.path figure:hover img,.folk a:hover .mug img,.person .mug:hover{filter:grayscale(0) sepia(0)}}
+.hero .shot img,.hero .shot video,.pic img,.ph img,.path figure img,.folk .mug img,.person .mug{transition:filter .35s,transform .5s}
+@media(any-hover:hover){.hero .shot:hover img,.hero .shot:hover video,.card:hover .pic img,.ph:hover img,.path figure:hover img,.folk a:hover .mug img,.person .mug:hover{filter:grayscale(0) sepia(0)}}
 a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 /* печать: страница «Об Анне» становится резюме на белом листе */
 @media print{
@@ -219,3 +219,12 @@ a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 .picks a[hidden],.fold[hidden]{display:none}
 .fold{padding:8px 0;border:0;background:none;color:var(--lit);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .fold:hover{background:none;color:var(--warm)}
+
+/* портрет без фона: цветной, прямо на фоне страницы */
+.folk .mug.cut{background:none}.folk .mug.cut img,.person .mug.cut{filter:none}
+
+/* перевод названия под официальным (pt, es) */
+.gloss{font:italic 400 19px/1.3 Spectral,Georgia,serif;color:var(--soft)}
+.film .head .gloss{font-size:clamp(20px,2vw,28px);margin-top:10px}
+.cap .gloss{display:block;font-size:17px;margin:2px 0 4px}
+.hero .side .gloss{color:var(--ink);margin-bottom:6px}

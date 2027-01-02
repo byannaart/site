@@ -2,7 +2,7 @@
 lead:
   en: Anna came to documentary through the camera and animation. Today she directs her own films and teaches others to make theirs.
   ru: Анна пришла в документальное кино через камеру и анимацию. Сегодня она снимает собственные фильмы как режиссёр и учит этому других.
-  pt: A Anna chegou ao documentário pela câmara e pela animação. Hoje realiza os seus próprios filmes e ensina outros a fazer os seus.
+  pt: Anna chegou ao documentário pela câmara e pela animação. Hoje realiza os seus próprios filmes e ensina outros a fazer os seus.
   es: Anna llegó al documental desde la cámara y la animación. Hoy dirige sus propias películas y enseña a otros a hacer las suyas.
 chapters:
 - years: "2008"
@@ -13,8 +13,8 @@ chapters:
   text:
     en: Anna was born in Moscow and holds two degrees from VGIK, in cinematography and in animation directing. Both came together in Portrait “Under the Fly”, Elena Laskari’s film about the poet Oleg Grigoriev, which Anna shot and animated. It won the grand prize and a diploma for visual design at Window to Russia, and the Pavel Kogan Prize at Message to Man.
     ru: Анна родилась в Москве и окончила во ВГИКе два факультета, операторский и режиссёрский, отделение анимации. Обе профессии сошлись в «Портрете „под мухой“», фильме Елены Ласкари о поэте Олеге Григорьеве. Анна сняла его и сделала для него анимацию. Фильм получил главный приз и диплом за визуальное решение на фестивале «Окно в Россию» и приз Павла Когана на «Послании к человеку».
-    pt: A Anna nasceu em Moscovo e tem dois cursos da VGIK, direção de fotografia e realização de animação. Os dois ofícios juntaram-se em Portrait “Under the Fly”, o filme de Elena Laskari sobre o poeta Oleg Grigoriev, que a Anna filmou e animou. O filme recebeu o grande prémio e um diploma pela solução visual no festival Window to Russia, e o Prémio Pavel Kogan no Message to Man.
-    es: Anna nació en Moscú y tiene dos títulos de la VGIK, en dirección de fotografía y en dirección de animación. Ambos oficios se unieron en Portrait “Under the Fly”, la película de Elena Laskari sobre el poeta Oleg Grigoriev, que Anna filmó y animó. Ganó el gran premio y un diploma a la solución visual en Window to Russia, y el Premio Pavel Kogan en Message to Man.
+    pt: Anna nasceu em Moscovo e tem dois cursos do VGIK, direção de fotografia e realização de animação. Os dois ofícios juntaram-se em Portrait “Under the Fly”, o filme de Elena Laskari sobre o poeta Oleg Grigoriev, que Anna filmou e animou. O filme recebeu o grande prémio e um diploma de conceção visual no festival Window to Russia, e o Prémio Pavel Kogan no Message to Man.
+    es: Anna nació en Moscú y tiene dos títulos del VGIK, en dirección de fotografía y en dirección de animación. Ambos oficios se unieron en Portrait “Under the Fly”, la película de Elena Laskari sobre el poeta Oleg Grigoriev, que Anna filmó y animó. Ganó el gran premio y un diploma a la concepción visual en Window to Russia, y el Premio Pavel Kogan en Message to Man.
 - years: "2010–2011"
   photo: photo-animated-festival.webp
   photo_caption: { en: "Poznań, animation festival", ru: "Познань, фестиваль анимации", pt: "Poznań, festival de animação", es: "Poznań, festival de animación" }
@@ -23,17 +23,17 @@ chapters:
   text:
     en: Her diploma film, Once Upon a Time There Lived a Mother, is a cut-out animation after Bruegel in which a mother rescues her family from the belly of a Wonder-Fish. It was shown at more than 50 festivals and won more than 25 awards. Niko Pirosmani followed, the last day of the Georgian painter among his own pictures, told in cut-outs and live action.
     ru: Дипломный фильм «Жила-была мама» сделан в технике перекладки по мотивам Брейгеля. В нём мама спасает семью из брюха Чудо-рыбы. Его показали больше 50 фестивалей, он собрал больше 25 наград. Следом вышел «Нико Пиросмани», последний день грузинского художника среди его картин. Здесь перекладка соединилась с живой съёмкой.
-    pt: O filme de curso, Once Upon a Time There Lived a Mother, é uma animação de recortes a partir de Bruegel em que uma mãe salva a família da barriga de um peixe maravilhoso. Passou por mais de 50 festivais e recebeu mais de 25 prémios. Seguiu-se Niko Pirosmani, o último dia do pintor georgiano entre os seus quadros, contado com recortes e imagem real.
-    es: Su película de graduación, Once Upon a Time There Lived a Mother, es una animación de recortes a partir de Bruegel en la que una madre rescata a su familia del vientre de un pez maravilloso. Se vio en más de 50 festivales y ganó más de 25 premios. Le siguió Niko Pirosmani, el último día del pintor georgiano entre sus cuadros, contado con recortes e imagen real.
+    pt: O filme de curso, Once Upon a Time There Lived a Mother, é uma animação de recortes inspirada em Bruegel em que uma mãe salva a família da barriga de um peixe maravilhoso. Passou por mais de 50 festivais e recebeu mais de 25 prémios. Seguiu-se Niko Pirosmani, o último dia do pintor georgiano entre os seus quadros, contado com recortes e imagem real.
+    es: Su película de graduación, Once Upon a Time There Lived a Mother, es una animación de recortes inspirada en Bruegel en la que una madre rescata a su familia del vientre de un pez prodigioso. Se vio en más de 50 festivales y ganó más de 25 premios. Le siguió Niko Pirosmani, el último día del pintor georgiano entre sus cuadros, contado con recortes e imagen real.
 - years: "2012–2015"
   photo: photo-street-shoot.webp
-  photo_caption: { en: Filming in the street, ru: Съёмка на улице, pt: Filmagem na rua, es: Rodaje en la calle }
+  photo_caption: { en: Filming in the street, ru: Съёмка на улице, pt: Filmagens na rua, es: Rodaje en la calle }
   title: { en: Behind the camera, ru: За камерой, pt: Atrás da câmara, es: Detrás de la cámara }
   films: [felt-boots, dell, larisas-crew, ceremony]
   text:
     en: With the director Elena Laskari, Anna has shot more than 15 documentaries. Among them are Felt Boots, Dell and His Space to Dwell, Larisa’s Crew and Ceremony, named best feature-length film in the national competition of Message to Man in 2015.
     ru: С режиссёром Еленой Ласкари Анна сняла больше 15 документальных фильмов. Среди них «Валенки», «Дель и его Предел», «Ларисина артель» и «Церемония», лучший полнометражный фильм национального конкурса «Послания к человеку» 2015 года.
-    pt: Com a realizadora Elena Laskari, a Anna filmou mais de 15 documentários. Entre eles estão Felt Boots, Dell and His Space to Dwell, Larisa’s Crew e Ceremony, melhor longa-metragem da competição nacional do Message to Man em 2015.
+    pt: Com a realizadora Elena Laskari, Anna filmou mais de 15 documentários. Entre eles estão Felt Boots, Dell and His Space to Dwell, Larisa’s Crew e Ceremony, melhor longa-metragem da competição nacional do Message to Man em 2015.
     es: Con la directora Elena Laskari, Anna ha filmado más de 15 documentales. Entre ellos están Felt Boots, Dell and His Space to Dwell, Larisa’s Crew y Ceremony, mejor largometraje de la competición nacional de Message to Man en 2015.
 - years: "2019–2022"
   photo: photo-budapest.webp
@@ -43,15 +43,15 @@ chapters:
   text:
     en: In 2019 Anna joined DocNomads, the master’s programme in documentary directing that moves between Portugal, Hungary and Belgium, and graduated in 2021. There she made Don’t Hesitate to Come for a Visit, Mom, about a mother and daughter kept apart by visas. It screened at more than 30 festivals, including Visions du Réel, Hot Docs and Doclisboa, and received the IDFA Spotlight Award. Nobody Knows Where Valerik Lives followed in 2022, a portrait of a Siberian hunter who films his own winters in the forest. It won the grand prize at the Saratov documentary festival.
     ru: В 2019 году Анна поступила в DocNomads, магистратуру документальной режиссуры, которая проходит в Португалии, Венгрии и Бельгии, и окончила её в 2021-м. Там она сняла «Приезжай к нам в гости, мама», о маме и дочке, которых разделили визы. Фильм показали больше 30 фестивалей, среди них Visions du Réel, Hot Docs и Doclisboa, и он получил IDFA Spotlight Award. В 2022 году вышел «Никто не знает, где живет Валерик», портрет сибирского охотника, который сам снимает свои зимы в лесу. Фильм получил главный приз фестиваля «Саратовские страдания».
-    pt: Em 2019 a Anna entrou no DocNomads, o mestrado em realização de documentário que decorre entre Portugal, a Hungria e a Bélgica, e concluiu-o em 2021. Foi lá que fez Don’t Hesitate to Come for a Visit, Mom, sobre uma mãe e uma filha separadas pelos vistos. O filme passou por mais de 30 festivais, entre eles Visions du Réel, Hot Docs e Doclisboa, e recebeu o IDFA Spotlight Award. Em 2022 seguiu-se Nobody Knows Where Valerik Lives, retrato de um caçador siberiano que filma os seus próprios invernos na floresta. Ganhou o grande prémio do festival de documentário de Saratov.
-    es: En 2019 Anna entró en DocNomads, el máster en dirección de documentales que transcurre entre Portugal, Hungría y Bélgica, y lo terminó en 2021. Allí hizo Don’t Hesitate to Come for a Visit, Mom, sobre una madre y una hija separadas por los visados. Se proyectó en más de 30 festivales, entre ellos Visions du Réel, Hot Docs y Doclisboa, y recibió el IDFA Spotlight Award. En 2022 llegó Nobody Knows Where Valerik Lives, retrato de un cazador siberiano que filma sus propios inviernos en el bosque. Ganó el gran premio del festival de documental de Sarátov.
+    pt: Em 2019 Anna ingressou no DocNomads, o mestrado em realização de documentário que decorre entre Portugal, a Hungria e a Bélgica, e concluiu-o em 2021. Foi aí que fez Don’t Hesitate to Come for a Visit, Mom, sobre uma mãe e uma filha separadas pelos vistos. O filme passou por mais de 30 festivais, entre eles Visions du Réel, Hot Docs e Doclisboa, onde integrou a Competição Portuguesa, e recebeu o IDFA Spotlight Award. Em 2022 seguiu-se Nobody Knows Where Valerik Lives, retrato de um caçador siberiano que filma os seus próprios invernos na floresta. Ganhou o grande prémio do festival de documentário de Saratov.
+    es: En 2019 Anna ingresó en DocNomads, el máster en dirección de documentales que transcurre entre Portugal, Hungría y Bélgica, y lo terminó en 2021. Allí hizo Don’t Hesitate to Come for a Visit, Mom, sobre una madre y una hija separadas por los visados. Se proyectó en más de 30 festivales, entre ellos Visions du Réel, Hot Docs y Doclisboa, y recibió el IDFA Spotlight Award. En 2022 llegó Nobody Knows Where Valerik Lives, retrato de un cazador siberiano que filma sus propios inviernos en el bosque. Ganó el gran premio del festival de documental de Sarátov.
 - years: { en: Now, ru: Сейчас, pt: Agora, es: Ahora }
   title: { en: Teaching, ru: Преподавание, pt: Ensino, es: Enseñanza }
   films: []
   text:
     en: Anna teaches documentary directing at the Moscow Film School, where she is part of the New DOC programme. She also mentors young filmmakers and sits on festival juries.
     ru: Анна преподаёт режиссуру документального кино в Московской школе кино, в том числе на программе «Новый DOC». Ещё она работает с молодыми кинематографистами как ментор и входит в жюри фестивалей.
-    pt: A Anna ensina realização de documentário na Moscow Film School, onde integra o programa New DOC. Acompanha também jovens cineastas como mentora e participa em júris de festivais.
+    pt: Anna ensina realização de documentário na Moscow Film School, onde integra o programa New DOC. Acompanha também jovens cineastas como mentora e participa em júris de festivais.
     es: Anna enseña dirección de documentales en la Moscow Film School, donde forma parte del programa New DOC. También acompaña a jóvenes cineastas como mentora y participa en jurados de festivales.
 education:
 - years: "2019–2021"
