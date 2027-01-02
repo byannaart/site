@@ -67,3 +67,5 @@ prizes: { en: Awards, ru: Награды, pt: Prémios, es: Premios }
 education: { en: Education, ru: Образование, pt: Formação, es: Formación }
 teaching: { en: "Teaching, juries, guild", ru: "Преподавание, жюри, гильдия", pt: "Ensino, júris, guilda", es: "Enseñanza, jurados, gremio" }
 laskari_page: { en: Elena Laskari’s site, ru: Сайт Елены Ласкари, pt: Site de Elena Laskari, es: Sitio de Elena Laskari }
+all_festivals: { en: All festivals, ru: Все фестивали, pt: Todos os festivais, es: Todos los festivales }
+fold: { en: Show fewer, ru: Свернуть, pt: Mostrar menos, es: Mostrar menos }

@@ -171,6 +171,8 @@ def main():
     env = Environment(loader=FileSystemLoader(R / "_templates"), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["extract"] = lambda k, d: d[k]
     links = {k: group(k, src) for k, src in (("people", people), ("studios", studios), ("festivals", festivals), ("themes", themes))}
+    rank = load(R / "content/order.yml").get("festivals", [])       # важные фестивали первыми, новые в конец
+    links["festivals"] = dict(sorted(links["festivals"].items(), key=lambda x: rank.index(x[0]) if x[0] in rank else len(rank)))
     src = {"people": people, "studios": studios, "festivals": festivals, "themes": themes}
     pages = [("", "home", {})]
     pages += [(f"films/{s}/", "film", {"f": films[s], "related": related(s), "next": films[order[(i + 1) % len(order)]]}) for i, s in enumerate(order)]

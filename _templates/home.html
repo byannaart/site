@@ -26,7 +26,7 @@
 <ul class="titles">{% for s in order %}<li data-id="{{ s }}"><a href="{{ base }}films/{{ s }}/">{{ t(films[s].title) }}</a></li> {% endfor %}</ul>
 <div class="cols">
 {% for k, src in [('themes', themes), ('people', people), ('studios', studios), ('festivals', festivals)] %}
-<div><h3>{{ w[k] }}</h3><div class="picks">{% for s, fs in links[k].items() %}{% if k != 'people' or fs|length > 1 %}<a href="{{ base }}{{ k }}/{{ s }}/" data-films="{{ fs|join(' ') }}">{{ t(src[s].name) }}</a>{% endif %}{% endfor %}{% if k == 'people' %}<a class="more" href="{{ base }}people/" data-films="{{ order|join(' ') }}">{{ w.all_people }}</a>{% endif %}</div></div>
+<div><h3>{{ w[k] }}</h3><div class="picks">{% for s, fs in links[k].items() %}{% if k != 'people' or fs|length > 1 %}<a href="{{ base }}{{ k }}/{{ s }}/" data-films="{{ fs|join(' ') }}">{{ t(src[s].name) }}</a>{% endif %}{% endfor %}{% if k == 'festivals' and links[k]|length > 12 %}<button class="fold" hidden data-show="10" data-less="{{ w.fold }}" aria-expanded="false">{{ w.all_festivals }} ({{ links[k]|length }})</button>{% endif %}{% if k == 'people' %}<a class="more" href="{{ base }}people/" data-films="{{ order|join(' ') }}">{{ w.all_people }}</a>{% endif %}</div></div>
 {% endfor %}
 </div></section>
 {% if photos %}{% set shots = photos %}{% include "_photos.html" %}{% endif %}

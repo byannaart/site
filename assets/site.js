@@ -53,6 +53,17 @@ window.byannaStart = function (root) {
     });
   }
 
+  // длинный список: сначала главное, остальное по кнопке
+  root.querySelectorAll('.fold').forEach(function (b) {
+    var rest = [].slice.call(b.parentNode.querySelectorAll('a'), +b.dataset.show), more = b.textContent;
+    var set = function (open) {
+      rest.forEach(function (a) { a.hidden = !open; });
+      b.setAttribute('aria-expanded', open); b.textContent = open ? b.dataset.less : more;
+    };
+    b.hidden = false; set(false);
+    b.onclick = function () { set(b.getAttribute('aria-expanded') !== 'true'); };
+  });
+
   // видео открывается на месте по нажатию
   root.querySelectorAll('[data-embed]').forEach(function (x) {
     x.onclick = function (e) {

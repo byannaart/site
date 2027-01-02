@@ -7,13 +7,14 @@
 @font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
 @font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
 @font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116}
-:root{--bg:#111010;--lift:#1b1a1a;--line:#403e3d;--ink:#eceae7;--soft:#a9a6a3;--lit:#ffffff;--pad:clamp(20px,3.2vw,48px);color-scheme:dark}
+:root{--bg:#111010;--lift:#1b1a1a;--line:#403e3d;--ink:#eceae7;--soft:#a9a6a3;--lit:#ffffff;--warm:#dc8b52;--tone:grayscale(1) sepia(.16);--pad:clamp(20px,3.2vw,48px);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Golos,system-ui,sans-serif}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+a{transition:color .2s}
+a:hover{color:var(--warm);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--lit);outline-offset:3px}
 h1,h2,h3,.big{font-family:Spectral,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
@@ -22,6 +23,8 @@ p{margin:0}
 .soft{color:var(--soft)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding:10px var(--pad)}
 .top .me{font:400 25px/1.2 Spectral,Georgia,serif;margin-right:auto;padding:8px 0}
+.top .me span{color:#9c9386}
+.top .me:hover{text-decoration:none}
 .top nav{display:flex;gap:22px}
 .top nav a{padding:10px 0}
 .lang{position:relative;font-size:14px}
@@ -67,7 +70,7 @@ p{margin:0}
 .who .btn{margin-top:10px}
 .who img{width:100%;height:auto}
 .who .slot{width:100%;aspect-ratio:4/5}
-.hero .shot img,.hero .shot video,.pic img{filter:grayscale(1)}
+.hero .shot img,.hero .shot video,.pic img{filter:var(--tone)}
 .who .slot{display:grid;place-items:center;background:var(--lift);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 /* ленты */
 .row{padding-bottom:clamp(56px,7vw,104px)}
@@ -95,7 +98,7 @@ a:hover>.pic img{transform:scale(1.035)}
 .cap b{display:block;font:400 23px/1.2 Spectral,Georgia,serif}
 .cap i{font-style:normal;color:var(--soft)}
 .reel .ph{flex:0 0 auto;display:block}
-.ph img{height:clamp(300px,37vw,540px);width:auto;max-width:none;filter:grayscale(1)}
+.ph img{height:clamp(200px,21vw,300px);width:auto;max-width:none;filter:var(--tone)}
 .ph i{display:block;padding-top:10px;font-style:normal;color:var(--soft)}
 .frames .reel img{flex:0 0 auto;height:clamp(180px,24vw,350px);width:auto;max-width:none}
 /* люди */
@@ -104,13 +107,13 @@ a:hover>.pic img{transform:scale(1.035)}
 .list .btns{margin-top:22px}
 .list .all{padding:0 var(--pad) clamp(56px,7vw,100px);margin:0}
 .list.person>header{grid-template-columns:clamp(150px,20vw,290px) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
-.person .mug{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.person .mug{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--tone)}
 .folk{padding:0 var(--pad) clamp(56px,8vw,120px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,230px),1fr));gap:40px 14px}
 .folk a{display:block;min-width:0}
 .folk a:hover{text-decoration:none}
 .folk .mug{display:grid;place-items:center;aspect-ratio:4/5;background:var(--lift);color:#6d6967;font:400 clamp(44px,6vw,84px)/1 Spectral,Georgia,serif;margin-bottom:12px;overflow:hidden}
 .folk a:hover .mug{color:var(--lit)}
-.folk .mug img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.folk .mug img{width:100%;height:100%;object-fit:cover;filter:var(--tone)}
 .folk b{display:block;font:400 22px/1.2 Spectral,Georgia,serif;overflow-wrap:anywhere}
 .folk i{display:block;font-style:normal;color:var(--soft);margin-top:4px;font-size:15px;line-height:1.4}
 .picks a.more{color:var(--lit)}
@@ -171,7 +174,7 @@ a:hover>.pic img{transform:scale(1.035)}
 .path .pho>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(180px,24vw,360px));gap:0 48px;align-content:start}
 .path .pho h2,.path .pho .grid{grid-column:1/-1}
 .path figure{margin:4px 0 0;justify-self:end}
-.path figure img{max-height:360px;width:auto;filter:grayscale(1)}
+.path figure img{max-height:360px;width:auto;filter:var(--tone)}
 .path figcaption{color:var(--soft);font-size:15px;padding-top:8px}
 .path .grid{padding:28px 0 0;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px 8px}
 .cv{background:var(--lift);padding:clamp(44px,6vw,92px) var(--pad);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:52px 64px}
@@ -183,6 +186,18 @@ a:hover>.pic img{transform:scale(1.035)}
  .path section,.path .pho>div{grid-template-columns:minmax(0,1fr)}.path figure{justify-self:start;margin-top:20px}
  .cv .aw li{grid-template-columns:78px 1fr;gap:12px}
 }
+/* ссылки под курсором рыжие */
+.top .me:hover{color:inherit}.top .me span{transition:color .2s}.top .me:hover span{color:var(--warm)}
+.card:hover .cap b,.folk a:hover b,.picks a:hover,.picks a:focus,.picks a.more:hover,.tags a:hover,.web.picking .titles li.lit,.lang div a:hover{color:var(--warm)}
+.cap b,.folk b{transition:color .2s}
+.card a.to:hover,.folk a:hover{color:inherit}
+.btn.ghost:hover{background:none;color:var(--warm);box-shadow:inset 0 0 0 1px var(--warm)}
+.btn:not(.ghost):hover,.card .go:hover{background:var(--warm);color:var(--bg)}
+.arrows button:hover{color:var(--warm);box-shadow:inset 0 0 0 1px var(--warm)}
+/* под курсором фото становится цветным */
+.pic img,.ph img,.path figure img,.folk .mug img,.person .mug{transition:filter .35s,transform .5s}
+@media(hover:hover){.card:hover .pic img,.ph:hover img,.path figure:hover img,.folk a:hover .mug img,.person .mug:hover{filter:grayscale(0) sepia(0)}}
+a:focus-visible .pic img,.ph:focus-visible img{filter:grayscale(0) sepia(0)}
 /* печать: страница «Об Анне» становится резюме на белом листе */
 @media print{
  @page{size:A4;margin:13mm 15mm 12mm}
@@ -199,3 +214,8 @@ a:hover>.pic img{transform:scale(1.035)}
  .cv .aw li,.cv .aw li:first-child{grid-template-columns:26mm 1fr;gap:6mm;padding:2.5pt 0;break-inside:avoid}
  .foot{padding:6mm 0 0;border:0}.foot p{display:none}.foot .big{font-size:11pt}
 }
+
+/* свёрнутый список фестивалей */
+.picks a[hidden],.fold[hidden]{display:none}
+.fold{padding:8px 0;border:0;background:none;color:var(--lit);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.fold:hover{background:none;color:var(--warm)}
