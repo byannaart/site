@@ -25,7 +25,7 @@ annas_role: { en: Anna’s role, ru: Роль Анны, pt: Papel de Anna, es: P
 countries: { en: Countries, ru: Страны, pt: Países, es: Países }
 min: { en: min, ru: мин, pt: min, es: min }
 everything: { en: Everything, ru: Всё, pt: Tudo, es: Todo }
-write: { en: "Write about co-productions, festivals and residencies.", ru: "Пишите о копродукции, фестивалях и резиденциях.", pt: "Escreva sobre coproduções, festivais e residências.", es: "Escribe sobre coproducciones, festivales y residencias." }
+write: { en: "Write if you would like to screen a film, invite Anna to teach, or make a film together.", ru: "Пишите, если хотите показать фильм, позвать Анну преподавать или снять кино вместе.", pt: "Escreva se quiser exibir um filme, convidar Anna para dar aulas ou fazer um filme em conjunto.", es: "Escribe si quieres proyectar una película, invitar a Anna a dar clases o hacer una película juntos." }
 hint: { en: "Choose a name, a festival or a theme, and the films it touches light up.", ru: "Выберите имя, фестиваль или тему, и загорятся связанные фильмы.", pt: "Escolha um nome, um festival ou um tema e os filmes ligados acendem-se.", es: "Elige un nombre, un festival o un tema y se iluminan las películas relacionadas." }
 directing: { en: Directing, ru: Режиссура, pt: Realização, es: Dirección }
 camera: { en: Camera, ru: Камера, pt: Imagem, es: Fotografía }
