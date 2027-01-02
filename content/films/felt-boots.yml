@@ -43,10 +43,11 @@ awards:
     pt: Melhor filme, panorama KINO.doc
     es: Mejor película, panorama KINO.doc
 video: https://www.youtube.com/watch?v=cdDdB1zh5Rk
-frames_from:
-- http://elenalaskari.ru/wp-content/uploads/2025/04/VALENKI_1080p_QT_H264.Still004-1024x576.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/VALENKI_1080p_QT_H264.Still002.bmp
-- http://elenalaskari.ru/wp-content/uploads/2025/04/VALENKI_1080p_QT_H264.Still001.bmp
+frames:
+- felt-boots-frame-1.jpg
+- felt-boots-frame-2.jpg
+- yt-cdDdB1zh5Rk-1.jpg
+- yt-cdDdB1zh5Rk-3.jpg
 cover: felt-boots.svg
 featured: true
 links:

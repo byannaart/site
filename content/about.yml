@@ -6,6 +6,8 @@ lead:
   es: Anna llegó al documental desde la cámara y la animación. Hoy dirige sus propias películas y enseña a otros a hacer las suyas.
 chapters:
 - years: "2008"
+  photo: photo-film-camera.webp
+  photo_caption: { en: With a film camera, ru: С плёночной камерой, pt: Com uma câmara de película, es: Con una cámara de cine }
   title: { en: Camera and animation, ru: Камера и анимация, pt: Câmara e animação, es: Cámara y animación }
   films: [under-the-fly]
   text:
@@ -14,6 +16,8 @@ chapters:
     pt: A Anna nasceu em Moscovo e tem dois cursos da VGIK, direção de fotografia e realização de animação. Os dois ofícios juntaram-se em Portrait “Under the Fly”, o filme de Elena Laskari sobre o poeta Oleg Grigoriev, que a Anna filmou e animou. O filme recebeu o grande prémio e um diploma pela solução visual no festival Window to Russia, e o Prémio Pavel Kogan no Message to Man.
     es: Anna nació en Moscú y tiene dos títulos de la VGIK, en dirección de fotografía y en dirección de animación. Ambos oficios se unieron en Portrait “Under the Fly”, la película de Elena Laskari sobre el poeta Oleg Grigoriev, que Anna filmó y animó. Ganó el gran premio y un diploma a la solución visual en Window to Russia, y el Premio Pavel Kogan en Message to Man.
 - years: "2010–2011"
+  photo: photo-animated-festival.webp
+  photo_caption: { en: "Poznań, animation festival", ru: "Познань, фестиваль анимации", pt: "Poznań, festival de animação", es: "Poznań, festival de animación" }
   title: { en: Cut-out worlds, ru: Бумажные миры, pt: Mundos de papel, es: Mundos de papel }
   films: [once-upon-a-time, niko-pirosmani]
   text:
@@ -22,6 +26,8 @@ chapters:
     pt: O filme de curso, Once Upon a Time There Lived a Mother, é uma animação de recortes a partir de Bruegel em que uma mãe salva a família da barriga de um peixe maravilhoso. Passou por mais de 50 festivais e recebeu mais de 25 prémios. Seguiu-se Niko Pirosmani, o último dia do pintor georgiano entre os seus quadros, contado com recortes e imagem real.
     es: Su película de graduación, Once Upon a Time There Lived a Mother, es una animación de recortes a partir de Bruegel en la que una madre rescata a su familia del vientre de un pez maravilloso. Se vio en más de 50 festivales y ganó más de 25 premios. Le siguió Niko Pirosmani, el último día del pintor georgiano entre sus cuadros, contado con recortes e imagen real.
 - years: "2012–2015"
+  photo: photo-street-shoot.webp
+  photo_caption: { en: Filming in the street, ru: Съёмка на улице, pt: Filmagem na rua, es: Rodaje en la calle }
   title: { en: Behind the camera, ru: За камерой, pt: Atrás da câmara, es: Detrás de la cámara }
   films: [felt-boots, dell, larisas-crew, ceremony]
   text:
@@ -30,6 +36,8 @@ chapters:
     pt: Com a realizadora Elena Laskari, a Anna filmou mais de 15 documentários. Entre eles estão Felt Boots, Dell and His Space to Dwell, Larisa’s Crew e Ceremony, melhor longa-metragem da competição nacional do Message to Man em 2015.
     es: Con la directora Elena Laskari, Anna ha filmado más de 15 documentales. Entre ellos están Felt Boots, Dell and His Space to Dwell, Larisa’s Crew y Ceremony, mejor largometraje de la competición nacional de Message to Man en 2015.
 - years: "2019–2022"
+  photo: photo-budapest.webp
+  photo_caption: { en: "Budapest, DocNomads", ru: "Будапешт, DocNomads", pt: "Budapeste, DocNomads", es: "Budapest, DocNomads" }
   title: { en: Her own films, ru: Собственные фильмы, pt: Os seus filmes, es: Sus propias películas }
   films: [visit-mom, valerik]
   text:

@@ -1,20 +1,113 @@
 photos:
+- file: photo-minox.webp
+  caption:
+    en: With a Minox
+    ru: С «Миноксом»
+    pt: Com uma Minox
+    es: Con una Minox
+- file: photo-budapest.webp
+  caption:
+    en: Budapest, film school, DocNomads
+    ru: Будапешт, киношкола, DocNomads
+    pt: Budapeste, escola de cinema, DocNomads
+    es: Budapest, escuela de cine, DocNomads
+- file: photo-visions-du-reel.webp
+  caption:
+    en: Nyon, Visions du Réel, 2021
+    ru: Нион, Visions du Réel, 2021
+    pt: Nyon, Visions du Réel, 2021
+    es: Nyon, Visions du Réel, 2021
+  films:
+  - visit-mom
+  festivals:
+  - visions-du-reel
+- file: photo-sunset-set.webp
+  caption:
+    en: On set
+    ru: На съёмках
+    pt: Na rodagem
+    es: En el rodaje
+- file: photo-lisbon.webp
+  caption:
+    en: Lisbon, DocNomads
+    ru: Лиссабон, DocNomads
+    pt: Lisboa, DocNomads
+    es: Lisboa, DocNomads
+- file: photo-cinema.webp
+  caption:
+    en: At a screening
+    ru: На показе
+    pt: Numa projeção
+    es: En una proyección
+- file: photo-animated-festival.webp
+  caption:
+    en: Poznań, International Animated Film Festival
+    ru: Познань, международный фестиваль анимации
+    pt: Poznań, Festival Internacional de Animação
+    es: Poznań, Festival Internacional de Animación
+- file: photo-amsterdam.webp
+  caption:
+    en: Amsterdam, IDFA
+    ru: Амстердам, IDFA
+    pt: Amesterdão, IDFA
+    es: Ámsterdam, IDFA
+- file: photo-watching.webp
+  caption:
+    en: Watching together
+    ru: Смотрят вместе
+    pt: A ver em conjunto
+    es: Mirando juntas
 - file: photo-lago-2021.webp
   caption:
-    en: Lago Film Fest, 2021
+    en: Italy, Lago Film Fest, 2021
+    ru: Италия, Lago Film Fest, 2021
+    pt: Itália, Lago Film Fest, 2021
+    es: Italia, Lago Film Fest, 2021
   films:
   - visit-mom
   festivals:
   - lago
+- file: photo-street-shoot.webp
+  caption:
+    en: Filming in the street
+    ru: Съёмка на улице
+    pt: Filmagem na rua
+    es: Rodaje en la calle
+- file: photo-industry.webp
+  caption:
+    en: At a festival
+    ru: На фестивале
+    pt: Num festival
+    es: En un festival
+- file: photo-portrait-bw.webp
+  caption:
+    en: Anna Artemyeva
+    ru: Анна Артемьева
+    pt: Anna Artemyeva
+    es: Anna Artemyeva
+- file: photo-docnomads.webp
+  caption:
+    en: With DocNomads classmates
+    ru: С однокурсниками по DocNomads
+    pt: Com os colegas do DocNomads
+    es: Con los compañeros de DocNomads
+- file: photo-window.webp
+  caption:
+    en: Behind the glass
+    ru: За стеклом
+    pt: Atrás do vidro
+    es: Detrás del cristal
+- file: photo-on-set.webp
+  caption:
+    en: On set
+    ru: На съёмочной площадке
+    pt: No set
+    es: En el set
 - file: photo-artdocfest.webp
   caption:
     en: Artdocfest
     ru: Артдокфест
+    pt: Artdocfest
+    es: Artdocfest
   festivals:
   - artdocfest
-- file: photo-stage.webp
-  caption:
-    en: On stage
-    ru: На сцене
-    pt: No palco
-    es: En el escenario

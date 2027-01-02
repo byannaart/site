@@ -2,7 +2,7 @@
 <header><div><h1>{{ t(site.name) }}</h1><p class="soft">{{ t(site.role) }}</p><p class="log">{{ t(bio.lead) }}</p>
 <div class="btns"><a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a><button type="button" class="btn ghost" data-print>{{ w.pdf }}</button></div></div>
 {% if site.portrait %}<img src="/assets/img/{{ site.portrait }}" alt="{{ t(site.name) }}">{% endif %}</header>
-<div class="path">{% for c in bio.chapters %}<section><p class="yr">{{ c.years if c.years is string else t(c.years) }}</p><div><h2>{{ t(c.title) }}</h2><p>{{ t(c.text) }}</p>
+<div class="path">{% for c in bio.chapters %}<section{% if c.photo %} class="pho"{% endif %}><p class="yr">{{ c.years if c.years is string else t(c.years) }}</p><div><h2>{{ t(c.title) }}</h2><p>{{ t(c.text) }}</p>{% if c.photo %}<figure><img src="/assets/img/{{ c.photo }}" alt="{{ t(c.photo_caption) }}" loading="lazy"><figcaption>{{ t(c.photo_caption) }}</figcaption></figure>{% endif %}
 {% if c.films %}<div class="grid">{% for s in c.films if s in films %}{% set x = films[s] %}{% include "_card.html" %}{% endfor %}</div>{% endif %}</div></section>
 {% endfor %}</div>
 <div class="cv">

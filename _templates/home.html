@@ -1,5 +1,5 @@
 {% set fav = order|map('extract', films)|selectattr('featured')|list %}
-{% set hero = fav[:5] %}
+{% set hero = (fav|rejectattr('pic', 'in', fav|map(attribute='cover')|list)|list + fav|selectattr('pic', 'in', fav|map(attribute='cover')|list)|list)[:5] %}
 <section aria-label="{{ w.films }}">
 <div class="hero">
 {% for f in hero %}

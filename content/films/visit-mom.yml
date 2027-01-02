@@ -84,7 +84,16 @@ awards:
   result: selection
 - festival: olympia
   result: selection
+- festival: silver-eye
+  result: nomination
+  year: 2021
+- festival: macau
+  result: selection
+  year: 2021
 video: https://www.youtube.com/watch?v=0QTIPiXSgLc
+still: still-visit-mom.webp
+frames:
+- poster-visit-mom.webp
 cover: visit-mom.svg
 featured: true
 links:

@@ -96,7 +96,7 @@ def pictures(f):
             print(f"{f['slug']}: ролика {m[1]} на YouTube больше нет, кнопку не показываю")
             f["video"] = ""
         else:
-            own += [x for x in (fetch(m[1], [f"maxres{n}", f"sd{n}", f"hq{n}"], f"yt-{m[1]}-{n}.jpg") for n in (1, 2, 3)) if x]
+            own += [] if own or f.get("still") else [x for x in (fetch(m[1], [f"maxres{n}", f"sd{n}", f"hq{n}"], f"yt-{m[1]}-{n}.jpg") for n in (1, 2, 3)) if x]
     f["pic"] = f.get("still") or pic or f.get("cover", "")
     f["shots"] = [dict(file=x, w=Image.open(IMG / x).width, h=Image.open(IMG / x).height) for x in own]
 

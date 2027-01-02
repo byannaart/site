@@ -43,15 +43,16 @@ awards:
   result: selection
   year: 2015
 video: https://www.youtube.com/watch?v=0hXkOYEK-8E
-frames_from:
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_05_49_07.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_26_04_12-1.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_20_20_03.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_40_30_19.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_05_25_20.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_07_45_08.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_24_26_22.jpg
-- http://elenalaskari.ru/wp-content/uploads/2025/04/MASTER_NOVOSIBIRSK_070715_1.00_13_29_12.jpg
+still: still-ceremony.webp
+frames:
+- ceremony-frame-8.jpg
+- ceremony-frame-7.jpg
+- ceremony-frame-3.jpg
+- ceremony-frame-4.jpg
+- ceremony-frame-5.jpg
+- ceremony-frame-6.jpg
+- ceremony-frame-2.jpg
+- yt-0hXkOYEK-8E-3.jpg
 cover: ceremony.svg
 featured: true
 links:

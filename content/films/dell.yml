@@ -45,8 +45,9 @@ awards:
   result: selection
   year: 2014
 video: https://www.youtube.com/watch?v=X9OrM4Z7i1o
-frames_from:
-- http://elenalaskari.ru/wp-content/uploads/2025/04/still2.jpg
+frames:
+- dell-frame-1.jpg
+still: still-dell.webp
 cover: dell.svg
 featured: true
 links:
